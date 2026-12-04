@@ -3,9 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Visitas Técnicas LMSI - Melhoria Contínua v2</title>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <title>Visitas Técnicas LMSI - Ronda Contínua</title>
   <style>
     :root {
       --primary: #1f4e79;
@@ -32,24 +30,28 @@
       padding-bottom: 92px;
     }
 
-    /* Ecra de bloqueio / Auditor */
+    /* Ecrã de bloqueio / Auditor */
     #pinOverlay {
       position: fixed; inset: 0; background: linear-gradient(135deg, #143554, #1f4e79);
       z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px;
     }
     .pin-card {
-      background: #fff; border-radius: 16px; max-width: 390px; width: 100%;
+      background: #fff; border-radius: 16px; max-width: 400px; width: 100%;
       padding: 26px 22px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.3);
     }
     .pin-card h2 { margin: 0 0 8px; color: var(--primary); font-size: 20px; }
-    .pin-card p { margin: 0 0 16px; color: var(--muted); font-size: 13px; line-height: 1.4; }
+    .pin-card p { margin: 0 0 14px; color: var(--muted); font-size: 13px; line-height: 1.4; }
     .pin-input {
-      width: 100%; padding: 13px; font-size: 15px; text-align: center;
-      border: 2px solid var(--border); border-radius: 10px; margin-bottom: 12px; font-weight: 700;
+      width: 100%; padding: 12px; font-size: 14.5px; text-align: center;
+      border: 2px solid var(--border); border-radius: 10px; margin-bottom: 10px; font-weight: 700;
       background: #fff;
     }
+    .pin-hint {
+      font-size: 11.5px; color: var(--muted); text-align: left; margin: 2px 0 12px;
+      background: #f8fafc; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+    }
 
-    /* Barra Superior numa linha */
+    /* Barra Superior */
     header {
       background: var(--primary); color: #fff; padding: 10px 14px;
       position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
@@ -58,9 +60,16 @@
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       flex-wrap: nowrap; overflow-x: auto;
     }
+    .ronda-top-wrap {
+      display: flex; flex-direction: column; min-width: 0;
+    }
     .ronda-top-label {
       font-size: 14px; font-weight: 700; white-space: nowrap;
       overflow: hidden; text-overflow: ellipsis;
+    }
+    .auto-sync-status {
+      font-size: 11px; color: #cbd5e1; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis; margin-top: 2px;
     }
     .header-btns {
       display: flex; align-items: center; gap: 8px; flex-shrink: 0;
@@ -70,30 +79,8 @@
       padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .btn-header-save {
-      background: #e67e22; color: #ffffff; border: none; border-radius: 8px;
+      background: #217346; color: #ffffff; border: none; border-radius: 8px;
       padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
-
-    /* Aviso preventivo de memoria */
-    .mem-banner {
-      display: none;
-      background: #fffbeb;
-      border: 1px solid #f59e0b;
-      color: #92400e;
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 12px;
-      font-size: 13px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .mem-banner.show { display: flex; }
-    .mem-banner.critical {
-      background: #fef2f2;
-      border-color: #ef4444;
-      color: #991b1b;
     }
 
     .btn {
@@ -105,7 +92,6 @@
     .btn-green { background: #217346; color: #fff; }
     .btn-blue { background: #2b579a; color: #fff; }
     .btn-amber { background: #e67e22; color: #fff; }
-    .btn-purple { background: #6f42c1; color: #fff; }
     .btn-teal { background: #2a7b88; color: #fff; }
     .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--border); }
     .btn-danger { background: #c82333; color: #fff; }
@@ -121,7 +107,7 @@
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
 
-    /* Selecao Empresa -> Edificio (com pesquisa na dropdown) -> Data -> Proxima Visita */
+    /* Seleção Empresa -> Edifício -> Data -> Próxima Visita */
     .main-selector-row {
       display: grid; grid-template-columns: 1fr 1.35fr 155px auto; gap: 10px; align-items: end;
     }
@@ -165,46 +151,37 @@
     .edificio-option-item:hover, .edificio-option-item.active {
       background: #eff6ff; color: var(--primary); font-weight: 600;
     }
+    .edificio-visited-tag {
+      font-size: 10.5px; background: #dcfce7; color: #166534; padding: 2px 6px;
+      border-radius: 999px; font-weight: 700; flex-shrink: 0;
+    }
     .ronda-meta-row {
       margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    }
-    .inst-flow-bar {
-      margin-top: 10px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 12.5px;
-    }
-    .inst-status-pill {
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 11.5px;
-      background: #fef3c7;
-      color: #92400e;
-    }
-    .inst-status-pill.saved {
-      background: #dcfce7;
-      color: #166534;
     }
     .badge-inline {
       font-size: 12px; font-weight: 600; color: var(--primary); background: #eff6ff;
       padding: 4px 10px; border-radius: 999px;
     }
+    .badge-success-soft {
+      font-size: 12px; font-weight: 600; color: #166534; background: #dcfce7;
+      padding: 4px 10px; border-radius: 999px;
+    }
     label.field-lbl { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
-    select, input[type="text"], input[type="date"], textarea {
+    select, input[type="text"], input[type="password"], input[type="date"], textarea {
       width: 100%; padding: 10px 11px; border: 1px solid var(--border); border-radius: 8px;
       font-size: 14px; font-family: inherit; background: #fff; color: var(--text);
     }
     textarea { resize: vertical; min-height: 62px; }
 
-    /* Paginas (Obrigatoriedades Legais vs Evidencias) */
+    /* Grid Afetação e Software */
+    .afetacao-grid {
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px;
+    }
+    @media (max-width: 720px) {
+      .afetacao-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Páginas (Obrigatoriedades Legais vs Evidências) */
     .page-view { display: none; }
     .page-view.active { display: block; }
 
@@ -213,9 +190,7 @@
       border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; overflow: hidden;
       background: #fff;
     }
-    .theme-group.has-problem {
-      border-color: #fca5a5;
-    }
+    .theme-group.has-problem { border-color: #fca5a5; }
     .theme-header {
       background: #f8fafc; padding: 10px 12px; font-weight: 700; font-size: 13.5px;
       color: var(--primary); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
@@ -239,12 +214,8 @@
       padding: 8px 10px; border-radius: 8px; background: #f8fafc; border-left: 4px solid #94a3b8;
       font-size: 13px;
     }
-    .legal-edit-row.ok {
-      background: #f0fdf4; border-left-color: var(--success);
-    }
-    .legal-edit-row.problem {
-      background: #fef2f2; border-left-color: #dc2626;
-    }
+    .legal-edit-row.ok { background: #f0fdf4; border-left-color: var(--success); }
+    .legal-edit-row.problem { background: #fef2f2; border-left-color: #dc2626; }
     .legal-edit-input {
       padding: 7px 9px !important; font-size: 13px !important; background: rgba(255,255,255,0.92) !important;
     }
@@ -258,7 +229,7 @@
       .legal-edit-row { grid-template-columns: 1fr; }
     }
 
-    /* Tabela Estado de Conservacao (Evidencias) */
+    /* Tabela Estado de Conservação (Evidências) */
     .cons-intro { font-size: 13px; color: var(--text); margin: 0 0 10px; }
     .cons-table {
       width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden;
@@ -393,44 +364,7 @@
       .photo-preview { width: 100%; height: 190px; }
     }
 
-    /* Modal de Guardar: Partes vs Completo */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      z-index: 5000;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-card {
-      background: #fff;
-      border-radius: 14px;
-      max-width: 440px;
-      width: 100%;
-      padding: 20px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
-    }
-    .modal-card h3 {
-      margin: 0 0 8px;
-      color: var(--primary);
-      font-size: 17px;
-    }
-    .modal-card p {
-      margin: 0 0 14px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.45;
-    }
-    .modal-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    /* Navegacao Inferior (2 Paginas) */
+    /* Navegação Inferior (2 Páginas) */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
       background: #fff; border-top: 1px solid var(--border);
@@ -456,7 +390,7 @@
 </head>
 <body>
 
-  <!-- Ecra de Selecao de Auditor -->
+  <!-- Ecrã de Seleção de Auditor -->
   <div id="pinOverlay" style="display:flex;">
     <div class="pin-card">
       <h2>🔒 Visitas Técnicas LMSI</h2>
@@ -471,29 +405,30 @@
         <option value="António Rato">António Rato</option>
       </select>
       <input type="password" id="pinInput" class="pin-input" placeholder="PIN da Equipa" />
+      <input type="password" id="ghTokenInput" class="pin-input" placeholder="Token GitHub (opcional p/ auto-sync)" />
+      <div class="pin-hint">
+        💡 Todas as instalações que visitares ficam gravadas <strong>automaticamente</strong> em memória ilimitada no telemóvel (e no GitHub se colares o token uma vez). No fim da ronda só carregas uma vez em <strong>Guardar Ronda</strong>.
+      </div>
       <button type="button" class="btn btn-blue" style="width:100%; padding:13px;" onclick="unlockApp()">Carregar a Minha Ronda</button>
     </div>
   </div>
 
-  <!-- Barra Superior numa linha -->
+  <!-- Barra Superior -->
   <header>
     <div class="header-single-line">
-      <div class="ronda-top-label" id="rondaTopLabel">Ronda —: 0 edifício(s)</div>
+      <div class="ronda-top-wrap">
+        <div class="ronda-top-label" id="rondaTopLabel">Ronda —: 0 edifício(s)</div>
+        <div class="auto-sync-status" id="autoSyncStatus">💾 Auto-guardado no telemóvel</div>
+      </div>
       <div class="header-btns">
         <button type="button" class="btn-header-light" onclick="switchTechnician()">Trocar Auditor</button>
-        <button type="button" class="btn-header-save" onclick="openSaveOptionsModal()">📤 Guardar Visita</button>
+        <button type="button" class="btn-header-save" id="headerSaveRondaBtn" onclick="exportFullRondaJson()">📤 Guardar Ronda (0)</button>
       </div>
     </div>
   </header>
 
   <div class="container">
-    <!-- Aviso preventivo de memoria antes de esgotar -->
-    <div id="memoryWarningBanner" class="mem-banner">
-      <span id="memoryWarningText">⚠️ A memória da sessão está a ficar elevada. Considera guardar por partes.</span>
-      <button type="button" class="btn btn-amber btn-xs" onclick="openSaveOptionsModal()">Guardar Parte Agora</button>
-    </div>
-
-    <!-- Bloco de Selecao: Empresa -> Edificio (com pesquisa na dropdown) -> Data -> Proxima Visita -->
+    <!-- Bloco de Seleção: Empresa -> Edifício -> Data -> Próxima Visita -->
     <div class="card">
       <div class="main-selector-row">
         <div>
@@ -520,7 +455,7 @@
 
         <div>
           <label class="field-lbl" for="visitDate">Data da Visita</label>
-          <input type="date" id="visitDate" onchange="markDirtyAndSave()" />
+          <input type="date" id="visitDate" onchange="onVisitDateChange()" />
         </div>
 
         <div>
@@ -530,19 +465,14 @@
 
       <div class="ronda-meta-row">
         <span class="badge-inline" id="currentEdifSummary">Edifício: —</span>
-        <span style="font-size:12px; color:var(--muted);" id="rondaCounterLbl">Instalações trabalhadas hoje: 0</span>
-      </div>
-
-      <div class="inst-flow-bar">
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <span><strong>Fluxo por instalação:</strong> cada JSON exportado corresponde a <strong>esta instalação</strong>.</span>
-          <span class="inst-status-pill" id="instSaveStatusBadge">Por gravar nesta instalação</span>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="badge-success-soft" id="rondaCounterLbl">Instalações na ronda: 0 (0 fotos)</span>
+          <button type="button" class="btn btn-outline btn-xs" onclick="clearCurrentRondaData()" title="Limpar dados guardados desta ronda depois de importar no Excel">🧹 Limpar Ronda</button>
         </div>
-        <button type="button" class="btn btn-amber btn-xs" onclick="openSaveOptionsModal()">💾 Gravar Instalação Atual</button>
       </div>
     </div>
 
-    <!-- PAGINA 1: OBRIGATORIEDADES LEGAIS -->
+    <!-- PÁGINA 1: OBRIGATORIEDADES LEGAIS -->
     <div id="pageLegais" class="page-view active">
       <div class="card">
         <div class="card-title">
@@ -559,10 +489,27 @@
       </div>
     </div>
 
-    <!-- PAGINA 2: EVIDENCIAS -->
+    <!-- PÁGINA 2: EVIDÊNCIAS -->
     <div id="pageEvidencias" class="page-view">
 
-      <!-- Seccao A: Estado de Conservacao dos Sistemas Tecnicos -->
+      <!-- Secção A: Afetação do Edifício e Software Utilizado -->
+      <div class="card">
+        <div class="card-title">
+          <span>👷 Afetação do Edifício e Software Utilizado</span>
+        </div>
+        <div class="afetacao-grid">
+          <div>
+            <label class="field-lbl" for="afetacaoInput">Afetação Técnica / Técnico Polivalente</label>
+            <input type="text" id="afetacaoInput" placeholder="Ex: 1 técnico polivalente 2 dias/semana / Sem técnico residente..." oninput="onAfetacaoOrSoftwareChange()" />
+          </div>
+          <div>
+            <label class="field-lbl" for="softwareInput">Software Utilizado (GMAO)</label>
+            <input type="text" id="softwareInput" placeholder="Ex: Infraspeak / ManWinWin / N/A..." oninput="onAfetacaoOrSoftwareChange()" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Secção B: Estado de Conservação dos Sistemas Técnicos -->
       <div class="card">
         <div class="card-title">
           <span>🛠️ Estado de Conservação dos Sistemas Técnicos</span>
@@ -591,12 +538,12 @@
         </div>
       </div>
 
-      <!-- Seccao B: Anexo A -->
+      <!-- Secção C: Anexo A -->
       <div class="card" id="secAnexoA">
         <div class="card-title">
           <span class="anexo-header">ANEXO A – Registo Fotográfico da Visita</span>
           <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-            <span class="badge-inline" id="partCounterBadge">Próxima: Parte 1</span>
+            <span class="badge-inline" id="storePhotosBadge">0 foto(s) nesta instalação</span>
             <button type="button" class="btn btn-green" onclick="addAnexoRow()">+ Adicionar Linha</button>
           </div>
         </div>
@@ -614,36 +561,22 @@
         </table>
       </div>
 
-    </div>
-  </div>
-
-  <!-- Modal Partes vs Completo -->
-  <div id="saveOptionsModal" class="modal-backdrop" onclick="closeSaveOptionsModal(event)">
-    <div class="modal-card" onclick="event.stopPropagation()">
-      <h3>💾 Gravar Visita — <span id="modalStoreName">Instalação Atual</span></h3>
-      <p id="saveModalSummary">
-        O ficheiro JSON gravado é <strong>desta instalação</strong>. Podes guardar por <strong>Parte</strong> (continuação) e terminar no último envio como <strong>Completo</strong> antes de avançar para a próxima instalação.
-      </p>
-      <div class="modal-actions">
-        <button type="button" class="btn btn-amber" onclick="exportVisitPart()">
-          🧩 Guardar Continuação (Parte <span id="modalNextPartNum">1</span>) e Limpar Anexo
-        </button>
-        <button type="button" class="btn btn-green" onclick="exportVisitComplete(false, false)">
-          ✅ Guardar Instalação como Completo (Manter Anexo)
-        </button>
-        <button type="button" class="btn btn-teal" onclick="exportVisitComplete(true, true)">
-          🏁 Guardar Completo e Passar à Próxima Instalação
-        </button>
-        <button type="button" class="btn btn-outline" onclick="closeSaveOptionsModal()">Cancelar</button>
+      <!-- Secção D: Notas do Auditor -->
+      <div class="card">
+        <div class="card-title">
+          <span>📝 Notas do Auditor</span>
+        </div>
+        <textarea id="auditorNotesInput" placeholder="Observações gerais da visita técnica a este edifício..." oninput="onAuditorNotesChange()"></textarea>
       </div>
+
     </div>
   </div>
 
-  <!-- Botao Flutuante Foto Rapida -->
+  <!-- Botão Flutuante Foto Rápida -->
   <button type="button" class="fab-camera" id="fabCameraBtn" onclick="quickCameraRow()">📷 + Foto Rápida</button>
   <input type="file" id="quickCamInput" accept="image/*" capture="environment" style="display:none" onchange="handleQuickCam(event)" />
 
-  <!-- Navegacao Inferior -->
+  <!-- Navegação Inferior -->
   <nav class="bottom-nav">
     <button type="button" class="nav-tab active" id="navLegais" onclick="switchPage('legais')">
       <span>📋 Obrigatoriedades Legais</span>
@@ -654,6 +587,11 @@
   </nav>
 
   <script>
+    const GITHUB_OWNER = 'AfonsoRobertoLMSI';
+    const GITHUB_REPO = 'visitas-tecnicas';
+    const GITHUB_BRANCH = 'main';
+    const GITHUB_PASTA_VISITAS = 'visitas_pendentes';
+
     const SISTEMAS_TECNICOS_PADRAO = [
       'AVAC',
       'AQS',
@@ -685,23 +623,88 @@
       'Exposto mas Expirado'
     ];
 
-    const MEMORY_WARN_BYTES = 3.8 * 1024 * 1024;
-    const MEMORY_CRITICAL_BYTES = 5.5 * 1024 * 1024;
-
     let currentTech = '';
     let activePage = 'legais';
     let storesData = [];
     let filteredStoreIndices = [];
     let visitsByStore = {};
     let currentStoreName = '';
-    let partCounterBySession = {};
-    let exportedSummaryBySession = {};
-    let hasUnsavedStoreChanges = false;
     let highlightedRowId = null;
 
     let conservacaoRows = createDefaultConservacao();
-    let anexoRows = createDefaultAnexoRows(true);
+    let anexoRows = createDefaultAnexoRows();
+    let afetacaoVal = '';
+    let softwareVal = '';
     let auditorNotes = '';
+
+    /* IndexedDB + Auto-Sync GitHub */
+    let idbInstance = null;
+    let ghSyncTimer = null;
+    let ghSyncInProgress = false;
+    let ghSyncPendingAgain = false;
+
+    function openRondaDB() {
+      return new Promise((resolve, reject) => {
+        if (idbInstance) return resolve(idbInstance);
+        if (!window.indexedDB) return reject(new Error('IndexedDB não suportado'));
+        const req = indexedDB.open('LMSI_Rondas_DB_v1', 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains('rondas')) {
+            db.createObjectStore('rondas', { keyPath: 'key' });
+          }
+        };
+        req.onsuccess = (e) => {
+          idbInstance = e.target.result;
+          resolve(idbInstance);
+        };
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function idbPutRonda(key, dataObj) {
+      try {
+        const db = await openRondaDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction('rondas', 'readwrite');
+          tx.objectStore('rondas').put({ key, ...dataObj });
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = (e) => reject(e.target.error);
+        });
+      } catch (err) {
+        console.warn('Falha IndexedDB put:', err);
+        return false;
+      }
+    }
+
+    async function idbGetRonda(key) {
+      try {
+        const db = await openRondaDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction('rondas', 'readonly');
+          const req = tx.objectStore('rondas').get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = (e) => reject(e.target.error);
+        });
+      } catch (err) {
+        console.warn('Falha IndexedDB get:', err);
+        return null;
+      }
+    }
+
+    async function idbDeleteRonda(key) {
+      try {
+        const db = await openRondaDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction('rondas', 'readwrite');
+          tx.objectStore('rondas').delete(key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = (e) => reject(e.target.error);
+        });
+      } catch (_) {
+        return false;
+      }
+    }
 
     function createEmptyAnexoRow() {
       return {
@@ -729,10 +732,7 @@
       return [...ESTADOS_ANEXO_BASE];
     }
 
-    function createDefaultAnexoRows(includeFirstPartDefaults) {
-      if (!includeFirstPartDefaults) {
-        return [createEmptyAnexoRow()];
-      }
+    function createDefaultAnexoRows() {
       return [
         {
           id: Date.now() + Math.random(),
@@ -766,11 +766,13 @@
       if (dateEl && !dateEl.value) dateEl.valueAsDate = new Date();
       renderConservacaoTable();
       renderAnexoRows();
-      refreshInstallationFlowBadge();
 
       const savedTech = localStorage.getItem('lmsi_tech_name') || '';
+      const savedToken = localStorage.getItem('lmsi_gh_token') || '';
       const pinOk = localStorage.getItem('lmsi_pin_ok') === '1';
+
       if (savedTech) document.getElementById('techSelect').value = savedTech;
+      if (savedToken) document.getElementById('ghTokenInput').value = savedToken;
 
       if (pinOk && savedTech) {
         document.getElementById('pinOverlay').style.display = 'none';
@@ -796,13 +798,14 @@
     }
 
     function switchTechnician() {
-      saveLocalState();
+      persistAllState();
       document.getElementById('pinOverlay').style.display = 'flex';
     }
 
     function unlockApp() {
       const tech = (document.getElementById('techSelect').value || '').trim();
       const val = (document.getElementById('pinInput').value || '').trim().toUpperCase();
+      const tok = (document.getElementById('ghTokenInput').value || '').trim();
       const alreadyAuthed = localStorage.getItem('lmsi_pin_ok') === '1';
 
       if (!tech) {
@@ -815,6 +818,9 @@
       }
       localStorage.setItem('lmsi_pin_ok', '1');
       localStorage.setItem('lmsi_tech_name', tech);
+      if (tok) {
+        localStorage.setItem('lmsi_gh_token', tok);
+      }
       document.getElementById('pinOverlay').style.display = 'none';
       initTechnicianSession(tech);
     }
@@ -837,68 +843,11 @@
       return normalizarTexto(s).replace(/[^a-z0-9]/g, '');
     }
 
-    function sanitizeFilePart(s) {
-      return String(s || 'Visita')
-        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-zA-Z0-9_-]+/g, '_')
-        .replace(/^_+|_+$/g, '') || 'Edificio';
+    function getRondaStorageKey() {
+      return 'lmsi_ronda_full_v1_' + slugifyTech(currentTech);
     }
 
-    function getStorageKey() {
-      return 'lmsi_visita_state_v3_' + slugifyTech(currentTech);
-    }
-
-    function getPartSessionKey() {
-      const edif = currentStoreName || 'Geral';
-      const dt = document.getElementById('visitDate').value || new Date().toISOString().slice(0, 10);
-      return `${slugifyTech(currentTech)}__${sanitizeFilePart(edif)}__${dt}`;
-    }
-
-    function getNextPartNumber() {
-      const key = getPartSessionKey();
-      const curr = partCounterBySession[key] || 0;
-      return curr + 1;
-    }
-
-    function isFirstPartSession() {
-      return getNextPartNumber() === 1;
-    }
-
-    function refreshPartBadge() {
-      const nextNum = getNextPartNumber();
-      const badge = document.getElementById('partCounterBadge');
-      const modalNum = document.getElementById('modalNextPartNum');
-      if (badge) badge.textContent = `Próxima: Parte ${nextNum}`;
-      if (modalNum) modalNum.textContent = String(nextNum);
-    }
-
-    function refreshInstallationFlowBadge() {
-      const pill = document.getElementById('instSaveStatusBadge');
-      if (!pill) return;
-      const key = getPartSessionKey();
-      const lastExp = exportedSummaryBySession[key];
-
-      if (hasUnsavedStoreChanges) {
-        pill.className = 'inst-status-pill';
-        pill.textContent = lastExp
-          ? `Alterações pendentes após ${lastExp}`
-          : 'Por gravar nesta instalação';
-      } else if (lastExp) {
-        pill.className = 'inst-status-pill saved';
-        pill.textContent = `Gravado (${lastExp})`;
-      } else {
-        pill.className = 'inst-status-pill';
-        pill.textContent = 'Por gravar nesta instalação';
-      }
-    }
-
-    function markDirtyAndSave() {
-      hasUnsavedStoreChanges = true;
-      refreshInstallationFlowBadge();
-      saveLocalState();
-    }
-
-    function initTechnicianSession(tech) {
+    async function initTechnicianSession(tech) {
       currentTech = tech;
       const slug = slugifyTech(tech);
       window.LMSI_DATA_B64 = null;
@@ -907,25 +856,24 @@
 
       visitsByStore = {};
       conservacaoRows = createDefaultConservacao();
-      anexoRows = createDefaultAnexoRows(true);
+      anexoRows = createDefaultAnexoRows();
+      afetacaoVal = '';
+      softwareVal = '';
       auditorNotes = '';
       currentStoreName = '';
-      hasUnsavedStoreChanges = false;
 
-      loadLocalState();
-      refreshPartBadge();
-      refreshInstallationFlowBadge();
+      await restorePersistedRonda();
+      syncAfetacaoAndNotesInputs();
       renderConservacaoTable();
       renderAnexoRows();
       updateRondaCounter();
-      checkMemoryPressure();
 
       loadScriptAsync(`dados_lmsi_${slug}.js?t=${Date.now()}`, () => {
         loadScriptAsync(`fotos_ronda_${slug}.js?t=${Date.now()}`, () => {
           loadEmbeddedJsData();
           applyTempPhotosForCurrentStore();
           renderAnexoRows();
-          saveLocalState();
+          persistAllState(false);
         });
       });
     }
@@ -999,6 +947,18 @@
       filterBuildingsList(false);
     }
 
+    function storeHasWorkDone(storeName) {
+      const draft = visitsByStore[storeName];
+      if (!draft) return false;
+      const hasCons = Array.isArray(draft.conservacaoRows) && draft.conservacaoRows.some(r => r.estado);
+      const hasAnexo = Array.isArray(draft.anexoRows) && draft.anexoRows.some(r =>
+        r.foto || (r.anomalia && r.anomalia.trim()) || (r.acao && r.acao.trim()) ||
+        (r.eq && r.eq.trim() && !isCertificadoOuElevador(r.eq))
+      );
+      const hasNotes = !!(draft.auditorNotes && draft.auditorNotes.trim());
+      return hasCons || hasAnexo || hasNotes || draft.touched;
+    }
+
     function filterBuildingsList(autoSelectFirst) {
       const selectedCompany = document.getElementById('companySelect').value;
       const searchNorm = normalizarTexto(document.getElementById('buildingSearchInput').value);
@@ -1032,13 +992,15 @@
         opt.textContent = st.edif;
         sel.appendChild(opt);
 
+        const visited = storeHasWorkDone(st.edif);
         const div = document.createElement('div');
         div.className = 'edificio-option-item' + (String(idx) === String(sel.value) ? ' active' : '');
-        div.innerHTML = `<span>${escapeHtml(st.edif)}</span><span style="font-size:11px; color:var(--muted);">${escapeHtml(st.emp || '')}</span>`;
+        div.innerHTML = `
+          <span>${escapeHtml(st.edif)} <span style="font-size:11px; color:var(--muted);">(${escapeHtml(st.emp || '')})</span></span>
+          ${visited ? '<span class="edificio-visited-tag">✓ Registado</span>' : ''}
+        `;
         div.onclick = () => {
-          if (String(idx) !== String(sel.value) && !confirmLeaveCurrentStoreIfDirty()) {
-            return;
-          }
+          saveCurrentStoreDraft(false);
           sel.value = idx;
           document.getElementById('edificioMenu').classList.remove('open');
           onStoreChange();
@@ -1049,22 +1011,18 @@
       if (!autoSelectFirst && prevVal !== '' && filteredStoreIndices.includes(Number(prevVal))) {
         sel.value = prevVal;
       } else if (autoSelectFirst || filteredStoreIndices.length === 1) {
-        sel.value = filteredStoreIndices[0];
+        const targetIdx = currentStoreName
+          ? filteredStoreIndices.find(i => storesData[i].edif === currentStoreName)
+          : undefined;
+        sel.value = (targetIdx !== undefined) ? targetIdx : filteredStoreIndices[0];
         onStoreChange();
       }
     }
 
-    function confirmLeaveCurrentStoreIfDirty() {
-      if (!currentStoreName || !hasUnsavedStoreChanges) return true;
-      return confirm(
-        `A instalação "${currentStoreName}" tem alterações/fotos ainda não guardadas em JSON.\n` +
-        `Queres mudar de instalação mesmo assim? (Recomendado clicar em "Gravar Instalação Atual" primeiro)`
-      );
-    }
-
     function nextVisitInstallation() {
-      if (!confirmLeaveCurrentStoreIfDirty()) return;
-      saveCurrentStoreDraft();
+      saveCurrentStoreDraft(false);
+      persistAllState(true);
+
       const sel = document.getElementById('storeSelect');
       if (filteredStoreIndices.length > 0) {
         const currPos = filteredStoreIndices.indexOf(Number(sel.value));
@@ -1075,36 +1033,76 @@
         const nextIdx = (Number(sel.value) + 1) % storesData.length;
         sel.value = nextIdx;
         onStoreChange();
-      } else {
-        conservacaoRows = createDefaultConservacao();
-        anexoRows = createDefaultAnexoRows(isFirstPartSession());
-        auditorNotes = '';
-        hasUnsavedStoreChanges = false;
-        refreshInstallationFlowBadge();
-        renderConservacaoTable();
-        renderAnexoRows();
-        saveLocalState();
       }
       updateRondaCounter();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function saveCurrentStoreDraft() {
+    function onVisitDateChange() {
+      markTouchedAndPersist();
+    }
+
+    function onAfetacaoOrSoftwareChange() {
+      afetacaoVal = document.getElementById('afetacaoInput').value;
+      softwareVal = document.getElementById('softwareInput').value;
+      markTouchedAndPersist();
+    }
+
+    function onAuditorNotesChange() {
+      auditorNotes = document.getElementById('auditorNotesInput').value;
+      markTouchedAndPersist();
+    }
+
+    function syncAfetacaoAndNotesInputs() {
+      const afEl = document.getElementById('afetacaoInput');
+      const swEl = document.getElementById('softwareInput');
+      const ntEl = document.getElementById('auditorNotesInput');
+      if (afEl) afEl.value = afetacaoVal || '';
+      if (swEl) swEl.value = softwareVal || '';
+      if (ntEl) ntEl.value = auditorNotes || '';
+    }
+
+    function saveCurrentStoreDraft(markTouched = false) {
       const key = (currentStoreName || '').trim();
       if (!key) return;
+      const activeStore = getActiveStoreObj();
+      const prev = visitsByStore[key] || {};
       visitsByStore[key] = {
-        visitDate: document.getElementById('visitDate').value,
+        storeName: key,
+        company: activeStore ? (activeStore.emp || '') : (prev.company || document.getElementById('companySelect').value || ''),
+        visitDate: document.getElementById('visitDate').value || new Date().toISOString().slice(0, 10),
+        afetacao: afetacaoVal,
+        software: softwareVal,
         conservacaoRows: JSON.parse(JSON.stringify(conservacaoRows)),
         anexoRows: JSON.parse(JSON.stringify(anexoRows)),
-        auditorNotes: auditorNotes
+        temasLegais: activeStore && activeStore.temas ? JSON.parse(JSON.stringify(activeStore.temas)) : (prev.temasLegais || null),
+        auditorNotes: auditorNotes,
+        touched: markTouched ? true : !!prev.touched,
+        updatedAt: new Date().toISOString()
       };
       updateRondaCounter();
     }
 
     function updateRondaCounter() {
-      const count = Object.keys(visitsByStore).length;
+      const allKeys = Object.keys(visitsByStore);
+      const activeKeys = allKeys.filter(k => storeHasWorkDone(k));
+      const count = activeKeys.length > 0 ? activeKeys.length : allKeys.length;
+
+      let totalPhotos = 0;
+      allKeys.forEach(k => {
+        const rows = visitsByStore[k].anexoRows || [];
+        totalPhotos += rows.filter(r => r.foto).length;
+      });
+
+      const storePhotos = anexoRows.filter(r => r.foto).length;
+      const storePhotoBadge = document.getElementById('storePhotosBadge');
+      if (storePhotoBadge) storePhotoBadge.textContent = `${storePhotos} foto(s) nesta instalação`;
+
       const lbl = document.getElementById('rondaCounterLbl');
-      if (lbl) lbl.textContent = `Instalações trabalhadas hoje (${currentTech || '—'}): ${count}`;
+      if (lbl) lbl.textContent = `Instalações na ronda: ${count} (${totalPhotos} fotos)`;
+
+      const topBtn = document.getElementById('headerSaveRondaBtn');
+      if (topBtn) topBtn.textContent = `📤 Guardar Ronda (${count})`;
     }
 
     function onStoreChange() {
@@ -1112,34 +1110,39 @@
       if (idx === '' || !storesData[idx]) return;
       const st = storesData[idx];
       currentStoreName = st.edif || '';
-      hasUnsavedStoreChanges = false;
       document.getElementById('edificioTriggerText').textContent = currentStoreName || 'Edifício';
       document.getElementById('currentEdifSummary').textContent = `Edifício: ${currentStoreName || '—'} (${st.emp || '—'})`;
-
-      renderLegalRequirementsByTheme(st);
 
       if (visitsByStore[currentStoreName]) {
         const saved = visitsByStore[currentStoreName];
         if (saved.visitDate) document.getElementById('visitDate').value = saved.visitDate;
+        if (Array.isArray(saved.temasLegais) && saved.temasLegais.length > 0) {
+          st.temas = JSON.parse(JSON.stringify(saved.temasLegais));
+        }
+        afetacaoVal = (saved.afetacao !== undefined) ? saved.afetacao : (st.afetacao || '');
+        softwareVal = (saved.software !== undefined) ? saved.software : (st.software || '');
         conservacaoRows = Array.isArray(saved.conservacaoRows)
           ? JSON.parse(JSON.stringify(saved.conservacaoRows))
           : createDefaultConservacaoFromStore(st);
         anexoRows = Array.isArray(saved.anexoRows) && saved.anexoRows.length
           ? JSON.parse(JSON.stringify(saved.anexoRows))
-          : createDefaultAnexoRows(isFirstPartSession());
+          : createDefaultAnexoRows();
         auditorNotes = saved.auditorNotes || '';
       } else {
+        afetacaoVal = st.afetacao || '';
+        softwareVal = st.software || '';
         conservacaoRows = createDefaultConservacaoFromStore(st);
-        anexoRows = createDefaultAnexoRows(isFirstPartSession());
+        anexoRows = createDefaultAnexoRows();
         auditorNotes = '';
       }
 
-      refreshPartBadge();
-      refreshInstallationFlowBadge();
+      syncAfetacaoAndNotesInputs();
+      renderLegalRequirementsByTheme(st);
       applyTempPhotosForCurrentStore();
       renderConservacaoTable();
       renderAnexoRows();
-      saveLocalState();
+      saveCurrentStoreDraft(false);
+      filterBuildingsList(false);
     }
 
     function createDefaultConservacaoFromStore(st) {
@@ -1190,6 +1193,7 @@
         Object.keys(mapTemas).forEach(k => {
           temas.push({ tema: k, itens: mapTemas[k] });
         });
+        st.temas = temas;
       }
 
       let totalProblems = 0;
@@ -1251,30 +1255,14 @@
     function getActiveStoreObj() {
       const idx = document.getElementById('storeSelect').value;
       if (idx === '' || !storesData[idx]) return null;
-      const st = storesData[idx];
-      if (!Array.isArray(st.temas)) {
-        const mapTemas = {};
-        if (st.emp) (mapTemas['Identificação'] = mapTemas['Identificação'] || []).push({ label: 'Empresa', valor: st.emp, problema: false });
-        if (st.edif) (mapTemas['Identificação'] = mapTemas['Identificação'] || []).push({ label: 'Edifício', valor: st.edif, problema: false });
-        (st.needs || []).forEach(n => {
-          const tema = n.tema || mapCategoryToTheme(n.cat || 'Geral');
-          const valor = n.valor || n.msg || '';
-          (mapTemas[tema] = mapTemas[tema] || []).push({
-            label: n.label || n.cat || 'Item',
-            valor,
-            problema: n.problema !== undefined ? !!n.problema : detectIsProblem(valor)
-          });
-        });
-        st.temas = Object.keys(mapTemas).map(k => ({ tema: k, itens: mapTemas[k] }));
-      }
-      return st;
+      return storesData[idx];
     }
 
     function updateLegalItem(tIdx, iIdx, field, val) {
       const st = getActiveStoreObj();
       if (!st || !st.temas[tIdx] || !st.temas[tIdx].itens[iIdx]) return;
       st.temas[tIdx].itens[iIdx][field] = val;
-      markDirtyAndSave();
+      markTouchedAndPersist();
     }
 
     function toggleLegalProblem(tIdx, iIdx) {
@@ -1282,7 +1270,7 @@
       if (!st || !st.temas[tIdx] || !st.temas[tIdx].itens[iIdx]) return;
       st.temas[tIdx].itens[iIdx].problema = !st.temas[tIdx].itens[iIdx].problema;
       renderLegalRequirementsByTheme(st);
-      markDirtyAndSave();
+      markTouchedAndPersist();
     }
 
     function addLegalItem(tIdx) {
@@ -1290,7 +1278,7 @@
       if (!st || !st.temas[tIdx]) return;
       st.temas[tIdx].itens.push({ label: 'Novo apontamento', valor: '', problema: false });
       renderLegalRequirementsByTheme(st);
-      markDirtyAndSave();
+      markTouchedAndPersist();
     }
 
     function mapCategoryToTheme(cat) {
@@ -1350,14 +1338,14 @@
     function updateConservacaoEmpresa(idx, val) {
       if (!conservacaoRows[idx]) return;
       conservacaoRows[idx].empresa = val;
-      markDirtyAndSave();
+      markTouchedAndPersist();
     }
 
     function setConservacaoEstado(idx, estadoId) {
       if (!conservacaoRows[idx]) return;
       conservacaoRows[idx].estado = (conservacaoRows[idx].estado === estadoId) ? '' : estadoId;
       renderConservacaoTable();
-      markDirtyAndSave();
+      markTouchedAndPersist();
     }
 
     function applyTempPhotosForCurrentStore() {
@@ -1483,7 +1471,7 @@
           refreshEstadoControlsForRow(idx);
         }
       }
-      markDirtyAndSave();
+      markTouchedAndPersist();
     }
 
     function updateEstadoInput(idx, val) {
@@ -1495,7 +1483,7 @@
           btn.classList.toggle('active', btn.textContent.trim() === val.trim());
         });
       }
-      markDirtyAndSave();
+      markTouchedAndPersist();
     }
 
     function selectEstadoPill(idx, val) {
@@ -1509,7 +1497,7 @@
           btn.classList.toggle('active', btn.textContent.trim() === val);
         });
       }
-      markDirtyAndSave();
+      markTouchedAndPersist();
     }
 
     function refreshEstadoControlsForRow(idx) {
@@ -1538,7 +1526,7 @@
       anexoRows.push(newRow);
       highlightedRowId = newRow.id;
       renderAnexoRows();
-      markDirtyAndSave();
+      markTouchedAndPersist();
       scrollToRowId(newRow.id);
     }
 
@@ -1549,7 +1537,7 @@
         anexoRows.splice(idx, 1);
       }
       renderAnexoRows();
-      markDirtyAndSave();
+      markTouchedAndPersist();
     }
 
     function handleRowPhoto(e, idx) {
@@ -1559,7 +1547,7 @@
         anexoRows[idx].foto = dataUrl;
         highlightedRowId = anexoRows[idx].id;
         renderAnexoRows();
-        markDirtyAndSave();
+        markTouchedAndPersist();
         scrollToRowId(anexoRows[idx].id);
       });
       e.target.value = '';
@@ -1586,7 +1574,7 @@
         }
         highlightedRowId = targetRow.id;
         renderAnexoRows();
-        markDirtyAndSave();
+        markTouchedAndPersist();
         scrollToRowId(targetRow.id);
       });
       e.target.value = '';
@@ -1623,111 +1611,71 @@
       reader.readAsDataURL(file);
     }
 
-    /* Modal e Exportacao por Instalação / Partes vs Completo */
-    function openSaveOptionsModal() {
-      saveCurrentStoreDraft();
-      refreshPartBadge();
-      const storeLabel = currentStoreName || 'Instalação Atual';
-      const approxBytes = estimateCurrentPayloadBytes();
-      const mbStr = (approxBytes / (1024 * 1024)).toFixed(2);
-      const photoCount = anexoRows.filter(r => r.foto).length;
-      document.getElementById('modalStoreName').textContent = storeLabel;
-      document.getElementById('saveModalSummary').innerHTML =
-        `Instalação: <strong>${escapeHtml(storeLabel)}</strong> · Anexo atual: <strong>${anexoRows.length} linha(s)</strong> (${photoCount} foto(s)) · Tamanho estimado: <strong>${mbStr} MB</strong>.<br/>` +
-        `Este ficheiro é <strong>apenas desta instalação</strong>. Usa <strong>Parte</strong> para continuações e <strong>Completo</strong> no último envio desta instalação antes de avançares.`;
-      document.getElementById('saveOptionsModal').classList.add('open');
-    }
-
-    function closeSaveOptionsModal(ev) {
-      if (ev && ev.target && ev.target.id !== 'saveOptionsModal') return;
-      document.getElementById('saveOptionsModal').classList.remove('open');
-    }
-
-    async function exportVisitPart() {
-      const partNum = getNextPartNumber();
-      const key = getPartSessionKey();
-      const ok = await triggerVisitJsonDownload({
-        modo: 'parte',
-        parteNumero: partNum,
-        suffixLabel: `Parte${partNum}`
-      });
-      if (ok) {
-        partCounterBySession[key] = partNum;
-        exportedSummaryBySession[key] = `Parte ${partNum}`;
-        hasUnsavedStoreChanges = false;
-        anexoRows = createDefaultAnexoRows(false);
-        highlightedRowId = null;
-        if (currentStoreName && visitsByStore[currentStoreName]) {
-          visitsByStore[currentStoreName].anexoRows = JSON.parse(JSON.stringify(anexoRows));
-        }
-        refreshPartBadge();
-        refreshInstallationFlowBadge();
-        renderAnexoRows();
-        saveLocalState();
-        closeSaveOptionsModal();
-      }
-    }
-
-    async function exportVisitComplete(clearAnnexAfter, goNextStoreAfter) {
-      const partNum = getNextPartNumber();
-      const key = getPartSessionKey();
-      const hasPriorParts = partNum > 1;
-      const suffix = hasPriorParts ? `Parte${partNum}_Completo` : 'Completo';
-
-      const ok = await triggerVisitJsonDownload({
-        modo: 'completo',
-        parteNumero: hasPriorParts ? partNum : null,
-        completo: true,
-        suffixLabel: suffix
-      });
-      if (ok) {
-        if (hasPriorParts) {
-          partCounterBySession[key] = partNum;
-        }
-        exportedSummaryBySession[key] = suffix;
-        hasUnsavedStoreChanges = false;
-        if (clearAnnexAfter) {
-          anexoRows = createDefaultAnexoRows(false);
-          highlightedRowId = null;
-          if (currentStoreName && visitsByStore[currentStoreName]) {
-            visitsByStore[currentStoreName].anexoRows = JSON.parse(JSON.stringify(anexoRows));
-          }
-          renderAnexoRows();
-        }
-        refreshPartBadge();
-        refreshInstallationFlowBadge();
-        saveLocalState();
-        closeSaveOptionsModal();
-        if (goNextStoreAfter) {
-          nextVisitInstallation();
-        }
-      }
-    }
-
-    async function triggerVisitJsonDownload(opts) {
-      saveCurrentStoreDraft();
-      const storeName = currentStoreName || 'Edificio';
+    /* Construção do JSON consolidado de TODAS as instalações da ronda */
+    function buildConsolidatedRondaPayload() {
+      saveCurrentStoreDraft(false);
       const techSlug = slugifyTech(currentTech || 'auditor');
-      const dt = document.getElementById('visitDate').value || new Date().toISOString().slice(0, 10);
-      const activeStore = getActiveStoreObj();
+      const dtRonda = document.getElementById('visitDate').value || new Date().toISOString().slice(0, 10);
 
-      const payload = {
-        auditor: currentTech,
-        technician: currentTech,
-        storeName: storeName,
-        company: activeStore ? (activeStore.emp || '') : document.getElementById('companySelect').value,
-        visitDate: dt,
-        modoExportacao: opts.modo,
-        parteNumero: opts.parteNumero || null,
-        completo: !!opts.completo,
-        conservacaoRows: JSON.parse(JSON.stringify(conservacaoRows)),
-        anexoRows: JSON.parse(JSON.stringify(anexoRows)),
-        temasLegais: activeStore && activeStore.temas ? JSON.parse(JSON.stringify(activeStore.temas)) : null,
-        auditorNotes: auditorNotes,
-        savedAt: new Date().toISOString()
+      const allKeys = Object.keys(visitsByStore);
+      const workedKeys = allKeys.filter(k => storeHasWorkDone(k));
+      const keysToExport = workedKeys.length > 0 ? workedKeys : allKeys;
+
+      const instalacoes = keysToExport.map(k => {
+        const item = visitsByStore[k];
+        return {
+          storeName: item.storeName || k,
+          company: item.company || '',
+          visitDate: item.visitDate || dtRonda,
+          afetacao: item.afetacao || '',
+          software: item.software || '',
+          conservacaoRows: JSON.parse(JSON.stringify(item.conservacaoRows || [])),
+          anexoRows: JSON.parse(JSON.stringify(item.anexoRows || [])),
+          temasLegais: item.temasLegais ? JSON.parse(JSON.stringify(item.temasLegais)) : null,
+          auditorNotes: item.auditorNotes || ''
+        };
+      });
+
+      const firstInst = instalacoes[0] || {
+        storeName: currentStoreName || 'Edificio',
+        company: '',
+        visitDate: dtRonda,
+        afetacao: afetacaoVal,
+        software: softwareVal,
+        conservacaoRows,
+        anexoRows,
+        temasLegais: null,
+        auditorNotes
       };
 
-      const fileName = `Visita_${sanitizeFilePart(storeName)}_${techSlug}_${dt}_${opts.suffixLabel}.json`;
+      return {
+        tipo: 'ronda_completa',
+        auditor: currentTech,
+        technician: currentTech,
+        techSlug: techSlug,
+        dataRonda: dtRonda,
+        totalInstalacoes: instalacoes.length,
+        instalacoes: instalacoes,
+        /* Compatibilidade retroativa com campos de 1.ª instalação */
+        storeName: firstInst.storeName,
+        company: firstInst.company,
+        visitDate: firstInst.visitDate,
+        afetacao: firstInst.afetacao,
+        software: firstInst.software,
+        conservacaoRows: firstInst.conservacaoRows,
+        anexoRows: firstInst.anexoRows,
+        temasLegais: firstInst.temasLegais,
+        auditorNotes: firstInst.auditorNotes,
+        savedAt: new Date().toISOString()
+      };
+    }
+
+    /* Botão único no final da ronda para guardar no telemóvel */
+    async function exportFullRondaJson() {
+      const payload = buildConsolidatedRondaPayload();
+      const dt = payload.dataRonda || new Date().toISOString().slice(0, 10);
+      const techSlug = payload.techSlug || 'auditor';
+      const fileName = `Ronda_${techSlug}_${dt}_${payload.totalInstalacoes}edif.json`;
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
 
       try {
@@ -1735,10 +1683,10 @@
           try {
             await navigator.share({
               title: fileName,
-              text: `Visita Técnica LMSI — ${storeName} (${opts.suffixLabel})`,
+              text: `Ronda Completa LMSI (${currentTech}) — ${payload.totalInstalacoes} instalação(ões)`,
               files: [new File([blob], fileName, { type: 'application/json' })]
             });
-            return true;
+            return;
           } catch (_) {}
         }
 
@@ -1749,89 +1697,172 @@
         document.body.appendChild(a);
         a.click();
         a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 2000);
-        return true;
+        setTimeout(() => URL.revokeObjectURL(url), 2500);
       } catch (err) {
-        alert('Erro ao gerar ficheiro JSON: ' + err.message);
-        return false;
+        alert('Erro ao guardar ficheiro JSON da ronda: ' + err.message);
       }
     }
 
-    /* Monitorizacao preventiva de memoria */
-    function estimateCurrentPayloadBytes() {
+    /* Auto-save contínuo (IndexedDB local ilimitado + GitHub opcional em segundo plano) */
+    function markTouchedAndPersist() {
+      saveCurrentStoreDraft(true);
+      persistAllState(true);
+    }
+
+    async function persistAllState(triggerRemoteSync = true) {
+      saveCurrentStoreDraft(false);
+      if (!currentTech) return;
+
+      const stateSnapshot = {
+        storeName: currentStoreName,
+        visitDate: document.getElementById('visitDate').value,
+        visitsByStore,
+        updatedAt: new Date().toISOString()
+      };
+
+      const ok = await idbPutRonda(getRondaStorageKey(), stateSnapshot);
+      const nowStr = new Date().toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const statusEl = document.getElementById('autoSyncStatus');
+
+      if (ok && statusEl) {
+        const hasToken = !!(localStorage.getItem('lmsi_gh_token') || '').trim();
+        statusEl.textContent = hasToken
+          ? `💾 Guardado localmente (${nowStr}) · a preparar sync...`
+          : `💾 Auto-guardado no telemóvel às ${nowStr}`;
+      }
+
+      if (triggerRemoteSync) {
+        scheduleGitHubAutoSync();
+      }
+    }
+
+    async function restorePersistedRonda() {
+      if (!currentTech) return;
+      const saved = await idbGetRonda(getRondaStorageKey());
+      if (!saved) return;
+      if (saved.storeName) currentStoreName = saved.storeName;
+      if (saved.visitDate) document.getElementById('visitDate').value = saved.visitDate;
+      if (saved.visitsByStore && typeof saved.visitsByStore === 'object') {
+        visitsByStore = saved.visitsByStore;
+        if (currentStoreName && visitsByStore[currentStoreName]) {
+          afetacaoVal = visitsByStore[currentStoreName].afetacao || '';
+          softwareVal = visitsByStore[currentStoreName].software || '';
+          auditorNotes = visitsByStore[currentStoreName].auditorNotes || '';
+        }
+      }
+    }
+
+    async function clearCurrentRondaData() {
+      const ok = confirm(
+        'Queres limpar da memória do telemóvel todas as visitas guardadas nesta ronda?\n' +
+        '(Faz isto apenas depois de já teres guardado o ficheiro JSON no telemóvel / importado no Excel.)'
+      );
+      if (!ok) return;
+      visitsByStore = {};
+      conservacaoRows = createDefaultConservacao();
+      anexoRows = createDefaultAnexoRows();
+      afetacaoVal = '';
+      softwareVal = '';
+      auditorNotes = '';
+      await idbDeleteRonda(getRondaStorageKey());
+      if (currentStoreName) {
+        const idx = storesData.findIndex(s => s.edif === currentStoreName);
+        if (idx >= 0) {
+          document.getElementById('storeSelect').value = idx;
+          onStoreChange();
+        }
+      }
+      syncAfetacaoAndNotesInputs();
+      renderConservacaoTable();
+      renderAnexoRows();
+      updateRondaCounter();
+      filterBuildingsList(false);
+      document.getElementById('autoSyncStatus').textContent = '🧹 Memória da ronda limpa';
+    }
+
+    function scheduleGitHubAutoSync() {
+      const token = (localStorage.getItem('lmsi_gh_token') || '').trim();
+      if (!token || !currentTech) return;
+
+      if (ghSyncTimer) clearTimeout(ghSyncTimer);
+      ghSyncTimer = setTimeout(() => {
+        runGitHubAutoSync(token);
+      }, 3500);
+    }
+
+    async function runGitHubAutoSync(token) {
+      if (ghSyncInProgress) {
+        ghSyncPendingAgain = true;
+        return;
+      }
+      ghSyncInProgress = true;
+      const statusEl = document.getElementById('autoSyncStatus');
+      if (statusEl) statusEl.textContent = '⏳ A sincronizar JSON da ronda no GitHub...';
+
       try {
-        const sample = JSON.stringify({
-          anexoRows,
-          conservacaoRows,
-          visitsByStore
+        const payload = buildConsolidatedRondaPayload();
+        const techSlug = payload.techSlug || 'auditor';
+        const dt = payload.dataRonda || new Date().toISOString().slice(0, 10);
+        const repoPath = `${GITHUB_PASTA_VISITAS}/Ronda_${techSlug}_${dt}.json`;
+        const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${repoPath}`;
+
+        let currentSha = null;
+        const getRes = await fetch(`${apiUrl}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github+json'
+          }
         });
-        return new Blob([sample]).size;
-      } catch (_) {
-        return 0;
+        if (getRes.ok) {
+          const getJson = await getRes.json();
+          currentSha = getJson.sha || null;
+        }
+
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const b64Content = encodeUtf8Base64(jsonStr);
+
+        const bodyObj = {
+          message: `Auto-sync ronda ${currentTech} (${dt}) - ${payload.totalInstalacoes} instalacao(oes)`,
+          content: b64Content,
+          branch: GITHUB_BRANCH
+        };
+        if (currentSha) bodyObj.sha = currentSha;
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(bodyObj)
+        });
+
+        const nowStr = new Date().toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+        if (putRes.ok) {
+          if (statusEl) statusEl.textContent = `✅ Ronda sincronizada no JSON às ${nowStr}`;
+        } else {
+          if (statusEl) statusEl.textContent = `⚠️ Guardado local (GitHub HTTP ${putRes.status})`;
+        }
+      } catch (err) {
+        const nowStr = new Date().toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+        if (statusEl) statusEl.textContent = `📴 Offline — guardado no telemóvel (${nowStr})`;
+      } finally {
+        ghSyncInProgress = false;
+        if (ghSyncPendingAgain) {
+          ghSyncPendingAgain = false;
+          scheduleGitHubAutoSync();
+        }
       }
     }
 
-    function checkMemoryPressure(storageQuotaHit = false) {
-      const banner = document.getElementById('memoryWarningBanner');
-      const textEl = document.getElementById('memoryWarningText');
-      if (!banner || !textEl) return;
-
-      const bytes = estimateCurrentPayloadBytes();
-      const mb = (bytes / (1024 * 1024)).toFixed(2);
-      const photoCount = anexoRows.filter(r => r.foto).length;
-
-      let heapRatio = 0;
-      if (performance && performance.memory && performance.memory.jsHeapSizeLimit) {
-        heapRatio = performance.memory.usedJSHeapSize / performance.memory.jsHeapSizeLimit;
+    function encodeUtf8Base64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
       }
-
-      if (storageQuotaHit || bytes >= MEMORY_CRITICAL_BYTES || heapRatio >= 0.75) {
-        banner.className = 'mem-banner show critical';
-        textEl.textContent = `🚨 Memória quase no limite (${mb} MB · ${photoCount} foto(s)). Guarda já uma Parte para libertar memória!`;
-      } else if (bytes >= MEMORY_WARN_BYTES || photoCount >= 18 || heapRatio >= 0.55) {
-        banner.className = 'mem-banner show';
-        textEl.textContent = `⚠️ Aviso preventivo de memória (${mb} MB · ${photoCount} foto(s)). Recomendado guardar por Partes antes de encher.`;
-      } else {
-        banner.className = 'mem-banner';
-      }
-    }
-
-    function saveLocalState() {
-      saveCurrentStoreDraft();
-      if (!currentTech) return;
-      let quotaHit = false;
-      try {
-        localStorage.setItem(getStorageKey(), JSON.stringify({
-          storeName: currentStoreName,
-          visitDate: document.getElementById('visitDate').value,
-          conservacaoRows,
-          anexoRows,
-          auditorNotes,
-          visitsByStore,
-          partCounterBySession,
-          exportedSummaryBySession
-        }));
-      } catch (_) {
-        quotaHit = true;
-      }
-      checkMemoryPressure(quotaHit);
-    }
-
-    function loadLocalState() {
-      if (!currentTech) return;
-      try {
-        const raw = localStorage.getItem(getStorageKey());
-        if (!raw) return;
-        const data = JSON.parse(raw);
-        if (data.storeName) currentStoreName = data.storeName;
-        if (data.visitDate) document.getElementById('visitDate').value = data.visitDate;
-        if (data.visitsByStore && typeof data.visitsByStore === 'object') visitsByStore = data.visitsByStore;
-        if (data.partCounterBySession && typeof data.partCounterBySession === 'object') partCounterBySession = data.partCounterBySession;
-        if (data.exportedSummaryBySession && typeof data.exportedSummaryBySession === 'object') exportedSummaryBySession = data.exportedSummaryBySession;
-        if (Array.isArray(data.conservacaoRows) && data.conservacaoRows.length) conservacaoRows = data.conservacaoRows;
-        if (Array.isArray(data.anexoRows) && data.anexoRows.length) anexoRows = data.anexoRows;
-        if (typeof data.auditorNotes === 'string') auditorNotes = data.auditorNotes;
-      } catch (_) {}
+      return btoa(bin);
     }
 
     function escapeHtml(s) {
