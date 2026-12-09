@@ -1,0 +1,2750 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Visitas Técnicas LMSI - Ronda Contínua</title>
+  <style>
+    :root {
+      --primary: #1f4e79;
+      --primary-dark: #143554;
+      --accent: #2e75b6;
+      --teal: #3b6e75;
+      --olive: #38761d;
+      --success: #00b050;
+      --warning: #ffc000;
+      --danger: #c00000;
+      --grey-dot: #808080;
+      --bg: #f3f6f9;
+      --card: #ffffff;
+      --border: #d8e0e8;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 92px;
+    }
+
+    /* Ecrã de bloqueio / Auditor */
+    #pinOverlay {
+      position: fixed; inset: 0; background: linear-gradient(135deg, #143554, #1f4e79);
+      z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .pin-card {
+      background: #fff; border-radius: 16px; max-width: 400px; width: 100%;
+      padding: 26px 22px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .pin-card h2 { margin: 0 0 8px; color: var(--primary); font-size: 20px; }
+    .pin-card p { margin: 0 0 14px; color: var(--muted); font-size: 13px; line-height: 1.4; }
+    .pin-input {
+      width: 100%; padding: 12px; font-size: 14.5px; text-align: center;
+      border: 2px solid var(--border); border-radius: 10px; margin-bottom: 10px; font-weight: 700;
+      background: #fff;
+    }
+    .pin-hint {
+      font-size: 11.5px; color: var(--muted); text-align: left; margin: 2px 0 12px;
+      background: #f8fafc; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+    }
+
+    /* Barra Superior */
+    header {
+      background: var(--primary); color: #fff; padding: 10px 14px;
+      position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .header-single-line {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex-wrap: nowrap; overflow-x: auto;
+    }
+    .ronda-top-wrap {
+      display: flex; flex-direction: column; min-width: 0;
+    }
+    .ronda-top-label {
+      font-size: 14px; font-weight: 700; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis;
+    }
+    .auto-sync-status {
+      font-size: 11px; color: #cbd5e1; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis; margin-top: 2px;
+    }
+    .header-btns {
+      display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+    }
+    .btn-header-light {
+      background: #ffffff; color: var(--primary); border: none; border-radius: 8px;
+      padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .btn-header-save {
+      background: #217346; color: #ffffff; border: none; border-radius: 8px;
+      padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+
+    .btn {
+      border: none; border-radius: 8px; padding: 9px 13px; font-size: 13px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.08s ease, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-green { background: #217346; color: #fff; }
+    .btn-blue { background: #2b579a; color: #fff; }
+    .btn-amber { background: #e67e22; color: #fff; }
+    .btn-teal { background: #2a7b88; color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--border); }
+    .btn-danger { background: #c82333; color: #fff; }
+    .btn-xs { padding: 4px 8px; font-size: 11px; border-radius: 6px; }
+
+    .container { max-width: 1180px; margin: 12px auto; padding: 0 12px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .card-title {
+      font-size: 15px; font-weight: 700; color: var(--primary); margin: 0 0 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+
+    /* Seleção Empresa -> Edifício -> Data */
+    .main-selector-row {
+      display: grid; grid-template-columns: 1fr 1.45fr 170px; gap: 10px; align-items: end;
+    }
+    @media (max-width: 900px) {
+      .main-selector-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .main-selector-row { grid-template-columns: 1fr; }
+    }
+    .edificio-dropdown-wrap { position: relative; }
+    .edificio-trigger {
+      width: 100%; padding: 10px 11px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 14px; font-family: inherit; background: #fff; color: var(--text);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: pointer; text-align: left;
+    }
+    .edificio-trigger.placeholder .edificio-trigger-text {
+      color: var(--muted);
+    }
+    .edificio-trigger-text {
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .edificio-caret { color: var(--muted); font-size: 12px; flex-shrink: 0; }
+    .edificio-menu {
+      display: none; position: absolute; left: 0; right: 0; top: calc(100% + 4px);
+      background: #fff; border: 1px solid var(--border); border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16); z-index: 150; overflow: hidden;
+    }
+    .edificio-menu.open { display: block; }
+    .edificio-search-box {
+      padding: 8px; border-bottom: 1px solid var(--border); background: #f8fafc;
+    }
+    .edificio-search-box input {
+      padding: 8px 10px; font-size: 13.5px;
+    }
+    .edificio-options-list {
+      max-height: 240px; overflow-y: auto;
+    }
+    .edificio-option-item {
+      padding: 10px 12px; font-size: 13.5px; cursor: pointer; border-bottom: 1px solid #f1f5f9;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .edificio-option-item:last-child { border-bottom: none; }
+    .edificio-option-item:hover, .edificio-option-item.active {
+      background: #eff6ff; color: var(--primary); font-weight: 600;
+    }
+    .edificio-visited-tag {
+      font-size: 10.5px; background: #dcfce7; color: #166534; padding: 2px 6px;
+      border-radius: 999px; font-weight: 700; flex-shrink: 0;
+    }
+    .ronda-meta-row {
+      margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    }
+    .badge-inline {
+      font-size: 12px; font-weight: 600; color: var(--primary); background: #eff6ff;
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .badge-success-soft {
+      font-size: 12px; font-weight: 600; color: #166534; background: #dcfce7;
+      padding: 4px 10px; border-radius: 999px;
+    }
+    label.field-lbl { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    select, input[type="text"], input[type="password"], input[type="date"], textarea {
+      width: 100%; padding: 10px 11px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 14px; font-family: inherit; background: #fff; color: var(--text);
+    }
+    textarea { resize: vertical; min-height: 62px; }
+
+    /* Grid Afetação e Software */
+    .afetacao-grid {
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px;
+    }
+    @media (max-width: 720px) {
+      .afetacao-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Páginas (Obrigatoriedades Legais vs Evidências) */
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+
+    /* Obrigatoriedades Legais por Tema */
+    .theme-group {
+      border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; overflow: hidden;
+      background: #fff;
+    }
+    .theme-group.has-problem { border-color: #fca5a5; }
+    .theme-header {
+      background: #f8fafc; padding: 10px 12px; font-weight: 700; font-size: 13.5px;
+      color: var(--primary); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+    }
+    .theme-group.has-problem .theme-header {
+      background: #fef2f2; color: #991b1b; border-bottom-color: #fecaca;
+    }
+    .theme-badge {
+      font-size: 11px; padding: 3px 8px; border-radius: 999px; font-weight: 700;
+      background: #dcfce7; color: #166534;
+    }
+    .theme-badge.problem {
+      background: #fee2e2; color: #991b1b;
+    }
+    .theme-items {
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .legal-edit-row {
+      display: grid; grid-template-columns: 190px 1fr auto; gap: 8px; align-items: center;
+      padding: 8px 10px; border-radius: 8px; background: #f8fafc; border-left: 4px solid #94a3b8;
+      font-size: 13px;
+    }
+    .legal-edit-row.ok { background: #f0fdf4; border-left-color: var(--success); }
+    .legal-edit-row.problem { background: #fef2f2; border-left-color: #dc2626; }
+    .legal-edit-input {
+      padding: 7px 9px !important; font-size: 13px !important; background: rgba(255,255,255,0.92) !important;
+    }
+    .legal-edit-row.problem .legal-edit-input {
+      color: #b91c1c; font-weight: 700;
+    }
+    .legal-row-actions {
+      display: flex; gap: 5px; align-items: center; flex-wrap: wrap;
+    }
+    @media (max-width: 720px) {
+      .legal-edit-row { grid-template-columns: 1fr; }
+    }
+
+    /* Tabela Estado de Conservação (Evidências) */
+    .cons-intro { font-size: 13px; color: var(--text); margin: 0 0 10px; }
+    .cons-table {
+      width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden;
+    }
+    .cons-table th {
+      background: #f2f2f2; color: var(--olive); font-weight: 800; font-size: 12px;
+      text-transform: uppercase; padding: 10px 8px; border: 1px solid #e2e8f0; text-align: center;
+    }
+    .cons-table th:first-child { text-align: left; }
+    .cons-table td {
+      padding: 10px 8px; border: 1px solid #e2e8f0; font-size: 13px; vertical-align: middle;
+    }
+    .cons-table tr:nth-child(even) td { background: #f8fafc; }
+    .cons-emp-input {
+      width: 100%; padding: 7px 8px; font-size: 12.5px; text-align: center;
+      border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;
+    }
+    .dots-picker {
+      display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: nowrap;
+    }
+    .dot-btn {
+      width: 34px; height: 34px; border-radius: 50%; border: 2px solid transparent;
+      background: #fff; display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; padding: 0; transition: transform 0.1s, box-shadow 0.1s, border-color 0.15s;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .dot-btn:active { transform: scale(0.92); }
+    .dot-btn.selected {
+      border-color: #0f172a; background: #e2e8f0; transform: scale(1.08);
+      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.2);
+    }
+    .dot-circle {
+      width: 16px; height: 16px; border-radius: 50%; display: inline-block;
+    }
+    .dot-star {
+      font-size: 18px; line-height: 1; color: var(--grey-dot); display: inline-block;
+    }
+    .cons-legend {
+      margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
+    }
+    .cons-legend-title { font-weight: 800; font-size: 13px; margin-bottom: 8px; color: #000; }
+    .cons-legend-items {
+      display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; font-size: 12.5px;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+
+    @media (max-width: 680px) {
+      .cons-table thead { display: none; }
+      .cons-table, .cons-table tbody, .cons-table tr, .cons-table td { display: block; width: 100%; }
+      .cons-table tr {
+        border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px;
+        padding: 10px; background: #fff !important;
+      }
+      .cons-table td {
+        border: none; padding: 4px 0; text-align: left !important;
+      }
+      .cons-sys-name { font-weight: 700; font-size: 14px; color: var(--primary); margin-bottom: 4px; }
+      .cons-emp-wrap { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+      .cons-emp-input { text-align: left; }
+      .dots-picker { justify-content: space-between; padding-top: 4px; }
+      .dot-btn { width: 42px; height: 42px; }
+    }
+
+    /* Anexo A */
+    .anexo-header {
+      color: var(--teal); font-size: 17px; font-weight: 800; margin: 2px 0;
+    }
+    table.anexo-table {
+      width: 100%; border-collapse: collapse; background: #fff;
+    }
+    table.anexo-table th {
+      background: #7f7f7f; color: #fff; font-weight: 700; font-size: 13px;
+      padding: 10px; border: 1px solid #d0d0d0; text-align: center;
+    }
+    table.anexo-table td {
+      border: 1px solid #d0d0d0; padding: 10px; vertical-align: top;
+    }
+    .anexo-row-highlight {
+      outline: 3px solid var(--accent);
+      background: #f0f9ff !important;
+    }
+    .anexo-row-done td {
+      background: #f0fdf4;
+    }
+    .anexo-row-done td:first-child {
+      border-left: 4px solid #16a34a;
+    }
+    .done-status-tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 700; color: #166534; background: #dcfce7;
+      padding: 3px 8px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .eq-input-large {
+      min-height: 112px !important;
+      padding: 11px 12px !important;
+      font-size: 14.5px !important;
+      line-height: 1.4 !important;
+      font-weight: 600;
+      resize: vertical;
+    }
+    .desc-label { font-weight: 700; font-size: 12px; margin-top: 4px; display: flex; justify-content: space-between; align-items: center; }
+    .photo-box {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .photo-preview {
+      width: 180px; max-width: 100%; height: 135px; object-fit: contain;
+      border: 1px dashed #94a3b8; border-radius: 8px; background: #f8fafc;
+    }
+    .photo-preview-clickable {
+      cursor: zoom-in;
+      border-style: solid;
+      border-color: #cbd5e1;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .photo-preview-clickable:hover {
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+      transform: scale(1.02);
+    }
+    .photo-zoom-hint {
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Matriz GUT (Gravidade, Urgência, Tendência 0-10) */
+    .gut-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .gut-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .gut-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .gut-score-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #475569;
+      white-space: nowrap;
+    }
+    .gut-score-badge.gut-low {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .gut-score-badge.gut-med {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .gut-score-badge.gut-high {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .gut-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .gut-field {
+      min-width: 0;
+    }
+    .gut-field label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gut-select {
+      width: 100%;
+      padding: 6px 3px !important;
+      font-size: 13px !important;
+      font-weight: 700;
+      text-align: center;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    /* Modal de Ampliação de Fotografia */
+    #photoModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      z-index: 10000;
+      flex-direction: column;
+      padding: 12px;
+      gap: 10px;
+    }
+    #photoModal.open {
+      display: flex;
+    }
+    .photo-modal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .photo-modal-title {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .photo-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .photo-modal-stage {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 10px;
+    }
+    .photo-modal-stage.is-zoomed {
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+    .photo-modal-img {
+      max-width: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+      cursor: zoom-in;
+      user-select: none;
+    }
+    .photo-modal-img.zoomed {
+      max-width: none;
+      max-height: none;
+      width: min(1600px, 200vw);
+      height: auto;
+      cursor: zoom-out;
+    }
+
+    /* Combobox editável do Estado + Botão Enviar para baixo */
+    .estado-combo-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .estado-dropdown {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+    }
+    .estado-dropdown input[type="text"] {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+      border-right: none;
+      padding-right: 8px;
+      font-size: 13.5px;
+    }
+    .estado-dropdown-btn {
+      width: 36px;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      border-top-right-radius: 8px;
+      border-bottom-right-radius: 8px;
+      background: #f8fafc;
+      color: var(--primary);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .estado-dropdown-btn:hover {
+      background: #e2e8f0;
+    }
+    .estado-dropdown-menu {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.16);
+      z-index: 160;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .estado-dropdown-menu.open {
+      display: block;
+    }
+    .estado-dropdown-item {
+      padding: 9px 11px;
+      font-size: 13px;
+      cursor: pointer;
+      border-bottom: 1px solid #f1f5f9;
+      color: var(--text);
+    }
+    .estado-dropdown-item:last-child {
+      border-bottom: none;
+    }
+    .estado-dropdown-item:hover,
+    .estado-dropdown-item.active {
+      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .btn-send-bottom {
+      width: 100%;
+      background: #f1f5f9;
+      color: var(--primary);
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s, transform 0.08s;
+    }
+    .btn-send-bottom:hover {
+      background: #e2e8f0;
+    }
+    .btn-send-bottom:active {
+      transform: scale(0.97);
+    }
+    .btn-send-bottom.is-done {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #86efac;
+    }
+
+    /* Secção separada para Anomalias já Resolvidas na visita anterior */
+    .resolved-prev-section {
+      margin-top: 20px;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      background: #f8fafc;
+      overflow: hidden;
+    }
+    .resolved-prev-header {
+      background: #ecfdf5;
+      border-bottom: 1px solid #bbf7d0;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .resolved-prev-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #166534;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .resolved-prev-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .resolved-prev-body {
+      padding: 10px;
+    }
+    .resolved-prev-body.collapsed {
+      display: none;
+    }
+    table.anexo-table.resolved-table th {
+      background: #64748b;
+    }
+    table.anexo-table.resolved-table td {
+      background: #f8fafc;
+    }
+    .reactivate-hint {
+      font-size: 11px;
+      color: #475569;
+      background: #ffffff;
+      border: 1px dashed #94a3b8;
+      border-radius: 6px;
+      padding: 6px 8px;
+      line-height: 1.35;
+    }
+
+    @media (max-width: 768px) {
+      table.anexo-table thead { display: none; }
+      table.anexo-table, table.anexo-table tbody, table.anexo-table tr, table.anexo-table td {
+        display: block; width: 100%;
+      }
+      table.anexo-table tr {
+        margin-bottom: 14px; border: 2px solid var(--border); border-radius: 12px;
+        overflow: visible; box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      }
+      table.anexo-table td { border: none; border-bottom: 1px solid #edf2f7; }
+      .photo-preview { width: 100%; height: 190px; }
+    }
+
+    /* Navegação Inferior (2 Páginas) */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
+      background: #fff; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around; align-items: center; z-index: 200;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    }
+    .nav-tab {
+      flex: 1; height: 100%; text-align: center; font-size: 13px; font-weight: 600; color: var(--muted);
+      padding: 8px 6px; cursor: pointer; border: none; background: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    }
+    .nav-tab.active {
+      color: var(--primary); font-weight: 800; border-top: 3px solid var(--primary); background: #f8fafc;
+    }
+
+    .fab-camera {
+      position: fixed; right: 16px; bottom: 76px; z-index: 210;
+      background: #217346; color: #fff; border: none; border-radius: 999px;
+      padding: 13px 17px; font-size: 13.5px; font-weight: 700;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25); cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ecrã de Seleção de Auditor -->
+  <div id="pinOverlay" style="display:flex;">
+    <div class="pin-card">
+      <h2>🔒 Visitas Técnicas LMSI</h2>
+      <p>Seleciona o teu nome e introduz o PIN da equipa (<strong>LMSI</strong> ou <strong>1234</strong>).</p>
+      <select id="techSelect" class="pin-input" style="letter-spacing:0;">
+        <option value="">-- Seleciona o Auditor --</option>
+        <option value="Bernardo Nunes">Bernardo Nunes</option>
+        <option value="Bernardo Vieira">Bernardo Vieira</option>
+        <option value="João Simões">João Simões</option>
+        <option value="Valter Palma">Valter Palma</option>
+        <option value="Afonso Roberto">Afonso Roberto</option>
+        <option value="António Rato">António Rato</option>
+      </select>
+      <input type="password" id="pinInput" class="pin-input" placeholder="PIN da Equipa" />
+      <input type="password" id="ghTokenInput" class="pin-input" placeholder="Token GitHub (opcional p/ auto-sync)" />
+      <div class="pin-hint">
+        💡 Todas as instalações que visitares ficam gravadas <strong>automaticamente</strong> em memória ilimitada no telemóvel (e no GitHub se colares o token uma vez). No fim da ronda só carregas uma vez em <strong>Guardar Ronda</strong>.
+      </div>
+      <button type="button" class="btn btn-blue" style="width:100%; padding:13px;" onclick="unlockApp()">Carregar a Minha Ronda</button>
+    </div>
+  </div>
+
+  <!-- Barra Superior -->
+  <header>
+    <div class="header-single-line">
+      <div class="ronda-top-wrap">
+        <div class="ronda-top-label" id="rondaTopLabel">Ronda —: 0 edifício(s)</div>
+        <div class="auto-sync-status" id="autoSyncStatus">💾 Auto-guardado no telemóvel</div>
+      </div>
+      <div class="header-btns">
+        <button type="button" class="btn-header-light" onclick="switchTechnician()">Trocar Auditor</button>
+        <button type="button" class="btn-header-save" id="headerSaveRondaBtn" onclick="exportFullRondaJson()">📤 Guardar Ronda (0)</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Bloco de Seleção: Empresa -> Edifício -> Data -->
+    <div class="card">
+      <div class="main-selector-row">
+        <div>
+          <label class="field-lbl" for="companySelect">Empresa</label>
+          <select id="companySelect" onchange="onCompanyChange()">
+            <option value="">Todas as Empresas</option>
+          </select>
+        </div>
+
+        <div class="edificio-dropdown-wrap" id="edificioDropdownWrap">
+          <label class="field-lbl" for="edificioTriggerBtn">Edifício</label>
+          <button type="button" class="edificio-trigger placeholder" id="edificioTriggerBtn" onclick="toggleEdificioDropdown(event)">
+            <span class="edificio-trigger-text" id="edificioTriggerText">Selecionar Edifício...</span>
+            <span class="edificio-caret">▾</span>
+          </button>
+          <select id="storeSelect" style="display:none;" onchange="onStoreChange()">
+            <option value="">-- Selecionar Edifício --</option>
+          </select>
+          <div class="edificio-menu" id="edificioMenu">
+            <div class="edificio-search-box">
+              <input type="text" id="buildingSearchInput" placeholder="Escreve para procurar edifício..." oninput="onBuildingSearch()" onclick="event.stopPropagation()" />
+            </div>
+            <div class="edificio-options-list" id="edificioOptionsList"></div>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-lbl" for="visitDate">Data da Visita</label>
+          <input type="date" id="visitDate" onchange="onVisitDateChange()" />
+        </div>
+      </div>
+
+      <div class="ronda-meta-row">
+        <span class="badge-inline" id="currentEdifSummary">Edifício: —</span>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="badge-success-soft" id="rondaCounterLbl">Instalações na ronda: 0 (0 fotos)</span>
+          <button type="button" class="btn btn-outline btn-xs" onclick="clearCurrentRondaData()" title="Limpar dados guardados desta ronda depois de importar no Excel">🧹 Limpar Ronda</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PÁGINA 1: OBRIGATORIEDADES LEGAIS -->
+    <div id="pageLegais" class="page-view active">
+      <div class="card">
+        <div class="card-title">
+          <span>📋 Obrigatoriedades Legais por Tema</span>
+          <span style="font-size:12px; font-weight:700;" id="needsCountLbl"></span>
+        </div>
+        <div id="needsContainer">
+          <div class="legal-edit-row ok">
+            <span style="font-weight:700;">Informação</span>
+            <span>Escolhe uma empresa e um edifício acima para ver e editar os temas.</span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PÁGINA 2: EVIDÊNCIAS -->
+    <div id="pageEvidencias" class="page-view">
+
+      <!-- Secção A: Afetação do Edifício e Software Utilizado -->
+      <div class="card">
+        <div class="card-title">
+          <span>👷 Afetação do Edifício e Software Utilizado</span>
+        </div>
+        <div class="afetacao-grid">
+          <div>
+            <label class="field-lbl" for="afetacaoInput">Afetação Técnica / Técnico Polivalente</label>
+            <input type="text" id="afetacaoInput" placeholder="Ex: 1 técnico polivalente 2 dias/semana / Sem técnico residente..." oninput="onAfetacaoOrSoftwareChange()" />
+          </div>
+          <div>
+            <label class="field-lbl" for="softwareInput">Software Utilizado (GMAO)</label>
+            <input type="text" id="softwareInput" placeholder="Ex: Infraspeak / ManWinWin / N/A..." oninput="onAfetacaoOrSoftwareChange()" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Secção B: Estado de Conservação dos Sistemas Técnicos -->
+      <div class="card">
+        <div class="card-title">
+          <span>🛠️ Estado de Conservação dos Sistemas Técnicos</span>
+        </div>
+        <p class="cons-intro">Para a execução do PMP dos sistemas técnicos, encontram-se contratados:</p>
+        <table class="cons-table" id="conservacaoTable">
+          <thead>
+            <tr>
+              <th style="width:32%;">Sistemas Técnicos</th>
+              <th style="width:28%;">Empresa Prestadora do Serviço de Manutenção</th>
+              <th style="width:40%;">Estado de Conservação</th>
+            </tr>
+          </thead>
+          <tbody id="conservacaoBody"></tbody>
+        </table>
+
+        <div class="cons-legend">
+          <div class="cons-legend-title">Legenda</div>
+          <div class="cons-legend-items">
+            <span class="legend-item"><span class="dot-circle" style="background:#00b050;"></span> Adequado</span>
+            <span class="legend-item"><span class="dot-circle" style="background:#ffc000;"></span> Razoável</span>
+            <span class="legend-item"><span class="dot-circle" style="background:#c00000;"></span> Não adequado</span>
+            <span class="legend-item"><span class="dot-circle" style="background:#808080;"></span> Não avaliado</span>
+            <span class="legend-item"><span class="dot-star">★</span> Não aplicável</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secção C: Anexo A -->
+      <div class="card" id="secAnexoA">
+        <div class="card-title">
+          <span class="anexo-header">ANEXO A – Registo Fotográfico da Visita</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <span class="badge-inline" id="storePhotosBadge">0 foto(s) nesta instalação</span>
+            <button type="button" class="btn btn-green" onclick="addAnexoRow()">+ Adicionar Linha</button>
+          </div>
+        </div>
+
+        <table class="anexo-table" id="anexoTable">
+          <thead>
+            <tr>
+              <th style="width:23%;">Equipamento</th>
+              <th style="width:30%;">Descrição (Anomalia / Ação)</th>
+              <th style="width:23%;">Foto</th>
+              <th style="width:24%;">Estado / GUT</th>
+            </tr>
+          </thead>
+          <tbody id="anexoBody"></tbody>
+        </table>
+
+        <!-- Bloco Separado: Anomalias já resolvidas na visita anterior (não entram no JSON) -->
+        <div id="resolvedPrevContainer" class="resolved-prev-section" style="display:none;">
+          <div class="resolved-prev-header">
+            <div class="resolved-prev-title">
+              <span id="resolvedPrevTitleText">✅ Já resolvidas na visita anterior (0)</span>
+              <span class="resolved-prev-sub">Não são enviadas para o JSON</span>
+            </div>
+            <button type="button" class="btn btn-outline btn-xs" id="toggleResolvedPrevBtn" onclick="toggleResolvedPrevSection()">Ocultar</button>
+          </div>
+          <div id="resolvedPrevBodyWrap" class="resolved-prev-body">
+            <table class="anexo-table resolved-table" id="resolvedPrevTable">
+              <thead>
+                <tr>
+                  <th style="width:23%;">Equipamento</th>
+                  <th style="width:30%;">Descrição (Anomalia / Ação)</th>
+                  <th style="width:23%;">Foto</th>
+                  <th style="width:24%;">Estado / GUT</th>
+                </tr>
+              </thead>
+              <tbody id="resolvedPrevBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secção D: Notas do Auditor -->
+      <div class="card">
+        <div class="card-title">
+          <span>📝 Notas do Auditor</span>
+        </div>
+        <textarea id="auditorNotesInput" placeholder="Observações gerais da visita técnica a este edifício..." oninput="onAuditorNotesChange()"></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modal para Ampliar Fotografia -->
+  <div id="photoModal" role="dialog" aria-modal="true" aria-label="Fotografia ampliada" onclick="onPhotoModalBackdropClick(event)">
+    <div class="photo-modal-bar" onclick="event.stopPropagation()">
+      <div class="photo-modal-title" id="photoModalTitle">Fotografia</div>
+      <div class="photo-modal-actions">
+        <button type="button" class="btn btn-outline btn-xs" id="photoModalZoomBtn" onclick="togglePhotoModalZoom()">🔍 Zoom 2x</button>
+        <button type="button" class="btn btn-danger btn-xs" onclick="closePhotoModal()">✕ Fechar</button>
+      </div>
+    </div>
+    <div class="photo-modal-stage" id="photoModalStage" onclick="onPhotoModalBackdropClick(event)">
+      <img id="photoModalImg" class="photo-modal-img" src="" alt="Fotografia ampliada" onclick="event.stopPropagation(); togglePhotoModalZoom();" />
+    </div>
+  </div>
+
+  <!-- Botão Flutuante Foto Rápida -->
+  <button type="button" class="fab-camera" id="fabCameraBtn" onclick="quickCameraRow()">📷 + Foto Rápida</button>
+  <input type="file" id="quickCamInput" accept="image/*" capture="environment" style="display:none" onchange="handleQuickCam(event)" />
+
+  <!-- Navegação Inferior -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-tab active" id="navLegais" onclick="switchPage('legais')">
+      <span>📋 Obrigatoriedades Legais</span>
+    </button>
+    <button type="button" class="nav-tab" id="navEvidencias" onclick="switchPage('evidencias')">
+      <span>📸 Evidências / Anexo A</span>
+    </button>
+  </nav>
+
+  <script>
+    const GITHUB_OWNER = 'AfonsoRobertoLMSI';
+    const GITHUB_REPO = 'visitas-tecnicas';
+    const GITHUB_BRANCH = 'main';
+    const GITHUB_PASTA_VISITAS = 'visitas_pendentes';
+
+    const SISTEMAS_TECNICOS_PADRAO = [
+      'AVAC',
+      'AQS',
+      'Iluminação Fixa',
+      'SACE (GTC)',
+      'Meios de Elevação',
+      'Sistemas Fotovoltaicos',
+      'Postos de Carregamento de Veículos Elétricos'
+    ];
+
+    const ESTADOS_CONSERVACAO = [
+      { id: 'adequado', label: 'Adequado', color: '#00b050', type: 'circle' },
+      { id: 'razoavel', label: 'Razoável', color: '#ffc000', type: 'circle' },
+      { id: 'nao_adequado', label: 'Não adequado', color: '#c00000', type: 'circle' },
+      { id: 'nao_avaliado', label: 'Não avaliado', color: '#808080', type: 'circle' },
+      { id: 'nao_aplicavel', label: 'Não aplicável', color: '#808080', type: 'star' }
+    ];
+
+    const ESTADOS_ANEXO_BASE = [
+      'Novo',
+      'Mantém-se',
+      'Informativo',
+      'Em curso',
+      'Resolvido'
+    ];
+
+    const ESTADOS_CERTIFICADOS_EXTRA = [
+      'Exposto',
+      'Não Exposto',
+      'Exposto mas Expirado'
+    ];
+
+    let currentTech = '';
+    let activePage = 'legais';
+    let storesData = [];
+    let filteredStoreIndices = [];
+    let visitsByStore = {};
+    let currentStoreName = '';
+    let highlightedRowId = null;
+    let userEditedDateThisSession = false;
+    let resolvedPrevCollapsed = false;
+
+    let conservacaoRows = createDefaultConservacao();
+    let anexoRows = createDefaultAnexoRows();
+    let afetacaoVal = '';
+    let softwareVal = '';
+    let auditorNotes = '';
+
+    /* IndexedDB + Auto-Sync GitHub */
+    let idbInstance = null;
+    let ghSyncTimer = null;
+    let ghSyncInProgress = false;
+    let ghSyncPendingAgain = false;
+
+    function generateRowId() {
+      return 'row_' + Date.now() + '_' + Math.floor(Math.random() * 1000000);
+    }
+
+    function parseGutVal(val) {
+      if (val === '' || val === null || val === undefined) return '';
+      const n = Number(val);
+      if (!Number.isFinite(n)) return '';
+      return Math.max(0, Math.min(10, Math.round(n)));
+    }
+
+    function computeGutScore(row) {
+      if (!row) return '';
+      const g = parseGutVal(row.gravidade);
+      const u = parseGutVal(row.urgencia);
+      const t = parseGutVal(row.tendencia);
+      if (g === '' || u === '' || t === '') return '';
+      return g * u * t;
+    }
+
+    function getGutBadgeClass(score) {
+      if (score === '' || score === null || score === undefined) return '';
+      if (score >= 500) return 'gut-high';
+      if (score >= 125) return 'gut-med';
+      return 'gut-low';
+    }
+
+    function buildGutOptionsHtml(selectedVal) {
+      const parsed = parseGutVal(selectedVal);
+      let html = `<option value="" ${parsed === '' ? 'selected' : ''}>—</option>`;
+      for (let n = 0; n <= 10; n++) {
+        html += `<option value="${n}" ${parsed === n ? 'selected' : ''}>${n}</option>`;
+      }
+      return html;
+    }
+
+    function normalizeRowObject(r) {
+      const obj = Object.assign({
+        id: generateRowId(),
+        eq: '',
+        anomalia: '',
+        acao: '',
+        foto: '',
+        estado: 'Novo',
+        gravidade: '',
+        urgencia: '',
+        tendencia: '',
+        sentToBottom: false,
+        previouslyResolved: false
+      }, r || {});
+      obj.id = String(obj.id || generateRowId()).replace(/[^a-zA-Z0-9_-]/g, '_');
+      obj.gravidade = parseGutVal(obj.gravidade);
+      obj.urgencia = parseGutVal(obj.urgencia);
+      obj.tendencia = parseGutVal(obj.tendencia);
+      if (r && r.previouslyResolved === undefined && r.fromTemp && isEstadoResolvido(obj.estado)) {
+        obj.previouslyResolved = true;
+      }
+      obj.previouslyResolved = !!obj.previouslyResolved;
+      obj.sentToBottom = !!obj.sentToBottom;
+      return obj;
+    }
+
+    function isEstadoResolvido(estado) {
+      const n = normalizarTexto(estado);
+      if (!n) return false;
+      if (n.includes('nao resolv') || n.includes('por resolv')) return false;
+      return n === 'resolvido' || n === 'resolvida' || n === 'ja resolvido' || n === 'ja resolvida';
+    }
+
+    function isPreviouslyResolvedRow(row) {
+      return !!(row && row.previouslyResolved && isEstadoResolvido(row.estado));
+    }
+
+    function getExportableAnexoRows(rows) {
+      return (rows || [])
+        .filter(r => !isPreviouslyResolvedRow(r))
+        .map(r => {
+          const gravidade = parseGutVal(r.gravidade);
+          const urgencia = parseGutVal(r.urgencia);
+          const tendencia = parseGutVal(r.tendencia);
+          const gut = (gravidade !== '' && urgencia !== '' && tendencia !== '')
+            ? (gravidade * urgencia * tendencia)
+            : '';
+          return {
+            id: r.id,
+            eq: r.eq || '',
+            anomalia: r.anomalia || '',
+            acao: r.acao || '',
+            foto: r.foto || '',
+            estado: r.estado || '',
+            gravidade,
+            urgencia,
+            tendencia,
+            gut
+          };
+        });
+    }
+
+    function getTodayLocalDateStr() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function openRondaDB() {
+      return new Promise((resolve, reject) => {
+        if (idbInstance) return resolve(idbInstance);
+        if (!window.indexedDB) return reject(new Error('IndexedDB não suportado'));
+        const req = indexedDB.open('LMSI_Rondas_DB_v1', 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains('rondas')) {
+            db.createObjectStore('rondas', { keyPath: 'key' });
+          }
+        };
+        req.onsuccess = (e) => {
+          idbInstance = e.target.result;
+          resolve(idbInstance);
+        };
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function idbPutRonda(key, dataObj) {
+      try {
+        const db = await openRondaDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction('rondas', 'readwrite');
+          tx.objectStore('rondas').put({ key, ...dataObj });
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = (e) => reject(e.target.error);
+        });
+      } catch (err) {
+        console.warn('Falha IndexedDB put:', err);
+        return false;
+      }
+    }
+
+    async function idbGetRonda(key) {
+      try {
+        const db = await openRondaDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction('rondas', 'readonly');
+          const req = tx.objectStore('rondas').get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = (e) => reject(e.target.error);
+        });
+      } catch (err) {
+        console.warn('Falha IndexedDB get:', err);
+        return null;
+      }
+    }
+
+    async function idbDeleteRonda(key) {
+      try {
+        const db = await openRondaDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction('rondas', 'readwrite');
+          tx.objectStore('rondas').delete(key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = (e) => reject(e.target.error);
+        });
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function createEmptyAnexoRow() {
+      return {
+        id: generateRowId(),
+        eq: '',
+        anomalia: '',
+        acao: '',
+        foto: '',
+        estado: 'Novo',
+        gravidade: '',
+        urgencia: '',
+        tendencia: '',
+        sentToBottom: false,
+        previouslyResolved: false
+      };
+    }
+
+    function isCertificadoOuElevador(eqText) {
+      const norm = normalizarTexto(eqText);
+      return (
+        norm === 'certificado energetico exposto' ||
+        norm === 'certificado de inspecao do elevador exposto'
+      );
+    }
+
+    function getEstadoOptionsForRow(row) {
+      if (isCertificadoOuElevador(row.eq)) {
+        return [...ESTADOS_CERTIFICADOS_EXTRA, ...ESTADOS_ANEXO_BASE];
+      }
+      return [...ESTADOS_ANEXO_BASE];
+    }
+
+    function createDefaultAnexoRows() {
+      return [
+        {
+          id: generateRowId(),
+          eq: 'Certificado Energético Exposto',
+          anomalia: '',
+          acao: '',
+          foto: '',
+          estado: 'Exposto',
+          gravidade: '',
+          urgencia: '',
+          tendencia: '',
+          sentToBottom: false,
+          previouslyResolved: false
+        },
+        {
+          id: generateRowId(),
+          eq: 'Certificado de Inspeção do Elevador Exposto',
+          anomalia: '',
+          acao: '',
+          foto: '',
+          estado: 'Exposto',
+          gravidade: '',
+          urgencia: '',
+          tendencia: '',
+          sentToBottom: false,
+          previouslyResolved: false
+        }
+      ];
+    }
+
+    function createDefaultConservacao() {
+      return SISTEMAS_TECNICOS_PADRAO.map(sys => ({
+        sistema: sys,
+        empresa: '',
+        estado: ''
+      }));
+    }
+
+    function resetSelectedStoreUI() {
+      currentStoreName = '';
+      const sel = document.getElementById('storeSelect');
+      if (sel) sel.value = '';
+      const triggerBtn = document.getElementById('edificioTriggerBtn');
+      const triggerTxt = document.getElementById('edificioTriggerText');
+      if (triggerBtn) triggerBtn.classList.add('placeholder');
+      if (triggerTxt) triggerTxt.textContent = 'Selecionar Edifício...';
+      const summaryEl = document.getElementById('currentEdifSummary');
+      if (summaryEl) summaryEl.textContent = 'Edifício: —';
+      const needsCount = document.getElementById('needsCountLbl');
+      if (needsCount) needsCount.textContent = '';
+      const needsCont = document.getElementById('needsContainer');
+      if (needsCont) {
+        needsCont.innerHTML = `
+          <div class="legal-edit-row ok">
+            <span style="font-weight:700;">Informação</span>
+            <span>Escolhe uma empresa e um edifício acima para ver e editar os temas.</span>
+            <span></span>
+          </div>`;
+      }
+      afetacaoVal = '';
+      softwareVal = '';
+      auditorNotes = '';
+      conservacaoRows = createDefaultConservacao();
+      anexoRows = createDefaultAnexoRows();
+      syncAfetacaoAndNotesInputs();
+      renderConservacaoTable();
+      renderAnexoRows();
+      updateRondaCounter();
+    }
+
+    function closeAllEstadoMenus(exceptRowId) {
+      document.querySelectorAll('.estado-dropdown-menu.open').forEach(menu => {
+        if (!exceptRowId || menu.id !== `estado-menu-${exceptRowId}`) {
+          menu.classList.remove('open');
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const dateEl = document.getElementById('visitDate');
+      if (dateEl) dateEl.value = getTodayLocalDateStr();
+      userEditedDateThisSession = false;
+
+      resetSelectedStoreUI();
+
+      const savedTech = localStorage.getItem('lmsi_tech_name') || '';
+      const savedToken = localStorage.getItem('lmsi_gh_token') || '';
+      const pinOk = localStorage.getItem('lmsi_pin_ok') === '1';
+
+      if (savedTech) document.getElementById('techSelect').value = savedTech;
+      if (savedToken) document.getElementById('ghTokenInput').value = savedToken;
+
+      if (pinOk && savedTech) {
+        document.getElementById('pinOverlay').style.display = 'none';
+        initTechnicianSession(savedTech);
+      }
+
+      document.addEventListener('click', (ev) => {
+        const wrap = document.getElementById('edificioDropdownWrap');
+        const menu = document.getElementById('edificioMenu');
+        if (wrap && menu && !wrap.contains(ev.target)) {
+          menu.classList.remove('open');
+        }
+        if (!ev.target.closest('.estado-dropdown')) {
+          closeAllEstadoMenus();
+        }
+      });
+
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape') {
+          closePhotoModal();
+          closeAllEstadoMenus();
+        }
+      });
+    });
+
+    function switchPage(page) {
+      activePage = page;
+      document.getElementById('pageLegais').classList.toggle('active', page === 'legais');
+      document.getElementById('pageEvidencias').classList.toggle('active', page === 'evidencias');
+      document.getElementById('navLegais').classList.toggle('active', page === 'legais');
+      document.getElementById('navEvidencias').classList.toggle('active', page === 'evidencias');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTechnician() {
+      persistAllState();
+      document.getElementById('pinOverlay').style.display = 'flex';
+    }
+
+    function unlockApp() {
+      const tech = (document.getElementById('techSelect').value || '').trim();
+      const val = (document.getElementById('pinInput').value || '').trim().toUpperCase();
+      const tok = (document.getElementById('ghTokenInput').value || '').trim();
+      const alreadyAuthed = localStorage.getItem('lmsi_pin_ok') === '1';
+
+      if (!tech) {
+        alert('Seleciona o teu nome na lista de auditores.');
+        return;
+      }
+      if (!alreadyAuthed && val !== 'LMSI' && val !== '1234' && val !== 'LMSI2026') {
+        alert('PIN incorreto. Usa LMSI ou 1234.');
+        return;
+      }
+      localStorage.setItem('lmsi_pin_ok', '1');
+      localStorage.setItem('lmsi_tech_name', tech);
+      if (tok) {
+        localStorage.setItem('lmsi_gh_token', tok);
+      }
+      document.getElementById('pinOverlay').style.display = 'none';
+      initTechnicianSession(tech);
+    }
+
+    function slugifyTech(s) {
+      return String(s || '')
+        .toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]/g, '');
+    }
+
+    function normalizarTexto(s) {
+      return String(s || '')
+        .toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .trim();
+    }
+
+    function normalizarNomeEdif(s) {
+      return normalizarTexto(s).replace(/[^a-z0-9]/g, '');
+    }
+
+    function getRondaStorageKey() {
+      return 'lmsi_ronda_full_v1_' + slugifyTech(currentTech);
+    }
+
+    async function initTechnicianSession(tech) {
+      currentTech = tech;
+      const slug = slugifyTech(tech);
+      window.LMSI_DATA_B64 = null;
+      window.LMSI_FOTOS_TEMP = null;
+      document.getElementById('rondaTopLabel').textContent = `Ronda ${tech}: a carregar...`;
+
+      const dateEl = document.getElementById('visitDate');
+      if (dateEl) dateEl.value = getTodayLocalDateStr();
+      userEditedDateThisSession = false;
+
+      visitsByStore = {};
+      resetSelectedStoreUI();
+
+      await restorePersistedRonda();
+      updateRondaCounter();
+
+      loadScriptAsync(`dados_lmsi_${slug}.js?t=${Date.now()}`, () => {
+        loadScriptAsync(`fotos_ronda_${slug}.js?t=${Date.now()}`, () => {
+          loadEmbeddedJsData();
+          if (currentStoreName) {
+            applyTempPhotosForCurrentStore();
+            renderAnexoRows();
+            persistAllState(false);
+          } else {
+            updateRondaCounter();
+          }
+        });
+      });
+    }
+
+    function loadScriptAsync(src, onDone) {
+      const s = document.createElement('script');
+      s.src = src;
+      s.onload = () => { if (onDone) onDone(); };
+      s.onerror = () => { if (onDone) onDone(); };
+      document.head.appendChild(s);
+    }
+
+    function decodeBase64Utf8(b64) {
+      const bin = atob(String(b64 || '').replace(/\s+/g, ''));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+
+    function loadEmbeddedJsData() {
+      if (!window.LMSI_DATA_B64) {
+        document.getElementById('rondaTopLabel').textContent = `Ronda ${currentTech}: 0 edifício(s)`;
+        return;
+      }
+      try {
+        const jsonText = decodeBase64Utf8(window.LMSI_DATA_B64);
+        const parsed = JSON.parse(jsonText);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          populateStoresDropdown(parsed, `Ronda ${currentTech}`);
+        }
+      } catch (err) {
+        console.error('Erro ao ler dados_lmsi:', err);
+      }
+    }
+
+    function populateStoresDropdown(list, sourceLabel) {
+      storesData = list;
+      const compSel = document.getElementById('companySelect');
+      const companies = Array.from(new Set(
+        storesData.map(st => String(st.emp || '').trim()).filter(Boolean)
+      )).sort((a, b) => a.localeCompare(b, 'pt'));
+
+      compSel.innerHTML = '<option value="">Todas as Empresas</option>';
+      companies.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        compSel.appendChild(opt);
+      });
+
+      document.getElementById('rondaTopLabel').textContent = `${sourceLabel}: ${storesData.length} edifício(s)`;
+      filterBuildingsList();
+    }
+
+    function toggleEdificioDropdown(ev) {
+      if (ev) ev.stopPropagation();
+      const menu = document.getElementById('edificioMenu');
+      const isOpen = menu.classList.contains('open');
+      menu.classList.toggle('open', !isOpen);
+      if (!isOpen) {
+        const inp = document.getElementById('buildingSearchInput');
+        setTimeout(() => inp.focus(), 30);
+      }
+    }
+
+    function onCompanyChange() {
+      const selectedCompany = document.getElementById('companySelect').value;
+      if (currentStoreName && selectedCompany) {
+        const activeObj = getActiveStoreObj();
+        if (activeObj && String(activeObj.emp || '').trim() !== selectedCompany) {
+          saveCurrentStoreDraft(false);
+          resetSelectedStoreUI();
+        }
+      }
+      filterBuildingsList();
+    }
+
+    function onBuildingSearch() {
+      filterBuildingsList();
+    }
+
+    function storeHasWorkDone(storeName) {
+      const draft = visitsByStore[storeName];
+      if (!draft) return false;
+      const hasCons = Array.isArray(draft.conservacaoRows) && draft.conservacaoRows.some(r => r.estado);
+      const activeRows = (draft.anexoRows || []).filter(r => !isPreviouslyResolvedRow(r));
+      const hasAnexo = activeRows.some(r =>
+        r.foto || (r.anomalia && r.anomalia.trim()) || (r.acao && r.acao.trim()) ||
+        (r.eq && r.eq.trim() && !isCertificadoOuElevador(r.eq)) ||
+        parseGutVal(r.gravidade) !== '' || parseGutVal(r.urgencia) !== '' || parseGutVal(r.tendencia) !== ''
+      );
+      const hasNotes = !!(draft.auditorNotes && draft.auditorNotes.trim());
+      return hasCons || hasAnexo || hasNotes || draft.touched;
+    }
+
+    function filterBuildingsList() {
+      const selectedCompany = document.getElementById('companySelect').value;
+      const searchNorm = normalizarTexto(document.getElementById('buildingSearchInput').value);
+      const sel = document.getElementById('storeSelect');
+      const optionsList = document.getElementById('edificioOptionsList');
+      const prevVal = sel.value;
+
+      filteredStoreIndices = [];
+      storesData.forEach((st, idx) => {
+        const emp = String(st.emp || '').trim();
+        const edif = String(st.edif || '').trim();
+        const matchComp = !selectedCompany || emp === selectedCompany;
+        const matchSearch = !searchNorm || normalizarTexto(edif).includes(searchNorm) || normalizarTexto(emp).includes(searchNorm);
+        if (matchComp && matchSearch) {
+          filteredStoreIndices.push(idx);
+        }
+      });
+
+      sel.innerHTML = '<option value="">-- Selecionar Edifício --</option>';
+      optionsList.innerHTML = '';
+
+      if (filteredStoreIndices.length === 0) {
+        optionsList.innerHTML = '<div class="edificio-option-item" style="color:var(--muted);">Sem edifícios correspondentes</div>';
+        sel.value = '';
+        return;
+      }
+
+      filteredStoreIndices.forEach(idx => {
+        const st = storesData[idx];
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = st.edif;
+        sel.appendChild(opt);
+
+        const isCurrent = currentStoreName && st.edif === currentStoreName;
+        const visited = storeHasWorkDone(st.edif);
+        const div = document.createElement('div');
+        div.className = 'edificio-option-item' + (isCurrent ? ' active' : '');
+        div.innerHTML = `
+          <span>${escapeHtml(st.edif)} <span style="font-size:11px; color:var(--muted);">(${escapeHtml(st.emp || '')})</span></span>
+          ${visited ? '<span class="edificio-visited-tag">✓ Registado</span>' : ''}
+        `;
+        div.onclick = () => {
+          if (currentStoreName) saveCurrentStoreDraft(false);
+          sel.value = idx;
+          document.getElementById('edificioMenu').classList.remove('open');
+          onStoreChange();
+        };
+        optionsList.appendChild(div);
+      });
+
+      if (currentStoreName && prevVal !== '' && filteredStoreIndices.includes(Number(prevVal))) {
+        sel.value = prevVal;
+      } else {
+        sel.value = '';
+      }
+    }
+
+    function onVisitDateChange() {
+      userEditedDateThisSession = true;
+      markTouchedAndPersist();
+    }
+
+    function onAfetacaoOrSoftwareChange() {
+      afetacaoVal = document.getElementById('afetacaoInput').value;
+      softwareVal = document.getElementById('softwareInput').value;
+      markTouchedAndPersist();
+    }
+
+    function onAuditorNotesChange() {
+      auditorNotes = document.getElementById('auditorNotesInput').value;
+      markTouchedAndPersist();
+    }
+
+    function syncAfetacaoAndNotesInputs() {
+      const afEl = document.getElementById('afetacaoInput');
+      const swEl = document.getElementById('softwareInput');
+      const ntEl = document.getElementById('auditorNotesInput');
+      if (afEl) afEl.value = afetacaoVal || '';
+      if (swEl) swEl.value = softwareVal || '';
+      if (ntEl) ntEl.value = auditorNotes || '';
+    }
+
+    function saveCurrentStoreDraft(markTouched = false) {
+      const key = (currentStoreName || '').trim();
+      if (!key) return;
+      const activeStore = getActiveStoreObj();
+      const prev = visitsByStore[key] || {};
+      visitsByStore[key] = {
+        storeName: key,
+        company: activeStore ? (activeStore.emp || '') : (prev.company || document.getElementById('companySelect').value || ''),
+        visitDate: document.getElementById('visitDate').value || getTodayLocalDateStr(),
+        afetacao: afetacaoVal,
+        software: softwareVal,
+        conservacaoRows: JSON.parse(JSON.stringify(conservacaoRows)),
+        anexoRows: JSON.parse(JSON.stringify(anexoRows)),
+        temasLegais: activeStore && activeStore.temas ? JSON.parse(JSON.stringify(activeStore.temas)) : (prev.temasLegais || null),
+        auditorNotes: auditorNotes,
+        touched: markTouched ? true : !!prev.touched,
+        updatedAt: new Date().toISOString()
+      };
+      updateRondaCounter();
+    }
+
+    function updateRondaCounter() {
+      const allKeys = Object.keys(visitsByStore);
+      const activeKeys = allKeys.filter(k => storeHasWorkDone(k));
+      const count = activeKeys.length > 0 ? activeKeys.length : allKeys.length;
+
+      let totalPhotos = 0;
+      allKeys.forEach(k => {
+        const rows = (visitsByStore[k].anexoRows || []).filter(r => !isPreviouslyResolvedRow(r));
+        totalPhotos += rows.filter(r => r.foto).length;
+      });
+
+      const storePhotos = currentStoreName
+        ? anexoRows.filter(r => !isPreviouslyResolvedRow(r) && r.foto).length
+        : 0;
+      const storePhotoBadge = document.getElementById('storePhotosBadge');
+      if (storePhotoBadge) storePhotoBadge.textContent = `${storePhotos} foto(s) nesta instalação`;
+
+      const lbl = document.getElementById('rondaCounterLbl');
+      if (lbl) lbl.textContent = `Instalações na ronda: ${count} (${totalPhotos} fotos)`;
+
+      const topBtn = document.getElementById('headerSaveRondaBtn');
+      if (topBtn) topBtn.textContent = `📤 Guardar Ronda (${count})`;
+    }
+
+    function onStoreChange() {
+      const idx = document.getElementById('storeSelect').value;
+      if (idx === '' || !storesData[idx]) {
+        resetSelectedStoreUI();
+        return;
+      }
+      const st = storesData[idx];
+      currentStoreName = st.edif || '';
+      const triggerBtn = document.getElementById('edificioTriggerBtn');
+      if (triggerBtn) triggerBtn.classList.remove('placeholder');
+      document.getElementById('edificioTriggerText').textContent = currentStoreName || 'Selecionar Edifício...';
+      document.getElementById('currentEdifSummary').textContent = `Edifício: ${currentStoreName || '—'} (${st.emp || '—'})`;
+
+      if (visitsByStore[currentStoreName]) {
+        const saved = visitsByStore[currentStoreName];
+        if (userEditedDateThisSession && saved.visitDate) {
+          document.getElementById('visitDate').value = saved.visitDate;
+        } else {
+          document.getElementById('visitDate').value = getTodayLocalDateStr();
+        }
+        if (Array.isArray(saved.temasLegais) && saved.temasLegais.length > 0) {
+          st.temas = JSON.parse(JSON.stringify(saved.temasLegais));
+        }
+        afetacaoVal = (saved.afetacao !== undefined) ? saved.afetacao : (st.afetacao || '');
+        softwareVal = (saved.software !== undefined) ? saved.software : (st.software || '');
+        conservacaoRows = Array.isArray(saved.conservacaoRows)
+          ? JSON.parse(JSON.stringify(saved.conservacaoRows))
+          : createDefaultConservacaoFromStore(st);
+        anexoRows = Array.isArray(saved.anexoRows) && saved.anexoRows.length
+          ? saved.anexoRows.map(normalizeRowObject)
+          : createDefaultAnexoRows();
+        auditorNotes = saved.auditorNotes || '';
+      } else {
+        if (!userEditedDateThisSession) {
+          document.getElementById('visitDate').value = getTodayLocalDateStr();
+        }
+        afetacaoVal = st.afetacao || '';
+        softwareVal = st.software || '';
+        conservacaoRows = createDefaultConservacaoFromStore(st);
+        anexoRows = createDefaultAnexoRows();
+        auditorNotes = '';
+      }
+
+      syncAfetacaoAndNotesInputs();
+      renderLegalRequirementsByTheme(st);
+      applyTempPhotosForCurrentStore();
+      renderConservacaoTable();
+      renderAnexoRows();
+      saveCurrentStoreDraft(false);
+      persistAllState(false);
+      filterBuildingsList();
+    }
+
+    function createDefaultConservacaoFromStore(st) {
+      const base = createDefaultConservacao();
+      if (st.sistemas && typeof st.sistemas === 'object') {
+        base.forEach(row => {
+          const val = st.sistemas[row.sistema] || st.sistemas[normalizarTexto(row.sistema)] || '';
+          if (val) {
+            row.empresa = val;
+            if (String(val).toUpperCase() === 'N/A') {
+              row.estado = 'nao_aplicavel';
+            }
+          }
+        });
+      }
+      return base;
+    }
+
+    function renderLegalRequirementsByTheme(st) {
+      const cont = document.getElementById('needsContainer');
+      const countLbl = document.getElementById('needsCountLbl');
+
+      let temas = [];
+      if (Array.isArray(st.temas) && st.temas.length > 0) {
+        temas = st.temas;
+      } else {
+        const mapTemas = {};
+        const addItem = (tema, label, valor, isProblem) => {
+          if (!mapTemas[tema]) mapTemas[tema] = [];
+          mapTemas[tema].push({ label, valor, problema: !!isProblem });
+        };
+
+        if (st.emp) addItem('Identificação', 'Empresa', st.emp, false);
+        if (st.edif) addItem('Identificação', 'Edifício', st.edif, false);
+        if (st.tge) addItem('Identificação', 'TGE', st.tge, false);
+        if (st.ultVisita) addItem('Identificação', 'Última Visita', st.ultVisita, false);
+
+        if (Array.isArray(st.needs)) {
+          st.needs.forEach(n => {
+            const tema = n.tema || mapCategoryToTheme(n.cat || 'Geral');
+            const label = n.label || n.cat || 'Item';
+            const valor = n.valor || n.msg || '';
+            const isProb = (n.problema !== undefined) ? !!n.problema : detectIsProblem(valor);
+            addItem(tema, label, valor, isProb);
+          });
+        }
+
+        Object.keys(mapTemas).forEach(k => {
+          temas.push({ tema: k, itens: mapTemas[k] });
+        });
+        st.temas = temas;
+      }
+
+      let totalProblems = 0;
+      temas.forEach(t => {
+        (t.itens || []).forEach(it => { if (it.problema) totalProblems++; });
+      });
+
+      if (totalProblems > 0) {
+        countLbl.style.color = '#b91c1c';
+        countLbl.textContent = `⚠️ ${totalProblems} problema(s) detetado(s)`;
+      } else {
+        countLbl.style.color = '#166534';
+        countLbl.textContent = '✅ Tudo conforme';
+      }
+
+      if (temas.length === 0) {
+        cont.innerHTML = `
+          <div class="legal-edit-row ok">
+            <span style="font-weight:700;">Estado Geral</span>
+            <span>Sem registos ou incumprimentos para esta instalação.</span>
+            <span></span>
+          </div>`;
+        return;
+      }
+
+      cont.innerHTML = temas.map((t, tIdx) => {
+        const itens = t.itens || [];
+        const hasProb = itens.some(it => it.problema);
+        const probCount = itens.filter(it => it.problema).length;
+        return `
+          <div class="theme-group ${hasProb ? 'has-problem' : ''}">
+            <div class="theme-header">
+              <span>${escapeHtml(t.tema)}</span>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <span class="theme-badge ${hasProb ? 'problem' : ''}">
+                  ${hasProb ? `${probCount} com problema` : 'Conforme'}
+                </span>
+                <button type="button" class="btn btn-outline btn-xs" onclick="addLegalItem(${tIdx})">+ Item</button>
+              </div>
+            </div>
+            <div class="theme-items">
+              ${itens.map((it, iIdx) => `
+                <div class="legal-edit-row ${it.problema ? 'problem' : 'ok'}">
+                  <input type="text" class="legal-edit-input" value="${escapeAttr(it.label)}" oninput="updateLegalItem(${tIdx}, ${iIdx}, 'label', this.value)" />
+                  <input type="text" class="legal-edit-input" value="${escapeAttr(it.valor || '')}" oninput="updateLegalItem(${tIdx}, ${iIdx}, 'valor', this.value)" />
+                  <div class="legal-row-actions">
+                    <button type="button" class="btn btn-xs ${it.problema ? 'btn-danger' : 'btn-green'}" onclick="toggleLegalProblem(${tIdx}, ${iIdx})">
+                      ${it.problema ? '⚠️ Problema' : '✅ OK'}
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getActiveStoreObj() {
+      const idx = document.getElementById('storeSelect').value;
+      if (idx === '' || !storesData[idx]) return null;
+      return storesData[idx];
+    }
+
+    function updateLegalItem(tIdx, iIdx, field, val) {
+      const st = getActiveStoreObj();
+      if (!st || !st.temas[tIdx] || !st.temas[tIdx].itens[iIdx]) return;
+      st.temas[tIdx].itens[iIdx][field] = val;
+      markTouchedAndPersist();
+    }
+
+    function toggleLegalProblem(tIdx, iIdx) {
+      const st = getActiveStoreObj();
+      if (!st || !st.temas[tIdx] || !st.temas[tIdx].itens[iIdx]) return;
+      st.temas[tIdx].itens[iIdx].problema = !st.temas[tIdx].itens[iIdx].problema;
+      renderLegalRequirementsByTheme(st);
+      markTouchedAndPersist();
+    }
+
+    function addLegalItem(tIdx) {
+      const st = getActiveStoreObj();
+      if (!st || !st.temas[tIdx]) return;
+      st.temas[tIdx].itens.push({ label: 'Novo apontamento', valor: '', problema: false });
+      renderLegalRequirementsByTheme(st);
+      markTouchedAndPersist();
+    }
+
+    function mapCategoryToTheme(cat) {
+      const c = normalizarTexto(cat);
+      if (c.includes('fuga') || c.includes('rgas')) return 'Deteção de Fugas';
+      if (c.includes('legionella')) return 'Legionella';
+      if (c.includes('qai') || c.includes('asa')) return 'QAI / ASA';
+      if (c.includes('radao') || c.includes('radão')) return 'Radão';
+      if (c.includes('tis')) return 'Inspeções Técnicas (TIS)';
+      if (c.includes('ce') || c.includes('certificado')) return 'Certificação Energética';
+      if (c.includes('pmp') || c.includes('manutenc')) return 'Manutenção Preventiva (PMP)';
+      return cat;
+    }
+
+    function detectIsProblem(msg) {
+      const m = normalizarTexto(msg);
+      if (!m || m === 'ok' || m === 'conforme') return false;
+      return m.includes('fora de prazo') || m.includes('vencid') || m.includes('falta') || m.includes('incumpr') || m.includes('expirad');
+    }
+
+    function renderConservacaoTable() {
+      const tbody = document.getElementById('conservacaoBody');
+      if (!tbody) return;
+      tbody.innerHTML = conservacaoRows.map((row, idx) => `
+        <tr>
+          <td>
+            <div class="cons-sys-name">${escapeHtml(row.sistema)}</div>
+          </td>
+          <td>
+            <div class="cons-emp-wrap">
+              <input type="text" class="cons-emp-input" value="${escapeAttr(row.empresa)}" placeholder="Ex: CME / N/A..." oninput="updateConservacaoEmpresa(${idx}, this.value)" />
+            </div>
+          </td>
+          <td>
+            <div class="dots-picker">
+              ${ESTADOS_CONSERVACAO.map(st => {
+                const isSel = row.estado === st.id;
+                return `
+                  <button type="button"
+                    class="dot-btn ${isSel ? 'selected' : ''}"
+                    title="${st.label}"
+                    aria-label="${st.label}"
+                    onclick="setConservacaoEstado(${idx}, '${st.id}')">
+                    ${st.type === 'star'
+                      ? `<span class="dot-star" style="color:${isSel ? '#0f172a' : st.color};">★</span>`
+                      : `<span class="dot-circle" style="background:${st.color};"></span>`
+                    }
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function updateConservacaoEmpresa(idx, val) {
+      if (!conservacaoRows[idx]) return;
+      conservacaoRows[idx].empresa = val;
+      markTouchedAndPersist();
+    }
+
+    function setConservacaoEstado(idx, estadoId) {
+      if (!conservacaoRows[idx]) return;
+      conservacaoRows[idx].estado = (conservacaoRows[idx].estado === estadoId) ? '' : estadoId;
+      renderConservacaoTable();
+      markTouchedAndPersist();
+    }
+
+    function applyTempPhotosForCurrentStore() {
+      const storeName = (currentStoreName || '').trim();
+      if (!window.LMSI_FOTOS_TEMP || !storeName) return;
+
+      const normTxt = s => normalizarTexto(s).replace(/\s+/g, ' ');
+
+      let tempList = window.LMSI_FOTOS_TEMP[storeName];
+      if (!Array.isArray(tempList)) {
+        const alvo = normalizarNomeEdif(storeName);
+        for (const chave of Object.keys(window.LMSI_FOTOS_TEMP)) {
+          const kNorm = normalizarNomeEdif(chave);
+          if ((kNorm === alvo || kNorm.includes(alvo) || alvo.includes(kNorm)) &&
+              Array.isArray(window.LMSI_FOTOS_TEMP[chave])) {
+            tempList = window.LMSI_FOTOS_TEMP[chave];
+            break;
+          }
+        }
+      }
+
+      if (!Array.isArray(tempList) || tempList.length === 0) return;
+
+      const novosItens = tempList.map(item => {
+        const estadoLimpo = String(item.estado || 'Mantém-se').trim() || 'Mantém-se';
+        const eraResolvido = isEstadoResolvido(estadoLimpo);
+        return {
+          id: generateRowId(),
+          eq: String(item.eq || item.nome || '').trim(),
+          anomalia: String(item.anomalia || '').trim(),
+          acao: String(item.acao || '').trim(),
+          foto: String(item.foto || '').trim(),
+          estado: estadoLimpo,
+          gravidade: parseGutVal(item.gravidade),
+          urgencia: parseGutVal(item.urgencia),
+          tendencia: parseGutVal(item.tendencia),
+          fromTemp: true,
+          previouslyResolved: eraResolvido,
+          sentToBottom: false
+        };
+      }).filter(it => it.eq || it.anomalia || it.acao || it.foto);
+
+      if (novosItens.length === 0) return;
+
+      const jaTemDadosManuais = anexoRows.some(r =>
+        r.anomalia || r.acao || r.foto || (r.eq && !isCertificadoOuElevador(r.eq))
+      );
+
+      if (!jaTemDadosManuais) {
+        anexoRows = novosItens;
+        return;
+      }
+
+      const matchedIndices = new Set();
+
+      novosItens.forEach(ni => {
+        const eqN = normTxt(ni.eq);
+        const anomN = normTxt(ni.anomalia);
+
+        // 1. Correspondência exata pela mesma foto
+        if (ni.foto) {
+          const idxSamePhoto = anexoRows.findIndex((r, idx) =>
+            !matchedIndices.has(idx) && r.foto === ni.foto
+          );
+          if (idxSamePhoto !== -1) {
+            if (!anexoRows[idxSamePhoto].eq) anexoRows[idxSamePhoto].eq = ni.eq;
+            if (!anexoRows[idxSamePhoto].anomalia) anexoRows[idxSamePhoto].anomalia = ni.anomalia;
+            if (!anexoRows[idxSamePhoto].acao) anexoRows[idxSamePhoto].acao = ni.acao;
+            anexoRows[idxSamePhoto].fromTemp = true;
+            if (ni.previouslyResolved && isEstadoResolvido(anexoRows[idxSamePhoto].estado)) {
+              anexoRows[idxSamePhoto].previouslyResolved = true;
+            }
+            matchedIndices.add(idxSamePhoto);
+            return;
+          }
+        }
+
+        // 2. Linha existente com o mesmo Equipamento + Anomalia mas SEM foto -> completa no sítio
+        const idxSemFoto = anexoRows.findIndex((r, idx) =>
+          !matchedIndices.has(idx) &&
+          !r.foto &&
+          normTxt(r.eq) === eqN &&
+          normTxt(r.anomalia) === anomN
+        );
+        if (idxSemFoto !== -1) {
+          if (ni.foto) anexoRows[idxSemFoto].foto = ni.foto;
+          if (!anexoRows[idxSemFoto].acao && ni.acao) anexoRows[idxSemFoto].acao = ni.acao;
+          if (!anexoRows[idxSemFoto].estado && ni.estado) anexoRows[idxSemFoto].estado = ni.estado;
+          anexoRows[idxSemFoto].fromTemp = true;
+          if (ni.previouslyResolved && isEstadoResolvido(anexoRows[idxSemFoto].estado)) {
+            anexoRows[idxSemFoto].previouslyResolved = true;
+          }
+          matchedIndices.add(idxSemFoto);
+          return;
+        }
+
+        // 3. Linha existente com o mesmo Equipamento + Anomalia e foto antiga (não tirada manualmente) -> atualiza foto
+        const idxAtualizar = anexoRows.findIndex((r, idx) =>
+          !matchedIndices.has(idx) &&
+          !r.manualPhoto &&
+          normTxt(r.eq) === eqN &&
+          normTxt(r.anomalia) === anomN
+        );
+        if (idxAtualizar !== -1) {
+          if (ni.foto) anexoRows[idxAtualizar].foto = ni.foto;
+          if (!anexoRows[idxAtualizar].acao && ni.acao) anexoRows[idxAtualizar].acao = ni.acao;
+          anexoRows[idxAtualizar].fromTemp = true;
+          if (ni.previouslyResolved && isEstadoResolvido(anexoRows[idxAtualizar].estado)) {
+            anexoRows[idxAtualizar].previouslyResolved = true;
+          }
+          matchedIndices.add(idxAtualizar);
+          return;
+        }
+
+        // 4. Linha totalmente vazia ou nova entrada
+        const idxEmpty = anexoRows.findIndex((r, idx) =>
+          !matchedIndices.has(idx) && !r.foto && !r.eq && !r.anomalia && !r.acao
+        );
+        if (idxEmpty !== -1) {
+          anexoRows[idxEmpty] = normalizeRowObject({ ...anexoRows[idxEmpty], ...ni });
+          matchedIndices.add(idxEmpty);
+        } else {
+          anexoRows.push(ni);
+          matchedIndices.add(anexoRows.length - 1);
+        }
+      });
+
+      // 5. Limpa duplicados antigos acumulados em cache que não foram tirados manualmente
+      const assinaturasImportadas = new Set(
+        novosItens.map(ni => `${normTxt(ni.eq)}||${normTxt(ni.anomalia)}`)
+      );
+
+      anexoRows = anexoRows.filter((r, idx) => {
+        if (matchedIndices.has(idx)) return true;
+        if (r.manualPhoto) return true;
+        const sig = `${normTxt(r.eq)}||${normTxt(r.anomalia)}`;
+        if (assinaturasImportadas.has(sig)) return false;
+        return true;
+      });
+    }
+
+    function findRowIndexById(rowId) {
+      return anexoRows.findIndex(r => String(r.id) === String(rowId));
+    }
+
+    function buildAnexoRowHtml(row, isResolvedSection) {
+      const rowId = String(row.id);
+      const isHighlighted = highlightedRowId && String(highlightedRowId) === rowId;
+      const optionsList = getEstadoOptionsForRow(row);
+      const gutScore = computeGutScore(row);
+      const gutClass = getGutBadgeClass(gutScore);
+      const rowClasses = [
+        isHighlighted ? 'anexo-row-highlight' : '',
+        (!isResolvedSection && row.sentToBottom) ? 'anexo-row-done' : ''
+      ].filter(Boolean).join(' ');
+
+      return `
+        <tr id="anexo-row-${escapeAttr(rowId)}" class="${rowClasses}">
+          <td>
+            ${(!isResolvedSection && row.sentToBottom) ? '<div class="done-status-tag">✓ Feito</div>' : ''}
+            <label class="field-lbl">Equipamento</label>
+            <textarea class="eq-input-large" rows="4" placeholder="Ex: UTA 1 / Quadro..." oninput="updateRowById('${escapeAttr(rowId)}', 'eq', this.value)">${escapeHtml(row.eq)}</textarea>
+            <div style="margin-top:8px;">
+              <button type="button" class="btn btn-danger btn-xs" onclick="removeAnexoRowById('${escapeAttr(rowId)}')">🗑️ Apagar</button>
+            </div>
+          </td>
+          <td>
+            <div class="desc-label"><span>Anomalia:</span></div>
+            <textarea placeholder="Descreve a anomalia..." oninput="updateRowById('${escapeAttr(rowId)}', 'anomalia', this.value)">${escapeHtml(row.anomalia)}</textarea>
+            <div class="desc-label" style="margin-top:8px;"><span>Ação:</span></div>
+            <textarea placeholder="Descreve a ação recomendada..." oninput="updateRowById('${escapeAttr(rowId)}', 'acao', this.value)">${escapeHtml(row.acao)}</textarea>
+          </td>
+          <td>
+            <div class="photo-box">
+              ${row.foto
+                ? `<img src="${row.foto}" class="photo-preview photo-preview-clickable" alt="Fotografia" title="Clica para ampliar" onclick="openPhotoModalById('${escapeAttr(rowId)}')" />
+                   <div class="photo-zoom-hint" onclick="openPhotoModalById('${escapeAttr(rowId)}')">🔍 Toca na foto para ampliar</div>`
+                : `<div class="photo-preview" style="display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;">Sem fotografia</div>`
+              }
+              <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin-top:2px;">
+                <label class="btn btn-green" style="padding:7px 11px; font-size:12px;">
+                  📷 Câmara / Foto
+                  <input type="file" accept="image/*" capture="environment" style="display:none" onchange="handleRowPhotoById(event, '${escapeAttr(rowId)}')" />
+                </label>
+                <label class="btn btn-outline" style="padding:7px 11px; font-size:12px;">
+                  🖼️ Galeria
+                  <input type="file" accept="image/*" style="display:none" onchange="handleRowPhotoById(event, '${escapeAttr(rowId)}')" />
+                </label>
+              </div>
+            </div>
+          </td>
+          <td>
+            <label class="field-lbl">Estado (escolher ou escrever)</label>
+            <div class="estado-combo-wrap">
+              <div class="estado-dropdown">
+                <input
+                  type="text"
+                  id="estado-input-${escapeAttr(rowId)}"
+                  value="${escapeAttr(row.estado)}"
+                  placeholder="Escolhe ou escreve..."
+                  autocomplete="off"
+                  oninput="updateEstadoInputById('${escapeAttr(rowId)}', this.value)"
+                  onchange="onEstadoCommitById('${escapeAttr(rowId)}', this.value)"
+                  onkeydown="if(event.key==='Enter'){this.blur();}"
+                />
+                <button
+                  type="button"
+                  class="estado-dropdown-btn"
+                  title="Ver opções de estado"
+                  aria-label="Ver opções de estado"
+                  onclick="toggleEstadoDropdown(event, '${escapeAttr(rowId)}')">▾</button>
+                <div class="estado-dropdown-menu" id="estado-menu-${escapeAttr(rowId)}">
+                  ${optionsList.map(opt => `
+                    <div
+                      class="estado-dropdown-item ${row.estado === opt ? 'active' : ''}"
+                      onclick="selectEstadoOptionById(event, '${escapeAttr(rowId)}', '${escapeAttr(opt)}')">
+                      ${escapeHtml(opt)}
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="gut-box">
+                <div class="gut-header">
+                  <span class="gut-title">GUT (0–10)</span>
+                  <span class="gut-score-badge ${gutClass}" id="gut-score-${escapeAttr(rowId)}">
+                    ${gutScore !== '' ? `GUT: ${gutScore}` : 'GUT: —'}
+                  </span>
+                </div>
+                <div class="gut-grid">
+                  <div class="gut-field">
+                    <label for="gut-g-${escapeAttr(rowId)}" title="Gravidade (0 a 10)">Gravidade</label>
+                    <select class="gut-select" id="gut-g-${escapeAttr(rowId)}" onchange="updateGutById('${escapeAttr(rowId)}', 'gravidade', this.value)">
+                      ${buildGutOptionsHtml(row.gravidade)}
+                    </select>
+                  </div>
+                  <div class="gut-field">
+                    <label for="gut-u-${escapeAttr(rowId)}" title="Urgência (0 a 10)">Urgência</label>
+                    <select class="gut-select" id="gut-u-${escapeAttr(rowId)}" onchange="updateGutById('${escapeAttr(rowId)}', 'urgencia', this.value)">
+                      ${buildGutOptionsHtml(row.urgencia)}
+                    </select>
+                  </div>
+                  <div class="gut-field">
+                    <label for="gut-t-${escapeAttr(rowId)}" title="Tendência (0 a 10)">Tendência</label>
+                    <select class="gut-select" id="gut-t-${escapeAttr(rowId)}" onchange="updateGutById('${escapeAttr(rowId)}', 'tendencia', this.value)">
+                      ${buildGutOptionsHtml(row.tendencia)}
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              ${isResolvedSection ? `
+                <div class="reactivate-hint">
+                  Muda o estado de <strong>Resolvido</strong> para outra opção para mover esta anomalia para a lista ativa.
+                </div>
+              ` : `
+                <button
+                  type="button"
+                  class="btn-send-bottom ${row.sentToBottom ? 'is-done' : ''}"
+                  onclick="sendAnexoRowToBottom('${escapeAttr(rowId)}')">
+                  ${row.sentToBottom ? '⬇️ Enviar para baixo (Feito)' : '⬇️ Enviar para baixo'}
+                </button>
+                ${row.sentToBottom ? `
+                  <button
+                    type="button"
+                    class="btn btn-outline btn-xs"
+                    style="width:100%;"
+                    onclick="restoreAnexoRowFromBottom('${escapeAttr(rowId)}')">
+                    ⬆️ Voltar para cima
+                  </button>
+                ` : ''}
+              `}
+            </div>
+          </td>
+        </tr>
+      `;
+    }
+
+    function renderAnexoRows() {
+      const tbody = document.getElementById('anexoBody');
+      const resolvedCont = document.getElementById('resolvedPrevContainer');
+      const resolvedBody = document.getElementById('resolvedPrevBody');
+      const resolvedTitle = document.getElementById('resolvedPrevTitleText');
+      const resolvedWrap = document.getElementById('resolvedPrevBodyWrap');
+      const toggleBtn = document.getElementById('toggleResolvedPrevBtn');
+      if (!tbody) return;
+
+      const activeRows = anexoRows.filter(r => !isPreviouslyResolvedRow(r));
+      const resolvedPrevRows = anexoRows.filter(r => isPreviouslyResolvedRow(r));
+
+      if (activeRows.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4" style="text-align:center; color:var(--muted); padding:16px; font-size:13px;">
+              Sem anomalias ativas. Usa <strong>+ Adicionar Linha</strong> ou reativa uma anomalia resolvida abaixo.
+            </td>
+          </tr>
+        `;
+      } else {
+        tbody.innerHTML = activeRows.map(row => buildAnexoRowHtml(row, false)).join('');
+      }
+
+      if (resolvedCont && resolvedBody) {
+        if (resolvedPrevRows.length > 0) {
+          resolvedCont.style.display = 'block';
+          if (resolvedTitle) {
+            resolvedTitle.textContent = `✅ Já resolvidas na visita anterior (${resolvedPrevRows.length})`;
+          }
+          resolvedBody.innerHTML = resolvedPrevRows.map(row => buildAnexoRowHtml(row, true)).join('');
+          if (resolvedWrap) resolvedWrap.classList.toggle('collapsed', resolvedPrevCollapsed);
+          if (toggleBtn) toggleBtn.textContent = resolvedPrevCollapsed ? 'Mostrar' : 'Ocultar';
+        } else {
+          resolvedCont.style.display = 'none';
+          resolvedBody.innerHTML = '';
+        }
+      }
+    }
+
+    function toggleResolvedPrevSection() {
+      resolvedPrevCollapsed = !resolvedPrevCollapsed;
+      const resolvedWrap = document.getElementById('resolvedPrevBodyWrap');
+      const toggleBtn = document.getElementById('toggleResolvedPrevBtn');
+      if (resolvedWrap) resolvedWrap.classList.toggle('collapsed', resolvedPrevCollapsed);
+      if (toggleBtn) toggleBtn.textContent = resolvedPrevCollapsed ? 'Mostrar' : 'Ocultar';
+    }
+
+    function toggleEstadoDropdown(ev, rowId) {
+      if (ev) ev.stopPropagation();
+      const menu = document.getElementById(`estado-menu-${rowId}`);
+      if (!menu) return;
+      const willOpen = !menu.classList.contains('open');
+      closeAllEstadoMenus(rowId);
+      menu.classList.toggle('open', willOpen);
+    }
+
+    function updateRowById(rowId, field, val) {
+      const idx = findRowIndexById(rowId);
+      if (idx === -1) return;
+      const wasCertOrElev = isCertificadoOuElevador(anexoRows[idx].eq);
+      anexoRows[idx][field] = val;
+      if (field === 'eq') {
+        const nowCertOrElev = isCertificadoOuElevador(val);
+        if (wasCertOrElev !== nowCertOrElev) {
+          refreshEstadoMenuForRow(rowId);
+        }
+      }
+      markTouchedAndPersist();
+    }
+
+    function updateGutById(rowId, field, val) {
+      const idx = findRowIndexById(rowId);
+      if (idx === -1) return;
+      anexoRows[idx][field] = parseGutVal(val);
+      const badge = document.getElementById(`gut-score-${rowId}`);
+      if (badge) {
+        const score = computeGutScore(anexoRows[idx]);
+        badge.textContent = score !== '' ? `GUT: ${score}` : 'GUT: —';
+        badge.className = `gut-score-badge ${getGutBadgeClass(score)}`.trim();
+      }
+      markTouchedAndPersist();
+    }
+
+    function openPhotoModalById(rowId) {
+      const idx = findRowIndexById(rowId);
+      if (idx === -1 || !anexoRows[idx] || !anexoRows[idx].foto) return;
+      const row = anexoRows[idx];
+      const modal = document.getElementById('photoModal');
+      const img = document.getElementById('photoModalImg');
+      const titleEl = document.getElementById('photoModalTitle');
+      const stage = document.getElementById('photoModalStage');
+      const zoomBtn = document.getElementById('photoModalZoomBtn');
+      if (!modal || !img) return;
+
+      img.src = row.foto;
+      img.classList.remove('zoomed');
+      if (stage) {
+        stage.classList.remove('is-zoomed');
+        stage.scrollTop = 0;
+        stage.scrollLeft = 0;
+      }
+      if (zoomBtn) zoomBtn.textContent = '🔍 Zoom 2x';
+      if (titleEl) {
+        titleEl.textContent = (row.eq && row.eq.trim()) ? row.eq.trim() : 'Fotografia da Anomalia';
+      }
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function togglePhotoModalZoom() {
+      const img = document.getElementById('photoModalImg');
+      const stage = document.getElementById('photoModalStage');
+      const zoomBtn = document.getElementById('photoModalZoomBtn');
+      if (!img) return;
+      const zoomed = img.classList.toggle('zoomed');
+      if (stage) stage.classList.toggle('is-zoomed', zoomed);
+      if (zoomBtn) zoomBtn.textContent = zoomed ? '🔍 Ajustar' : '🔍 Zoom 2x';
+    }
+
+    function onPhotoModalBackdropClick(ev) {
+      if (ev.target.id === 'photoModal' || ev.target.id === 'photoModalStage') {
+        closePhotoModal();
+      }
+    }
+
+    function closePhotoModal() {
+      const modal = document.getElementById('photoModal');
+      const img = document.getElementById('photoModalImg');
+      if (modal) modal.classList.remove('open');
+      if (img) {
+        img.classList.remove('zoomed');
+        img.src = '';
+      }
+      document.body.style.overflow = '';
+    }
+
+    function refreshEstadoMenuForRow(rowId) {
+      const idx = findRowIndexById(rowId);
+      if (idx === -1) return;
+      const row = anexoRows[idx];
+      const menu = document.getElementById(`estado-menu-${rowId}`);
+      if (!menu) return;
+      const optionsList = getEstadoOptionsForRow(row);
+      menu.innerHTML = optionsList.map(opt => `
+        <div
+          class="estado-dropdown-item ${row.estado === opt ? 'active' : ''}"
+          onclick="selectEstadoOptionById(event, '${escapeAttr(rowId)}', '${escapeAttr(opt)}')">
+          ${escapeHtml(opt)}
+        </div>
+      `).join('');
+    }
+
+    function updateEstadoInputById(rowId, val) {
+      const idx = findRowIndexById(rowId);
+      if (idx === -1) return;
+      anexoRows[idx].estado = val;
+      const menu = document.getElementById(`estado-menu-${rowId}`);
+      if (menu) {
+        menu.querySelectorAll('.estado-dropdown-item').forEach(el => {
+          el.classList.toggle('active', el.textContent.trim() === val.trim());
+        });
+      }
+      markTouchedAndPersist();
+    }
+
+    function reactivatePreviouslyResolvedIfNeeded(idx) {
+      const row = anexoRows[idx];
+      if (!row) return false;
+      if (row.previouslyResolved && !isEstadoResolvido(row.estado)) {
+        row.previouslyResolved = false;
+        row.sentToBottom = false;
+        anexoRows.splice(idx, 1);
+        const firstDoneIdx = anexoRows.findIndex(r => !isPreviouslyResolvedRow(r) && r.sentToBottom);
+        if (firstDoneIdx !== -1) {
+          anexoRows.splice(firstDoneIdx, 0, row);
+        } else {
+          anexoRows.push(row);
+        }
+        highlightedRowId = row.id;
+        renderAnexoRows();
+        markTouchedAndPersist();
+        scrollToRowId(row.id);
+        return true;
+      }
+      return false;
+    }
+
+    function onEstadoCommitById(rowId, val) {
+      const idx = findRowIndexById(rowId);
+      if (idx === -1) return;
+      anexoRows[idx].estado = val;
+      if (!reactivatePreviouslyResolvedIfNeeded(idx)) {
+        markTouchedAndPersist();
+      }
+    }
+
+    function selectEstadoOptionById(ev, rowId, val) {
+      if (ev) ev.stopPropagation();
+      const idx = findRowIndexById(rowId);
+      if (idx === -1) return;
+      anexoRows[idx].estado = val;
+      const inp = document.getElementById(`estado-input-${rowId}`);
+      if (inp) inp.value = val;
+      closeAllEstadoMenus();
+
+      if (!reactivatePreviouslyResolvedIfNeeded(idx)) {
+        refreshEstadoMenuForRow(rowId);
+        markTouchedAndPersist();
+      }
+    }
+
+    function sendAnexoRowToBottom(rowId) {
+      const idx = findRowIndexById(rowId);
+      if (idx === -1) return;
+      const [row] = anexoRows.splice(idx, 1);
+      row.sentToBottom = true;
+      anexoRows.push(row);
+      highlightedRowId = null;
+      renderAnexoRows();
+      markTouchedAndPersist();
+    }
+
+    function restoreAnexoRowFromBottom(rowId) {
+      const idx = findRowIndexById(rowId);
+      if (idx === -1) return;
+      const [row] = anexoRows.splice(idx, 1);
+      row.sentToBottom = false;
+      const firstDoneIdx = anexoRows.findIndex(r => !isPreviouslyResolvedRow(r) && r.sentToBottom);
+      if (firstDoneIdx !== -1) {
+        anexoRows.splice(firstDoneIdx, 0, row);
+      } else {
+        anexoRows.push(row);
+      }
+      highlightedRowId = row.id;
+      renderAnexoRows();
+      markTouchedAndPersist();
+      scrollToRowId(row.id);
+    }
+
+    function addAnexoRow() {
+      const newRow = createEmptyAnexoRow();
+      const firstDoneIdx = anexoRows.findIndex(r => !isPreviouslyResolvedRow(r) && r.sentToBottom);
+      if (firstDoneIdx !== -1) {
+        anexoRows.splice(firstDoneIdx, 0, newRow);
+      } else {
+        anexoRows.push(newRow);
+      }
+      highlightedRowId = newRow.id;
+      renderAnexoRows();
+      markTouchedAndPersist();
+      scrollToRowId(newRow.id);
+    }
+
+    function removeAnexoRowById(rowId) {
+      const idx = findRowIndexById(rowId);
+      if (idx === -1) return;
+      const wasActive = !isPreviouslyResolvedRow(anexoRows[idx]);
+      anexoRows.splice(idx, 1);
+      if (wasActive && anexoRows.filter(r => !isPreviouslyResolvedRow(r)).length === 0) {
+        anexoRows.unshift(createEmptyAnexoRow());
+      }
+      renderAnexoRows();
+      markTouchedAndPersist();
+    }
+
+    function handleRowPhotoById(e, rowId) {
+      const file = e.target.files[0];
+      const idx = findRowIndexById(rowId);
+      if (!file || idx === -1) return;
+      compressImage(file, 720, 0.62, (dataUrl) => {
+        const currentIdx = findRowIndexById(rowId);
+        if (currentIdx === -1) return;
+        anexoRows[currentIdx].foto = dataUrl;
+        anexoRows[currentIdx].manualPhoto = true;
+        highlightedRowId = anexoRows[currentIdx].id;
+        renderAnexoRows();
+        markTouchedAndPersist();
+        scrollToRowId(anexoRows[currentIdx].id);
+      });
+      e.target.value = '';
+    }
+
+    function quickCameraRow() {
+      if (activePage !== 'evidencias') {
+        switchPage('evidencias');
+      }
+      document.getElementById('quickCamInput').click();
+    }
+
+    function handleQuickCam(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImage(file, 720, 0.62, (dataUrl) => {
+        let targetRow = anexoRows.find(r => !isPreviouslyResolvedRow(r) && !r.sentToBottom && !r.foto && !r.eq && !r.anomalia);
+        if (targetRow) {
+          targetRow.foto = dataUrl;
+          targetRow.manualPhoto = true;
+        } else {
+          targetRow = createEmptyAnexoRow();
+          targetRow.foto = dataUrl;
+          targetRow.manualPhoto = true;
+          const firstDoneIdx = anexoRows.findIndex(r => !isPreviouslyResolvedRow(r) && r.sentToBottom);
+          if (firstDoneIdx !== -1) {
+            anexoRows.splice(firstDoneIdx, 0, targetRow);
+          } else {
+            anexoRows.push(targetRow);
+          }
+        }
+        highlightedRowId = targetRow.id;
+        renderAnexoRows();
+        markTouchedAndPersist();
+        scrollToRowId(targetRow.id);
+      });
+      e.target.value = '';
+    }
+
+    function scrollToRowId(rowId) {
+      setTimeout(() => {
+        const el = document.getElementById(`anexo-row-${rowId}`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 60);
+    }
+
+    function compressImage(file, maxW, quality, callback) {
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const img = new Image();
+        img.onload = function() {
+          let w = img.width, h = img.height;
+          if (w > maxW) {
+            h = Math.round(h * (maxW / w));
+            w = maxW;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* Construção do JSON consolidado de TODAS as instalações da ronda
+       (exclui automaticamente anomalias que já estavam resolvidas desde a última visita) */
+    function buildConsolidatedRondaPayload() {
+      saveCurrentStoreDraft(false);
+      const techSlug = slugifyTech(currentTech || 'auditor');
+      const dtRonda = document.getElementById('visitDate').value || getTodayLocalDateStr();
+
+      const allKeys = Object.keys(visitsByStore);
+      const workedKeys = allKeys.filter(k => storeHasWorkDone(k));
+      const keysToExport = workedKeys.length > 0 ? workedKeys : allKeys;
+
+      const instalacoes = keysToExport.map(k => {
+        const item = visitsByStore[k];
+        return {
+          storeName: item.storeName || k,
+          company: item.company || '',
+          visitDate: item.visitDate || dtRonda,
+          afetacao: item.afetacao || '',
+          software: item.software || '',
+          conservacaoRows: JSON.parse(JSON.stringify(item.conservacaoRows || [])),
+          anexoRows: getExportableAnexoRows(item.anexoRows || []),
+          temasLegais: item.temasLegais ? JSON.parse(JSON.stringify(item.temasLegais)) : null,
+          auditorNotes: item.auditorNotes || ''
+        };
+      });
+
+      const firstInst = instalacoes[0] || {
+        storeName: currentStoreName || 'Edificio',
+        company: '',
+        visitDate: dtRonda,
+        afetacao: afetacaoVal,
+        software: softwareVal,
+        conservacaoRows,
+        anexoRows: getExportableAnexoRows(anexoRows),
+        temasLegais: null,
+        auditorNotes
+      };
+
+      return {
+        tipo: 'ronda_completa',
+        auditor: currentTech,
+        technician: currentTech,
+        techSlug: techSlug,
+        dataRonda: dtRonda,
+        totalInstalacoes: instalacoes.length,
+        instalacoes: instalacoes,
+        /* Compatibilidade retroativa com campos de 1.ª instalação */
+        storeName: firstInst.storeName,
+        company: firstInst.company,
+        visitDate: firstInst.visitDate,
+        afetacao: firstInst.afetacao,
+        software: firstInst.software,
+        conservacaoRows: firstInst.conservacaoRows,
+        anexoRows: firstInst.anexoRows,
+        temasLegais: firstInst.temasLegais,
+        auditorNotes: firstInst.auditorNotes,
+        savedAt: new Date().toISOString()
+      };
+    }
+
+    /* Botão único no final da ronda para guardar no telemóvel */
+    async function exportFullRondaJson() {
+      const payload = buildConsolidatedRondaPayload();
+      const dt = payload.dataRonda || getTodayLocalDateStr();
+      const techSlug = payload.techSlug || 'auditor';
+      const fileName = `Ronda_${techSlug}_${dt}_${payload.totalInstalacoes}edif.json`;
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+
+      try {
+        if (navigator.canShare && navigator.canShare({ files: [new File([blob], fileName, { type: 'application/json' })] })) {
+          try {
+            await navigator.share({
+              title: fileName,
+              text: `Ronda Completa LMSI (${currentTech}) — ${payload.totalInstalacoes} instalação(ões)`,
+              files: [new File([blob], fileName, { type: 'application/json' })]
+            });
+            return;
+          } catch (_) {}
+        }
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2500);
+      } catch (err) {
+        alert('Erro ao guardar ficheiro JSON da ronda: ' + err.message);
+      }
+    }
+
+    /* Auto-save contínuo (IndexedDB local ilimitado + GitHub opcional em segundo plano) */
+    function markTouchedAndPersist() {
+      saveCurrentStoreDraft(true);
+      persistAllState(true);
+    }
+
+    async function persistAllState(triggerRemoteSync = true) {
+      saveCurrentStoreDraft(false);
+      if (!currentTech) return;
+
+      const stateSnapshot = {
+        storeName: currentStoreName,
+        visitDate: document.getElementById('visitDate').value,
+        visitsByStore,
+        updatedAt: new Date().toISOString()
+      };
+
+      const ok = await idbPutRonda(getRondaStorageKey(), stateSnapshot);
+      const nowStr = new Date().toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const statusEl = document.getElementById('autoSyncStatus');
+
+      if (ok && statusEl) {
+        const hasToken = !!(localStorage.getItem('lmsi_gh_token') || '').trim();
+        statusEl.textContent = hasToken
+          ? `💾 Guardado localmente (${nowStr}) · a preparar sync...`
+          : `💾 Auto-guardado no telemóvel às ${nowStr}`;
+      }
+
+      if (triggerRemoteSync) {
+        scheduleGitHubAutoSync();
+      }
+    }
+
+    async function restorePersistedRonda() {
+      if (!currentTech) return;
+      const saved = await idbGetRonda(getRondaStorageKey());
+      if (!saved) return;
+      if (saved.visitsByStore && typeof saved.visitsByStore === 'object') {
+        Object.keys(saved.visitsByStore).forEach(k => {
+          const v = saved.visitsByStore[k];
+          if (v && Array.isArray(v.anexoRows)) {
+            v.anexoRows = v.anexoRows.map(normalizeRowObject);
+          }
+        });
+        visitsByStore = saved.visitsByStore;
+      }
+    }
+
+    async function clearCurrentRondaData() {
+      const ok = confirm(
+        'Queres limpar da memória do telemóvel todas as visitas guardadas nesta ronda?\n' +
+        '(Faz isto apenas depois de já teres guardado o ficheiro JSON no telemóvel / importado no Excel.)'
+      );
+      if (!ok) return;
+      visitsByStore = {};
+      await idbDeleteRonda(getRondaStorageKey());
+      resetSelectedStoreUI();
+      document.getElementById('visitDate').value = getTodayLocalDateStr();
+      userEditedDateThisSession = false;
+      filterBuildingsList();
+      document.getElementById('autoSyncStatus').textContent = '🧹 Memória da ronda limpa';
+    }
+
+    function scheduleGitHubAutoSync() {
+      const token = (localStorage.getItem('lmsi_gh_token') || '').trim();
+      if (!token || !currentTech) return;
+
+      if (ghSyncTimer) clearTimeout(ghSyncTimer);
+      ghSyncTimer = setTimeout(() => {
+        runGitHubAutoSync(token);
+      }, 3500);
+    }
+
+    async function runGitHubAutoSync(token) {
+      if (ghSyncInProgress) {
+        ghSyncPendingAgain = true;
+        return;
+      }
+      ghSyncInProgress = true;
+      const statusEl = document.getElementById('autoSyncStatus');
+      if (statusEl) statusEl.textContent = '⏳ A sincronizar JSON da ronda no GitHub...';
+
+      try {
+        const payload = buildConsolidatedRondaPayload();
+        const techSlug = payload.techSlug || 'auditor';
+        const dt = payload.dataRonda || getTodayLocalDateStr();
+        const repoPath = `${GITHUB_PASTA_VISITAS}/Ronda_${techSlug}_${dt}.json`;
+        const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${repoPath}`;
+
+        let currentSha = null;
+        const getRes = await fetch(`${apiUrl}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github+json'
+          }
+        });
+        if (getRes.ok) {
+          const getJson = await getRes.json();
+          currentSha = getJson.sha || null;
+        }
+
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const b64Content = encodeUtf8Base64(jsonStr);
+
+        const bodyObj = {
+          message: `Auto-sync ronda ${currentTech} (${dt}) - ${payload.totalInstalacoes} instalacao(oes)`,
+          content: b64Content,
+          branch: GITHUB_BRANCH
+        };
+        if (currentSha) bodyObj.sha = currentSha;
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(bodyObj)
+        });
+
+        const nowStr = new Date().toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+        if (putRes.ok) {
+          if (statusEl) statusEl.textContent = `✅ Ronda sincronizada no JSON às ${nowStr}`;
+        } else {
+          if (statusEl) statusEl.textContent = `⚠️ Guardado local (GitHub HTTP ${putRes.status})`;
+        }
+      } catch (err) {
+        const nowStr = new Date().toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+        if (statusEl) statusEl.textContent = `📴 Offline — guardado no telemóvel (${nowStr})`;
+      } finally {
+        ghSyncInProgress = false;
+        if (ghSyncPendingAgain) {
+          ghSyncPendingAgain = false;
+          scheduleGitHubAutoSync();
+        }
+      }
+    }
+
+    function encodeUtf8Base64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin);
+    }
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(s) {
+      return escapeHtml(s).replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
