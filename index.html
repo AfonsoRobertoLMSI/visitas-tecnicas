@@ -30,7 +30,7 @@
       padding-bottom: 92px;
     }
 
-    /* Ecrã de bloqueio / Auditor */
+    /* Ecrã de Seleção de Auditor */
     #pinOverlay {
       position: fixed; inset: 0; background: linear-gradient(135deg, #143554, #1f4e79);
       z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px;
@@ -170,7 +170,7 @@
       padding: 4px 10px; border-radius: 999px;
     }
     label.field-lbl { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
-    select, input[type="text"], input[type="password"], input[type="date"], textarea {
+    select, input[type="text"], input[type="date"], textarea {
       width: 100%; padding: 10px 11px; border: 1px solid var(--border); border-radius: 8px;
       font-size: 14px; font-family: inherit; background: #fff; color: var(--text);
     }
@@ -775,8 +775,8 @@
   <!-- Ecrã de Seleção de Auditor -->
   <div id="pinOverlay" style="display:flex;">
     <div class="pin-card">
-      <h2>🔒 Visitas Técnicas LMSI</h2>
-      <p>Seleciona o teu nome e introduz o PIN da equipa (<strong>LMSI</strong> ou <strong>1234</strong>).</p>
+      <h2>🏢 Visitas Técnicas LMSI</h2>
+      <p>Seleciona o teu nome para carregar a tua ronda.</p>
       <select id="techSelect" class="pin-input" style="letter-spacing:0;">
         <option value="">-- Seleciona o Auditor --</option>
         <option value="Bernardo Nunes">Bernardo Nunes</option>
@@ -786,10 +786,8 @@
         <option value="Afonso Roberto">Afonso Roberto</option>
         <option value="António Rato">António Rato</option>
       </select>
-      <input type="password" id="pinInput" class="pin-input" placeholder="PIN da Equipa" />
-      <input type="password" id="ghTokenInput" class="pin-input" placeholder="Token GitHub (opcional p/ auto-sync)" />
       <div class="pin-hint">
-        💡 Todas as instalações que visitares ficam gravadas <strong>automaticamente</strong> em memória ilimitada no telemóvel (e no GitHub se colares o token uma vez). No fim da ronda só carregas uma vez em <strong>Guardar Ronda</strong>.
+        💡 Todas as instalações que visitares ficam gravadas <strong>automaticamente</strong> na memória do telemóvel. No fim da ronda só carregas uma vez em <strong>Guardar Ronda</strong>.
       </div>
       <button type="button" class="btn btn-blue" style="width:100%; padding:13px;" onclick="unlockApp()">Carregar a Minha Ronda</button>
     </div>
@@ -1020,11 +1018,6 @@
   </nav>
 
   <script>
-    const GITHUB_OWNER = 'AfonsoRobertoLMSI';
-    const GITHUB_REPO = 'visitas-tecnicas';
-    const GITHUB_BRANCH = 'main';
-    const GITHUB_PASTA_VISITAS = 'visitas_pendentes';
-
     const SISTEMAS_TECNICOS_PADRAO = [
       'AVAC',
       'AQS',
@@ -1076,11 +1069,8 @@
     let notasProximaVisita = '';
     let initialNotasGerais = '';
 
-    /* IndexedDB + Auto-Sync GitHub */
+    /* IndexedDB local */
     let idbInstance = null;
-    let ghSyncTimer = null;
-    let ghSyncInProgress = false;
-    let ghSyncPendingAgain = false;
 
     function generateRowId() {
       return 'row_' + Date.now() + '_' + Math.floor(Math.random() * 1000000);
@@ -1281,12 +1271,18 @@
       };
     }
 
-    function isCertificadoOuElevador(eqText) {
+    function isCertificadoEnergetico(eqText) {
       const norm = normalizarTexto(eqText);
-      return (
-        norm === 'certificado energetico exposto' ||
-        norm === 'certificado de inspecao do elevador exposto'
-      );
+      return norm.includes('certificado energetico');
+    }
+
+    function isCertificadoElevador(eqText) {
+      const norm = normalizarTexto(eqText);
+      return (norm.includes('certificado') || norm.includes('selo') || norm.includes('inspecao')) && norm.includes('elevador');
+    }
+
+    function isCertificadoOuElevador(eqText) {
+      return isCertificadoEnergetico(eqText) || isCertificadoElevador(eqText);
     }
 
     function getEstadoOptionsForRow(row) {
@@ -1327,6 +1323,20 @@
           previouslyResolved: false
         }
       ];
+    }
+
+    function ensureDefaultCertRowsInList(rows) {
+      const list = Array.isArray(rows) ? rows : [];
+      const defaults = createDefaultAnexoRows();
+      const missingDefaults = [];
+
+      const temCEAtivo = list.some(r => !isPreviouslyResolvedRow(r) && isCertificadoEnergetico(r.eq));
+      if (!temCEAtivo) missingDefaults.push(defaults[0]);
+
+      const temElevAtivo = list.some(r => !isPreviouslyResolvedRow(r) && isCertificadoElevador(r.eq));
+      if (!temElevAtivo) missingDefaults.push(defaults[1]);
+
+      return missingDefaults.length > 0 ? [...missingDefaults, ...list] : list;
     }
 
     function createDefaultConservacao() {
@@ -1407,13 +1417,8 @@
       resetSelectedStoreUI();
 
       const savedTech = localStorage.getItem('lmsi_tech_name') || '';
-      const savedToken = localStorage.getItem('lmsi_gh_token') || '';
-      const pinOk = localStorage.getItem('lmsi_pin_ok') === '1';
-
-      if (savedTech) document.getElementById('techSelect').value = savedTech;
-      if (savedToken) document.getElementById('ghTokenInput').value = savedToken;
-
-      if (pinOk && savedTech) {
+      if (savedTech) {
+        document.getElementById('techSelect').value = savedTech;
         document.getElementById('pinOverlay').style.display = 'none';
         initTechnicianSession(savedTech);
       }
@@ -1453,23 +1458,11 @@
 
     function unlockApp() {
       const tech = (document.getElementById('techSelect').value || '').trim();
-      const val = (document.getElementById('pinInput').value || '').trim().toUpperCase();
-      const tok = (document.getElementById('ghTokenInput').value || '').trim();
-      const alreadyAuthed = localStorage.getItem('lmsi_pin_ok') === '1';
-
       if (!tech) {
         alert('Seleciona o teu nome na lista de auditores.');
         return;
       }
-      if (!alreadyAuthed && val !== 'LMSI' && val !== '1234' && val !== 'LMSI2026') {
-        alert('PIN incorreto. Usa LMSI ou 1234.');
-        return;
-      }
-      localStorage.setItem('lmsi_pin_ok', '1');
       localStorage.setItem('lmsi_tech_name', tech);
-      if (tok) {
-        localStorage.setItem('lmsi_gh_token', tok);
-      }
       document.getElementById('pinOverlay').style.display = 'none';
       initTechnicianSession(tech);
     }
@@ -1519,7 +1512,7 @@
           if (currentStoreName) {
             applyTempPhotosForCurrentStore();
             renderAnexoRows();
-            persistAllState(false);
+            persistAllState();
           } else {
             updateRondaCounter();
           }
@@ -1805,6 +1798,9 @@
         anexoRows = Array.isArray(saved.anexoRows) && saved.anexoRows.length
           ? saved.anexoRows.map(normalizeRowObject)
           : createDefaultAnexoRows();
+        if (!saved.touched) {
+          anexoRows = ensureDefaultCertRowsInList(anexoRows);
+        }
 
         notasVisitaAnterior = excelNotes.visitaAnterior || saved.notasVisitaAnterior || '';
         notasGerais = (saved.notasGerais !== undefined)
@@ -1830,7 +1826,7 @@
       renderConservacaoTable();
       renderAnexoRows();
       saveCurrentStoreDraft(false);
-      persistAllState(false);
+      persistAllState();
       filterBuildingsList();
     }
 
@@ -2085,7 +2081,7 @@
       );
 
       if (!jaTemDadosManuais) {
-        anexoRows = novosItens;
+        anexoRows = ensureDefaultCertRowsInList(novosItens);
         return;
       }
 
@@ -2770,26 +2766,49 @@
       };
     }
 
-    /* Botão único no final da ronda para guardar no telemóvel */
+    /* Botão único no final da ronda para partilhar (iOS + Android) ou guardar no PC */
     async function exportFullRondaJson() {
       const payload = buildConsolidatedRondaPayload();
       const dt = payload.dataRonda || getTodayLocalDateStr();
       const techSlug = payload.techSlug || 'auditor';
       const fileName = `Ronda_${techSlug}_${dt}_${payload.totalInstalacoes}edif.json`;
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const jsonStr = JSON.stringify(payload, null, 2);
 
-      try {
-        if (navigator.canShare && navigator.canShare({ files: [new File([blob], fileName, { type: 'application/json' })] })) {
+      if (typeof navigator.share === 'function' && typeof File === 'function') {
+        const shareTitle = `Ronda LMSI (${currentTech}) — ${payload.totalInstalacoes} edifício(s)`;
+        const candidatos = [
+          new File([jsonStr], fileName, { type: 'application/json' }),
+          new File([jsonStr], fileName, { type: 'text/plain' }),
+          new File([jsonStr], `${fileName}.txt`, { type: 'text/plain' })
+        ];
+
+        for (const file of candidatos) {
+          let podePartilhar = true;
+          if (typeof navigator.canShare === 'function') {
+            try {
+              podePartilhar = navigator.canShare({ files: [file] });
+            } catch (_) {
+              podePartilhar = false;
+            }
+          }
+          if (!podePartilhar) continue;
+
           try {
             await navigator.share({
-              title: fileName,
-              text: `Ronda Completa LMSI (${currentTech}) — ${payload.totalInstalacoes} instalação(ões)`,
-              files: [new File([blob], fileName, { type: 'application/json' })]
+              title: shareTitle,
+              files: [file]
             });
             return;
-          } catch (_) {}
+          } catch (shareErr) {
+            if (shareErr && shareErr.name === 'AbortError') {
+              return;
+            }
+          }
         }
+      }
 
+      try {
+        const blob = new Blob([jsonStr], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -2803,13 +2822,13 @@
       }
     }
 
-    /* Auto-save contínuo (IndexedDB local ilimitado + GitHub opcional em segundo plano) */
+    /* Auto-save contínuo (IndexedDB local ilimitado) */
     function markTouchedAndPersist() {
       saveCurrentStoreDraft(true);
-      persistAllState(true);
+      persistAllState();
     }
 
-    async function persistAllState(triggerRemoteSync = true) {
+    async function persistAllState() {
       saveCurrentStoreDraft(false);
       if (!currentTech) return;
 
@@ -2825,14 +2844,7 @@
       const statusEl = document.getElementById('autoSyncStatus');
 
       if (ok && statusEl) {
-        const hasToken = !!(localStorage.getItem('lmsi_gh_token') || '').trim();
-        statusEl.textContent = hasToken
-          ? `💾 Guardado localmente (${nowStr}) · a preparar sync...`
-          : `💾 Auto-guardado no telemóvel às ${nowStr}`;
-      }
-
-      if (triggerRemoteSync) {
-        scheduleGitHubAutoSync();
+        statusEl.textContent = `💾 Auto-guardado no telemóvel às ${nowStr}`;
       }
     }
 
@@ -2867,91 +2879,6 @@
       userEditedDateThisSession = false;
       filterBuildingsList();
       document.getElementById('autoSyncStatus').textContent = '🧹 Memória da ronda limpa';
-    }
-
-    function scheduleGitHubAutoSync() {
-      const token = (localStorage.getItem('lmsi_gh_token') || '').trim();
-      if (!token || !currentTech) return;
-
-      if (ghSyncTimer) clearTimeout(ghSyncTimer);
-      ghSyncTimer = setTimeout(() => {
-        runGitHubAutoSync(token);
-      }, 3500);
-    }
-
-    async function runGitHubAutoSync(token) {
-      if (ghSyncInProgress) {
-        ghSyncPendingAgain = true;
-        return;
-      }
-      ghSyncInProgress = true;
-      const statusEl = document.getElementById('autoSyncStatus');
-      if (statusEl) statusEl.textContent = '⏳ A sincronizar JSON da ronda no GitHub...';
-
-      try {
-        const payload = buildConsolidatedRondaPayload();
-        const techSlug = payload.techSlug || 'auditor';
-        const dt = payload.dataRonda || getTodayLocalDateStr();
-        const repoPath = `${GITHUB_PASTA_VISITAS}/Ronda_${techSlug}_${dt}.json`;
-        const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${repoPath}`;
-
-        let currentSha = null;
-        const getRes = await fetch(`${apiUrl}?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
-          headers: {
-            'Authorization': `Bearer ${token}`,
-            'Accept': 'application/vnd.github+json'
-          }
-        });
-        if (getRes.ok) {
-          const getJson = await getRes.json();
-          currentSha = getJson.sha || null;
-        }
-
-        const jsonStr = JSON.stringify(payload, null, 2);
-        const b64Content = encodeUtf8Base64(jsonStr);
-
-        const bodyObj = {
-          message: `Auto-sync ronda ${currentTech} (${dt}) - ${payload.totalInstalacoes} instalacao(oes)`,
-          content: b64Content,
-          branch: GITHUB_BRANCH
-        };
-        if (currentSha) bodyObj.sha = currentSha;
-
-        const putRes = await fetch(apiUrl, {
-          method: 'PUT',
-          headers: {
-            'Authorization': `Bearer ${token}`,
-            'Accept': 'application/vnd.github+json',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(bodyObj)
-        });
-
-        const nowStr = new Date().toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
-        if (putRes.ok) {
-          if (statusEl) statusEl.textContent = `✅ Ronda sincronizada no JSON às ${nowStr}`;
-        } else {
-          if (statusEl) statusEl.textContent = `⚠️ Guardado local (GitHub HTTP ${putRes.status})`;
-        }
-      } catch (err) {
-        const nowStr = new Date().toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
-        if (statusEl) statusEl.textContent = `📴 Offline — guardado no telemóvel (${nowStr})`;
-      } finally {
-        ghSyncInProgress = false;
-        if (ghSyncPendingAgain) {
-          ghSyncPendingAgain = false;
-          scheduleGitHubAutoSync();
-        }
-      }
-    }
-
-    function encodeUtf8Base64(str) {
-      const bytes = new TextEncoder().encode(str);
-      let bin = '';
-      for (let i = 0; i < bytes.length; i++) {
-        bin += String.fromCharCode(bytes[i]);
-      }
-      return btoa(bin);
     }
 
     function escapeHtml(s) {
