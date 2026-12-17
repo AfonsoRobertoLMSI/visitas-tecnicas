@@ -78,9 +78,9 @@
         },
         {
           "id": "row_1797530197442_288251",
-          "eq": "",
-          "anomalia": "",
-          "acao": "",
+          "eq": "asdasd",
+          "anomalia": "asdasd",
+          "acao": "asdasd",
           "foto": "",
           "estado": "Novo",
           "gravidade": "",
@@ -258,9 +258,9 @@
     },
     {
       "id": "row_1797530197442_288251",
-      "eq": "",
-      "anomalia": "",
-      "acao": "",
+      "eq": "asdasd",
+      "anomalia": "asdasd",
+      "acao": "asdasd",
       "foto": "",
       "estado": "Novo",
       "gravidade": "",
@@ -365,7 +365,7 @@
   "notasProximaVisita": "",
   "notasVisitaAnterior": "Chamar Nave ao armazém, tem o VRV no topo, acede-se com escadas a parir do 10 andar",
   "auditorNotes": "Tem fotovoltaico, CCTV, não tem elevador, tem UPS, não tem sprinklers, PCVE, Iluminação Exterior, PT, VRV, recuperação, extintores de CO2 e pó ABC e carretéis, blocos Autónomos, Cortina Corta fogo.iluminacao toda LED",
-  "savedAt": "2026-12-17T17:56:40.647Z",
+  "savedAt": "2026-12-17T17:56:50.848Z",
   "_fullAnexoRows": [
     {
       "id": "row_1797530125660_103252",
@@ -397,9 +397,9 @@
     },
     {
       "id": "row_1797530197442_288251",
-      "eq": "",
-      "anomalia": "",
-      "acao": "",
+      "eq": "asdasd",
+      "anomalia": "asdasd",
+      "acao": "asdasd",
       "foto": "",
       "estado": "Novo",
       "gravidade": "",
