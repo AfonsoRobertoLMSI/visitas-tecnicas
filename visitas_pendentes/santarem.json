@@ -1,0 +1,413 @@
+{
+  "tipo": "visita_instalacao",
+  "auditor": "Afonso Roberto",
+  "technician": "Afonso Roberto",
+  "techSlug": "afonsoroberto",
+  "dataRonda": "2026-12-17",
+  "totalInstalacoes": 1,
+  "instalacoes": [
+    {
+      "storeName": "SANTARÉM",
+      "company": "CTT",
+      "visitDate": "2026-12-17",
+      "afetacao": "",
+      "software": "Ativ",
+      "conservacaoRows": [
+        {
+          "sistema": "AVAC",
+          "empresa": "N/D",
+          "estado": ""
+        },
+        {
+          "sistema": "AQS",
+          "empresa": "N/D",
+          "estado": ""
+        },
+        {
+          "sistema": "Iluminação Fixa",
+          "empresa": "N/D",
+          "estado": ""
+        },
+        {
+          "sistema": "SACE (GTC)",
+          "empresa": "N/D",
+          "estado": ""
+        },
+        {
+          "sistema": "Meios de Elevação",
+          "empresa": "N/A",
+          "estado": "nao_aplicavel"
+        },
+        {
+          "sistema": "Sistemas Fotovoltaicos",
+          "empresa": "N/A",
+          "estado": "nao_aplicavel"
+        },
+        {
+          "sistema": "Postos de Carregamento de Veículos Elétricos",
+          "empresa": "N/A",
+          "estado": "nao_aplicavel"
+        }
+      ],
+      "anexoRows": [
+        {
+          "id": "row_1797530125660_103252",
+          "eq": "Certificado Energético Exposto",
+          "anomalia": "",
+          "acao": "",
+          "foto": "",
+          "estado": "Exposto",
+          "gravidade": "",
+          "urgencia": "",
+          "tendencia": "",
+          "gut": "",
+          "entraNoRelatorio": "S"
+        },
+        {
+          "id": "row_1797530125660_703365",
+          "eq": "Certificado de Inspeção do Elevador Exposto",
+          "anomalia": "",
+          "acao": "",
+          "foto": "",
+          "estado": "Exposto",
+          "gravidade": "",
+          "urgencia": "",
+          "tendencia": "",
+          "gut": "",
+          "entraNoRelatorio": "S"
+        },
+        {
+          "id": "row_1797530197442_288251",
+          "eq": "",
+          "anomalia": "",
+          "acao": "",
+          "foto": "",
+          "estado": "Novo",
+          "gravidade": "",
+          "urgencia": "",
+          "tendencia": "",
+          "gut": "",
+          "entraNoRelatorio": "S"
+        }
+      ],
+      "temasLegais": [
+        {
+          "tema": "Certificado Energético (CE)",
+          "itens": [
+            {
+              "label": "Certificado / Estado",
+              "valor": "Em falta / Não disponível (Vazio)",
+              "problema": true,
+              "observacao": "",
+              "col": null
+            }
+          ]
+        },
+        {
+          "tema": "Manutenção e Consumos (PMP / RM / RC)",
+          "itens": [
+            {
+              "label": "Plano de Manutenção (PMP)",
+              "valor": "Em falta",
+              "problema": true,
+              "observacao": "",
+              "col": null
+            },
+            {
+              "label": "Registos de Manutenção (RM)",
+              "valor": "Em falta",
+              "problema": true,
+              "observacao": "",
+              "col": null
+            },
+            {
+              "label": "Registos de Consumo (RC)",
+              "valor": "Em falta",
+              "problema": true,
+              "observacao": "",
+              "col": null
+            }
+          ]
+        },
+        {
+          "tema": "Qualidade do Ar Interior (QAI / ASA)",
+          "itens": [
+            {
+              "label": "QAI",
+              "valor": "Sem registo",
+              "problema": true,
+              "observacao": "",
+              "col": null
+            },
+            {
+              "label": "ASA",
+              "valor": "Sem registo",
+              "problema": true,
+              "observacao": "",
+              "col": null
+            }
+          ]
+        },
+        {
+          "tema": "Exposição ao Radão",
+          "itens": [
+            {
+              "label": "Avaliação de Radão",
+              "valor": "Obrigatório: - | Conforme: - | Data: -",
+              "problema": true,
+              "observacao": "",
+              "col": null
+            }
+          ]
+        },
+        {
+          "tema": "Prevenção de Legionella",
+          "itens": [
+            {
+              "label": "Equipamentos Suscetíveis",
+              "valor": "Sem registo",
+              "problema": true,
+              "observacao": "",
+              "col": null
+            },
+            {
+              "label": "Próximo Choque Térmico",
+              "valor": "Sem registo",
+              "problema": true,
+              "observacao": "",
+              "col": null
+            }
+          ]
+        }
+      ],
+      "notasCelulasExcel": [],
+      "notasGerais": "Tem fotovoltaico, CCTV, não tem elevador, tem UPS, não tem sprinklers, PCVE, Iluminação Exterior, PT, VRV, recuperação, extintores de CO2 e pó ABC e carretéis, blocos Autónomos, Cortina Corta fogo.iluminacao toda LED",
+      "notasProximaVisita": "",
+      "notasVisitaAnterior": "Chamar Nave ao armazém, tem o VRV no topo, acede-se com escadas a parir do 10 andar",
+      "auditorNotes": "Tem fotovoltaico, CCTV, não tem elevador, tem UPS, não tem sprinklers, PCVE, Iluminação Exterior, PT, VRV, recuperação, extintores de CO2 e pó ABC e carretéis, blocos Autónomos, Cortina Corta fogo.iluminacao toda LED"
+    }
+  ],
+  "storeName": "SANTARÉM",
+  "company": "CTT",
+  "visitDate": "2026-12-17",
+  "afetacao": "",
+  "software": "Ativ",
+  "conservacaoRows": [
+    {
+      "sistema": "AVAC",
+      "empresa": "N/D",
+      "estado": ""
+    },
+    {
+      "sistema": "AQS",
+      "empresa": "N/D",
+      "estado": ""
+    },
+    {
+      "sistema": "Iluminação Fixa",
+      "empresa": "N/D",
+      "estado": ""
+    },
+    {
+      "sistema": "SACE (GTC)",
+      "empresa": "N/D",
+      "estado": ""
+    },
+    {
+      "sistema": "Meios de Elevação",
+      "empresa": "N/A",
+      "estado": "nao_aplicavel"
+    },
+    {
+      "sistema": "Sistemas Fotovoltaicos",
+      "empresa": "N/A",
+      "estado": "nao_aplicavel"
+    },
+    {
+      "sistema": "Postos de Carregamento de Veículos Elétricos",
+      "empresa": "N/A",
+      "estado": "nao_aplicavel"
+    }
+  ],
+  "anexoRows": [
+    {
+      "id": "row_1797530125660_103252",
+      "eq": "Certificado Energético Exposto",
+      "anomalia": "",
+      "acao": "",
+      "foto": "",
+      "estado": "Exposto",
+      "gravidade": "",
+      "urgencia": "",
+      "tendencia": "",
+      "gut": "",
+      "entraNoRelatorio": "S"
+    },
+    {
+      "id": "row_1797530125660_703365",
+      "eq": "Certificado de Inspeção do Elevador Exposto",
+      "anomalia": "",
+      "acao": "",
+      "foto": "",
+      "estado": "Exposto",
+      "gravidade": "",
+      "urgencia": "",
+      "tendencia": "",
+      "gut": "",
+      "entraNoRelatorio": "S"
+    },
+    {
+      "id": "row_1797530197442_288251",
+      "eq": "",
+      "anomalia": "",
+      "acao": "",
+      "foto": "",
+      "estado": "Novo",
+      "gravidade": "",
+      "urgencia": "",
+      "tendencia": "",
+      "gut": "",
+      "entraNoRelatorio": "S"
+    }
+  ],
+  "temasLegais": [
+    {
+      "tema": "Certificado Energético (CE)",
+      "itens": [
+        {
+          "label": "Certificado / Estado",
+          "valor": "Em falta / Não disponível (Vazio)",
+          "problema": true,
+          "observacao": "",
+          "col": null
+        }
+      ]
+    },
+    {
+      "tema": "Manutenção e Consumos (PMP / RM / RC)",
+      "itens": [
+        {
+          "label": "Plano de Manutenção (PMP)",
+          "valor": "Em falta",
+          "problema": true,
+          "observacao": "",
+          "col": null
+        },
+        {
+          "label": "Registos de Manutenção (RM)",
+          "valor": "Em falta",
+          "problema": true,
+          "observacao": "",
+          "col": null
+        },
+        {
+          "label": "Registos de Consumo (RC)",
+          "valor": "Em falta",
+          "problema": true,
+          "observacao": "",
+          "col": null
+        }
+      ]
+    },
+    {
+      "tema": "Qualidade do Ar Interior (QAI / ASA)",
+      "itens": [
+        {
+          "label": "QAI",
+          "valor": "Sem registo",
+          "problema": true,
+          "observacao": "",
+          "col": null
+        },
+        {
+          "label": "ASA",
+          "valor": "Sem registo",
+          "problema": true,
+          "observacao": "",
+          "col": null
+        }
+      ]
+    },
+    {
+      "tema": "Exposição ao Radão",
+      "itens": [
+        {
+          "label": "Avaliação de Radão",
+          "valor": "Obrigatório: - | Conforme: - | Data: -",
+          "problema": true,
+          "observacao": "",
+          "col": null
+        }
+      ]
+    },
+    {
+      "tema": "Prevenção de Legionella",
+      "itens": [
+        {
+          "label": "Equipamentos Suscetíveis",
+          "valor": "Sem registo",
+          "problema": true,
+          "observacao": "",
+          "col": null
+        },
+        {
+          "label": "Próximo Choque Térmico",
+          "valor": "Sem registo",
+          "problema": true,
+          "observacao": "",
+          "col": null
+        }
+      ]
+    }
+  ],
+  "notasCelulasExcel": [],
+  "notasGerais": "Tem fotovoltaico, CCTV, não tem elevador, tem UPS, não tem sprinklers, PCVE, Iluminação Exterior, PT, VRV, recuperação, extintores de CO2 e pó ABC e carretéis, blocos Autónomos, Cortina Corta fogo.iluminacao toda LED",
+  "notasProximaVisita": "",
+  "notasVisitaAnterior": "Chamar Nave ao armazém, tem o VRV no topo, acede-se com escadas a parir do 10 andar",
+  "auditorNotes": "Tem fotovoltaico, CCTV, não tem elevador, tem UPS, não tem sprinklers, PCVE, Iluminação Exterior, PT, VRV, recuperação, extintores de CO2 e pó ABC e carretéis, blocos Autónomos, Cortina Corta fogo.iluminacao toda LED",
+  "savedAt": "2026-12-17T17:56:40.647Z",
+  "_fullAnexoRows": [
+    {
+      "id": "row_1797530125660_103252",
+      "eq": "Certificado Energético Exposto",
+      "anomalia": "",
+      "acao": "",
+      "foto": "",
+      "estado": "Exposto",
+      "gravidade": "",
+      "urgencia": "",
+      "tendencia": "",
+      "entraNoRelatorio": true,
+      "sentToBottom": false,
+      "previouslyResolved": false
+    },
+    {
+      "id": "row_1797530125660_703365",
+      "eq": "Certificado de Inspeção do Elevador Exposto",
+      "anomalia": "",
+      "acao": "",
+      "foto": "",
+      "estado": "Exposto",
+      "gravidade": "",
+      "urgencia": "",
+      "tendencia": "",
+      "entraNoRelatorio": true,
+      "sentToBottom": false,
+      "previouslyResolved": false
+    },
+    {
+      "id": "row_1797530197442_288251",
+      "eq": "",
+      "anomalia": "",
+      "acao": "",
+      "foto": "",
+      "estado": "Novo",
+      "gravidade": "",
+      "urgencia": "",
+      "tendencia": "",
+      "entraNoRelatorio": true,
+      "sentToBottom": false,
+      "previouslyResolved": false
+    }
+  ]
+}
