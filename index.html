@@ -81,7 +81,7 @@
 
     /* Barra Superior */
     header {
-      background: var(--primary); color: #fff; padding: 10px 14px;
+      background: var(--primary); color: #fff; padding: 9px 14px;
       position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
       transition: padding 0.15s ease;
     }
@@ -89,7 +89,7 @@
       padding: 8px 14px;
     }
     .header-single-line {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
       flex-wrap: nowrap;
     }
     .ronda-top-wrap {
@@ -108,7 +108,7 @@
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;
     }
     .header-building-name {
-      font-size: 14px; font-weight: 800; color: #ffffff;
+      font-size: 13.5px; font-weight: 800; color: #ffffff;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25;
     }
     header.is-scrolled.has-building .ronda-top-wrap {
@@ -120,34 +120,45 @@
     header.is-scrolled .header-top-only {
       display: none !important;
     }
-    header.is-scrolled .sync-btn-text {
-      display: none !important;
-    }
     .header-btns {
       display: flex; align-items: center; gap: 7px; flex-shrink: 0;
     }
     .btn-header-sync {
-      background: #f59e0b; color: #ffffff; border: none; border-radius: 8px;
-      padding: 7px 10px; min-width: 34px; min-height: 32px; font-size: 12px; font-weight: 700;
-      cursor: pointer; white-space: nowrap;
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      background: #f59e0b; color: #ffffff; border: none; border-radius: 50%;
+      width: 34px; height: 34px; padding: 0; font-size: 14px; font-weight: 700;
+      cursor: pointer; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.18);
       transition: background 0.2s ease, transform 0.08s ease;
     }
-    @media (max-width: 640px) {
-      header:not(.is-scrolled) .header-single-line {
-        flex-wrap: wrap;
-        gap: 8px;
+    .btn-header-sync .ui-ico {
+      width: 17px; height: 17px; vertical-align: middle;
+    }
+    @media (max-width: 480px) {
+      header,
+      header.is-scrolled {
+        padding: 8px 10px;
       }
-      header:not(.is-scrolled) .ronda-top-wrap {
-        flex: 1 1 100%;
+      .header-single-line {
+        gap: 6px;
       }
-      header:not(.is-scrolled) .ronda-top-label {
-        white-space: normal;
-        line-height: 1.25;
+      .ronda-top-label {
+        font-size: 13px;
       }
-      header:not(.is-scrolled) .header-btns {
-        width: 100%;
-        justify-content: flex-end;
+      .header-btns {
+        gap: 5px;
+      }
+      .btn-header-export {
+        padding: 7px 9px;
+        font-size: 11.5px;
+      }
+      .btn-header-light {
+        padding: 7px 8px;
+        font-size: 11.5px;
+      }
+      .btn-header-sync {
+        width: 32px;
+        height: 32px;
       }
     }
     .btn-header-sync:active { transform: scale(0.97); }
@@ -290,7 +301,7 @@
     }
 
     label.field-lbl { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
-    .mobile-col-lbl { display: none; font-size: 12px; font-weight: 700; color: var(--primary); margin-bottom: 5px; }
+    .mobile-col-lbl { display: none; font-size: 12px; font-weight: 700; color: var(--primary); margin-bottom: 3px; line-height: 1.2; }
     select, input[type="text"], input[type="password"], input[type="date"], textarea {
       width: 100%; padding: 10px 11px; border: 1px solid var(--border); border-radius: 8px;
       font-size: 14px; font-family: inherit; background: #fff; color: var(--text);
@@ -538,10 +549,13 @@
       padding: 10px 8px; border: 1px solid #d0d0d0; text-align: center;
     }
     table.anexo-table td {
-      border: 1px solid #cbd5e1; padding: 11px 10px; vertical-align: top;
+      border: 1px solid #cbd5e1; padding: 8px 9px; vertical-align: top;
     }
     table.anexo-table tbody tr td {
       border-bottom: 3px solid #94a3b8;
+    }
+    table.anexo-table textarea {
+      display: block;
     }
     .anexo-row-highlight {
       outline: 3px solid var(--accent);
@@ -572,7 +586,8 @@
       font-weight: 600;
       resize: vertical;
     }
-    .desc-label { font-weight: 700; font-size: 12px; margin-top: 2px; display: flex; justify-content: space-between; align-items: center; }
+    .desc-label { font-weight: 700; font-size: 12px; margin: 0 0 2px; line-height: 1.2; display: flex; justify-content: space-between; align-items: center; }
+    .desc-label-acao { margin-top: 4px; }
 
     /* Coluna Foto: botões redondos (em baixo no PC, de lado no telemóvel) */
     .photo-box {
@@ -651,13 +666,13 @@
     }
     .photo-round-btn.gallery:hover { background: #dbeafe; }
 
-    /* Coluna Linha (Entra no Relatório + Enviar para baixo + Apagar Linha) */
+    /* Coluna Linha (Apagar linha + Entra no Relatório + Enviar para baixo) */
     .row-actions-col {
       display: flex;
       flex-direction: column;
       align-items: stretch;
       width: 100%;
-      gap: 9px;
+      gap: 7px;
     }
     .report-check-pill {
       display: inline-flex;
@@ -753,6 +768,168 @@
       border-radius: 6px;
       background: #fff;
       color: var(--text);
+    }
+
+
+    /* Modal Rápido de Estado de Conservação (antes de Exportar Edifício) */
+    #exportConservacaoModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      z-index: 9994;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    #exportConservacaoModal.open { display: flex; }
+    .cons-quick-card {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 460px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.32);
+      border: 1.5px solid #cbd5e1;
+    }
+    .cons-quick-header {
+      padding: 14px 16px 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .cons-quick-title-wrap {
+      min-width: 0;
+    }
+    .cons-quick-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cons-quick-sub {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .cons-quick-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ffedd5;
+      color: #9a3412;
+    }
+    .cons-quick-badge.complete {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .cons-quick-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 11px;
+      padding: 8px 12px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+      flex-shrink: 0;
+    }
+    .cons-quick-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .cons-quick-legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .cons-quick-body {
+      padding: 10px 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .cons-quick-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+    }
+    .cons-quick-row.is-missing {
+      border-color: #fdba74;
+      background: #fffaf5;
+    }
+    .cons-quick-sys {
+      min-width: 0;
+      flex: 1;
+    }
+    .cons-quick-sys-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .cons-quick-sys-emp {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cons-quick-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .cons-quick-dots .dot-btn {
+      width: 34px;
+      height: 34px;
+    }
+    @media (max-width: 440px) {
+      .cons-quick-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+      }
+      .cons-quick-dots {
+        justify-content: space-between;
+      }
+      .cons-quick-dots .dot-btn {
+        width: 38px;
+        height: 38px;
+      }
+    }
+    .cons-quick-actions {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: #f8fafc;
+      display: grid;
+      grid-template-columns: 1fr 1.45fr;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
     /* Modal Confirmação Exportar Edifício */
@@ -871,7 +1048,7 @@
     .estado-combo-wrap {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 6px;
     }
     .estado-dropdown {
       position: relative;
@@ -1028,9 +1205,12 @@
 
     /* Responsivo Telemóvel para Anexo A */
     @media (max-width: 768px) {
+      #secAnexoA {
+        padding: 12px 10px;
+      }
       table.anexo-table {
         background: #e2e8f0;
-        padding: 10px 8px;
+        padding: 8px 6px;
         border-radius: 14px;
       }
       table.anexo-table thead { display: none; }
@@ -1039,12 +1219,12 @@
       }
       table.anexo-table tr {
         background: #ffffff;
-        margin-bottom: 22px;
+        margin-bottom: 16px;
         border: 2px solid #64748b;
         border-top: 6px solid var(--primary);
         border-radius: 14px;
         overflow: visible;
-        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+        box-shadow: 0 5px 15px rgba(15, 23, 42, 0.13);
       }
       table.anexo-table tr:last-child {
         margin-bottom: 0;
@@ -1060,7 +1240,7 @@
       table.anexo-table tbody tr td {
         border: none;
         border-bottom: 1px solid #e2e8f0;
-        padding: 11px 12px;
+        padding: 7px 9px;
       }
       table.anexo-table tbody tr td:first-child {
         border-left: none;
@@ -1070,26 +1250,69 @@
         border-bottom: none;
         background: #f8fafc;
         border-radius: 0 0 12px 12px;
+        padding: 8px 7px;
+      }
+      table.anexo-table textarea {
+        padding: 7px 9px;
+        min-height: 54px;
+      }
+      table.anexo-table .eq-input-large {
+        min-height: 76px !important;
+        padding: 8px 9px !important;
+      }
+      .desc-label-acao {
+        margin-top: 4px;
       }
       .row-actions-col {
-        align-items: center;
+        display: grid;
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.16fr) minmax(0, 1.02fr);
+        gap: 6px;
+        align-items: stretch;
+        width: 100%;
       }
-      .report-check-pill {
-        justify-content: center;
-        text-align: center;
-        padding: 10px 12px;
-        font-size: 13px;
+      .row-actions-col.is-resolved-actions {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
       }
+      .row-actions-col .btn-restore-top,
+      .row-actions-col .reactivate-hint {
+        grid-column: 1 / -1;
+      }
+      .report-check-pill,
       .btn-send-bottom,
       .btn-delete-row-full {
         display: flex;
-        width: 100%;
+        flex-direction: row;
         align-items: center;
         justify-content: center;
-        text-align: center;
-        margin: 0 auto;
-        padding: 10px 12px;
-        font-size: 13px;
+        gap: 5px;
+        width: 100%;
+        min-width: 0;
+        min-height: 38px;
+        margin: 0;
+        padding: 6px 5px;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.15;
+        text-align: left;
+        border-radius: 8px;
+      }
+      .report-check-pill span,
+      .btn-send-bottom span,
+      .btn-delete-row-full span {
+        min-width: 0;
+        overflow-wrap: break-word;
+      }
+      .report-check-pill input[type="checkbox"] {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+      .btn-send-bottom .ui-ico,
+      .btn-delete-row-full .ui-ico {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+        vertical-align: middle;
       }
       .mobile-col-lbl { display: block; }
 
@@ -1115,6 +1338,27 @@
       .photo-round-btn {
         width: 44px;
         height: 44px;
+      }
+    }
+    @media (max-width: 380px) {
+      .row-actions-col {
+        gap: 4px;
+      }
+      .report-check-pill,
+      .btn-send-bottom,
+      .btn-delete-row-full {
+        padding: 5px 4px;
+        font-size: 10px;
+        gap: 4px;
+      }
+      .report-check-pill input[type="checkbox"] {
+        width: 13px;
+        height: 13px;
+      }
+      .btn-send-bottom .ui-ico,
+      .btn-delete-row-full .ui-ico {
+        width: 13px;
+        height: 13px;
       }
     }
 
@@ -1248,7 +1492,14 @@
       align-items: center;
       gap: 7px;
     }
-    .qf-close-btn {
+    .qf-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .qf-close-btn,
+    .qf-send-toggle-btn {
       background: #f1f5f9;
       color: #475569;
       border: 1px solid #cbd5e1;
@@ -1261,9 +1512,22 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      padding: 0;
       flex-shrink: 0;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
     }
-    .qf-close-btn:active { transform: scale(0.94); }
+    .qf-close-btn:active,
+    .qf-send-toggle-btn:active { transform: scale(0.94); }
+    .qf-send-toggle-btn .ui-ico {
+      width: 18px;
+      height: 18px;
+      vertical-align: middle;
+    }
+    .qf-send-toggle-btn.active {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #15803d;
+    }
     .qf-photo-wrap {
       display: flex;
       justify-content: center;
@@ -1435,6 +1699,34 @@
     </div>
   </div>
 
+  <!-- Modal Rápido de Estado de Conservação (antes de Exportar Edifício) -->
+  <div id="exportConservacaoModal" role="dialog" aria-modal="true" aria-label="Estado de Conservação antes de exportar" onclick="if(event.target.id==='exportConservacaoModal') closeExportConservacaoModal();">
+    <div class="cons-quick-card" onclick="event.stopPropagation()">
+      <div class="cons-quick-header">
+        <div class="cons-quick-title-wrap">
+          <h3 class="cons-quick-title">
+            <span>Estado de Conservação</span>
+            <span class="cons-quick-badge" id="consQuickProgressBadge">0/7</span>
+          </h3>
+          <p class="cons-quick-sub">Verifica as bolinhas antes de exportar o edifício.</p>
+        </div>
+        <button type="button" class="qf-close-btn" onclick="closeExportConservacaoModal()" aria-label="Fechar">✕</button>
+      </div>
+      <div class="cons-quick-legend">
+        <span class="cons-quick-legend-item"><span class="cons-quick-legend-dot" style="background:#00b050;"></span>Adequado</span>
+        <span class="cons-quick-legend-item"><span class="cons-quick-legend-dot" style="background:#ffc000;"></span>Razoável</span>
+        <span class="cons-quick-legend-item"><span class="cons-quick-legend-dot" style="background:#c00000;"></span>Não adequado</span>
+        <span class="cons-quick-legend-item"><span class="cons-quick-legend-dot" style="background:#808080;"></span>Não avaliado</span>
+        <span class="cons-quick-legend-item"><span style="color:#808080; font-size:13px; line-height:1;">★</span>N/A</span>
+      </div>
+      <div class="cons-quick-body" id="exportConservacaoBody"></div>
+      <div class="cons-quick-actions">
+        <button type="button" class="btn btn-outline" onclick="closeExportConservacaoModal()">Cancelar</button>
+        <button type="button" class="btn btn-green" onclick="proceedFromConservacaoToExport()">Continuar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Confirmação Exportar Edifício -->
   <div id="exportConfirmModal" role="dialog" aria-modal="true" aria-label="Confirmar exportação do edifício" onclick="if(event.target.id==='exportConfirmModal') closeExportConfirmModal();">
     <div class="export-modal-card" onclick="event.stopPropagation()">
@@ -1452,16 +1744,16 @@
   <header id="mainHeader">
     <div class="header-single-line">
       <div class="ronda-top-wrap" id="headerRondaInfo">
-        <div class="ronda-top-label" id="rondaTopLabel">Ronda —: 0 edifício(s)</div>
+        <div class="ronda-top-label" id="rondaTopLabel">—</div>
       </div>
       <div class="header-building-wrap" id="headerBuildingInfo" onclick="scrollBackToTop()" title="Tocar para voltar ao topo">
         <div class="header-building-company" id="headerCompanyLabel"></div>
         <div class="header-building-name" id="headerBuildingLabel"></div>
       </div>
       <div class="header-btns">
-        <button type="button" class="btn-header-sync offline" id="syncBtn" onclick="onSyncButtonClick()" title="Sincronizar com GitHub"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg><span class="sync-btn-text">Sync</span></button>
-        <button type="button" class="btn-header-export header-top-only" id="headerExportBuildingBtn" onclick="openExportConfirmModal()" disabled>Exportar Edifício</button>
         <button type="button" class="btn-header-light header-top-only" onclick="switchTechnician()">Trocar</button>
+        <button type="button" class="btn-header-export" id="headerExportBuildingBtn" onclick="openExportConservacaoModal()" disabled>Exportar Edifício</button>
+        <button type="button" class="btn-header-sync offline" id="syncBtn" onclick="onSyncButtonClick()" title="Sincronizar com GitHub" aria-label="Sincronizar com GitHub"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg></button>
       </div>
     </div>
   </header>
@@ -1653,7 +1945,19 @@
     <div class="qf-modal-card" onclick="event.stopPropagation()">
       <div class="qf-header">
         <h3 class="qf-title"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h2.2l1.2-2h5.2l1.2 2H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8z"></path><circle cx="12" cy="12.5" r="3.2"></circle></svg><span>Foto Rápida — Nova Constatação</span></h3>
-        <button type="button" class="qf-close-btn" onclick="closeQuickPhotoModal()" aria-label="Fechar">✕</button>
+        <div class="qf-header-actions">
+          <button
+            type="button"
+            id="qfSendBottomToggleBtn"
+            class="qf-send-toggle-btn active"
+            onclick="toggleQuickPhotoSendToBottom()"
+            aria-pressed="true"
+            title="Enviar para baixo automaticamente (ativo — tocar para desativar)"
+            aria-label="Enviar para baixo automaticamente">
+            <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"></path><path d="m6 13 6 6 6-6"></path></svg>
+          </button>
+          <button type="button" class="qf-close-btn" onclick="closeQuickPhotoModal()" aria-label="Fechar">✕</button>
+        </div>
       </div>
 
       <div class="qf-photo-wrap">
@@ -1786,12 +2090,11 @@
       'Exposto mas Expirado'
     ];
 
-    /* Ícone vetorial limpo de ocular/lente da câmara (sem corpo de câmara) */
-    const OCULAR_SVG = `
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="9"></circle>
-        <circle cx="12" cy="12" r="4"></circle>
-        <circle cx="13.8" cy="10.2" r="1" fill="currentColor" stroke="none"></circle>
+    /* Ícone vetorial limpo de câmara para o botão de fotografar no Anexo A */
+    const CAMERA_BTN_SVG = `
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 8a2 2 0 0 1 2-2h2.2l1.2-2h5.2l1.2 2H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8z"></path>
+        <circle cx="12" cy="12.5" r="3.2"></circle>
       </svg>
     `;
     /* Ícones SVG minimalistas (estilo contorno limpo) */
@@ -1937,20 +2240,20 @@
         btn.title = `GitHub sincronizado às ${lastSyncTimeStr} (clica para atualizar)`;
       } else if (state === 'syncing') {
         btn.classList.add('syncing');
-        btn.innerHTML = `${UI_ICONS.syncSpin}<span class="sync-btn-text">Sync...</span>`;
+        btn.innerHTML = `${UI_ICONS.syncSpin}`;
         btn.title = 'A sincronizar com o GitHub...';
       } else if (state === 'pending') {
         btn.classList.add('pending');
-        btn.innerHTML = `${UI_ICONS.clock}<span class="sync-btn-text">Sync</span>`;
+        btn.innerHTML = `${UI_ICONS.clock}`;
         btn.title = 'Alterações locais por enviar para o GitHub';
       } else if (state === 'error') {
         lastSyncError = detail || 'Erro de comunicação com o GitHub';
         btn.classList.add('error');
-        btn.innerHTML = `${UI_ICONS.alert}<span class="sync-btn-text">Sync</span>`;
+        btn.innerHTML = `${UI_ICONS.alert}`;
         btn.title = `Erro GitHub: ${lastSyncError}`;
       } else {
         btn.classList.add('offline');
-        btn.innerHTML = `${UI_ICONS.sync}<span class="sync-btn-text">Sync</span>`;
+        btn.innerHTML = `${UI_ICONS.sync}`;
         btn.title = 'Sem token GitHub configurado (modo local)';
       }
     }
@@ -3233,6 +3536,7 @@
       document.addEventListener('keydown', (ev) => {
         if (ev.key === 'Escape') {
           closePhotoModal();
+          closeExportConservacaoModal();
           closeExportConfirmModal();
           closeQuickPhotoModal();
           closeAllEstadoMenus();
@@ -3298,7 +3602,7 @@
       const slug = slugifyTech(tech);
       window.LMSI_DATA_B64 = null;
       window.LMSI_FOTOS_TEMP = null;
-      document.getElementById('rondaTopLabel').textContent = `Ronda ${tech}: a carregar...`;
+      document.getElementById('rondaTopLabel').textContent = tech;
 
       const dateEl = document.getElementById('visitDate');
       if (dateEl) dateEl.value = getTodayLocalDateStr();
@@ -3352,7 +3656,7 @@
 
     function loadEmbeddedJsData() {
       if (!window.LMSI_DATA_B64) {
-        document.getElementById('rondaTopLabel').textContent = `Ronda ${currentTech}: 0 edifício(s)`;
+        document.getElementById('rondaTopLabel').textContent = currentTech || '—';
         return;
       }
       try {
@@ -3381,7 +3685,11 @@
         compSel.appendChild(opt);
       });
 
-      document.getElementById('rondaTopLabel').textContent = `${sourceLabel}: ${storesData.length} edifício(s)`;
+      const topLbl = document.getElementById('rondaTopLabel');
+      if (topLbl) {
+        topLbl.textContent = currentTech || sourceLabel || '—';
+        topLbl.title = `${currentTech || sourceLabel}: ${storesData.length} edifício(s)`;
+      }
       filterBuildingsList();
       renderActiveInstallationsBar();
     }
@@ -4190,6 +4498,9 @@
       if (!conservacaoRows[idx]) return;
       conservacaoRows[idx].estado = (conservacaoRows[idx].estado === estadoId) ? '' : estadoId;
       renderConservacaoTable();
+      if (document.getElementById('exportConservacaoModal')?.classList.contains('open')) {
+        renderExportConservacaoModalBody();
+      }
       markTouchedAndPersist();
     }
 
@@ -4356,7 +4667,7 @@
           <td>
             <div class="desc-label"><span>Anomalia:</span></div>
             <textarea oninput="updateRowById('${escapeAttr(rowId)}', 'anomalia', this.value)">${escapeHtml(row.anomalia)}</textarea>
-            <div class="desc-label" style="margin-top:8px;"><span>Ação:</span></div>
+            <div class="desc-label desc-label-acao"><span>Ação:</span></div>
             <textarea oninput="updateRowById('${escapeAttr(rowId)}', 'acao', this.value)">${escapeHtml(row.acao)}</textarea>
           </td>
 
@@ -4371,7 +4682,7 @@
               </div>
               <div class="photo-actions-group">
                 <label class="photo-round-btn cam" title="Tirar fotografia" aria-label="Tirar fotografia">
-                  ${OCULAR_SVG}
+                  ${CAMERA_BTN_SVG}
                   <input type="file" accept="image/*" capture="environment" style="display:none" onchange="handleRowPhotoById(event, '${escapeAttr(rowId)}')" />
                 </label>
                 <button
@@ -4447,9 +4758,16 @@
             </div>
           </td>
 
-          <!-- 5. Ações da Linha (Entra no Relatório + Enviar para baixo + Apagar linha) -->
+          <!-- 5. Ações da Linha (Apagar linha + Entra no Relatório + Enviar para baixo) -->
           <td>
-            <div class="row-actions-col">
+            <div class="row-actions-col ${isResolvedSection ? 'is-resolved-actions' : ''}">
+              <button
+                type="button"
+                class="btn-delete-row-full"
+                onclick="removeAnexoRowById('${escapeAttr(rowId)}')">
+                ${UI_ICONS.trash}<span>Apagar linha</span>
+              </button>
+
               <label class="report-check-pill ${entraRel ? 'is-included' : 'is-excluded'}" id="report-pill-${escapeAttr(rowId)}">
                 <input
                   type="checkbox"
@@ -4471,25 +4789,18 @@
                   type="button"
                   class="btn-send-bottom ${row.sentToBottom ? 'is-done' : ''}"
                   onclick="sendAnexoRowToBottom('${escapeAttr(rowId)}')">
-                  ${UI_ICONS.arrowDown}<span>${row.sentToBottom ? 'Enviar para baixo (Feito)' : 'Enviar para baixo'}</span>
+                  ${UI_ICONS.arrowDown}<span>${row.sentToBottom ? 'Feito (baixo)' : 'Enviar para baixo'}</span>
                 </button>
                 ${row.sentToBottom ? `
                   <button
                     type="button"
-                    class="btn btn-outline btn-xs"
+                    class="btn btn-outline btn-xs btn-restore-top"
                     style="width:100%;"
                     onclick="restoreAnexoRowFromBottom('${escapeAttr(rowId)}')">
                     ${UI_ICONS.arrowUp}<span>Voltar para cima</span>
                   </button>
                 ` : ''}
               `}
-
-              <button
-                type="button"
-                class="btn-delete-row-full"
-                onclick="removeAnexoRowById('${escapeAttr(rowId)}')">
-                ${UI_ICONS.trash}<span>Apagar linha</span>
-              </button>
             </div>
           </td>
         </tr>
@@ -4813,6 +5124,7 @@
     }
 
     let pendingQuickPhotoDataUrl = '';
+    let quickPhotoSendToBottom = true;
     let activeSpeechRec = null;
     let activeSpeechBtn = null;
     let activeSpeechFieldId = '';
@@ -4833,9 +5145,27 @@
       e.target.value = '';
     }
 
+    function updateQuickPhotoSendToggleUI() {
+      const btn = document.getElementById('qfSendBottomToggleBtn');
+      if (!btn) return;
+      const isOn = !!quickPhotoSendToBottom;
+      btn.classList.toggle('active', isOn);
+      btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+      btn.title = isOn
+        ? 'Enviar para baixo automaticamente (ativo — tocar para desativar)'
+        : 'Não enviar para baixo (inativo — tocar para ativar)';
+    }
+
+    function toggleQuickPhotoSendToBottom() {
+      quickPhotoSendToBottom = !quickPhotoSendToBottom;
+      updateQuickPhotoSendToggleUI();
+    }
+
     function openQuickPhotoModal(dataUrl) {
       stopQuickPhotoDictation();
       pendingQuickPhotoDataUrl = dataUrl || '';
+      quickPhotoSendToBottom = true;
+      updateQuickPhotoSendToggleUI();
       const img = document.getElementById('qfPhotoPreview');
       const eqEl = document.getElementById('qfEquipamento');
       const anEl = document.getElementById('qfAnomalia');
@@ -4950,18 +5280,34 @@
       const acao = (document.getElementById('qfAcao').value || '').trim();
       const estado = (document.getElementById('qfEstado').value || 'Novo').trim() || 'Novo';
       const dataUrl = pendingQuickPhotoDataUrl;
+      const shouldSendToBottom = !!quickPhotoSendToBottom;
 
-      let targetRow = anexoRows.find(r =>
+      let targetRow = null;
+      const existingEmptyIdx = anexoRows.findIndex(r =>
         !isPreviouslyResolvedRow(r) && !r.sentToBottom && !r.foto && !r.eq && !r.anomalia && !r.acao
       );
-      if (!targetRow) {
-        targetRow = createEmptyAnexoRow();
-        const firstDoneIdx = anexoRows.findIndex(r => !isPreviouslyResolvedRow(r) && r.sentToBottom);
-        if (firstDoneIdx !== -1) {
-          anexoRows.splice(firstDoneIdx, 0, targetRow);
+
+      if (shouldSendToBottom) {
+        if (existingEmptyIdx !== -1) {
+          targetRow = anexoRows.splice(existingEmptyIdx, 1)[0];
         } else {
-          anexoRows.push(targetRow);
+          targetRow = createEmptyAnexoRow();
         }
+        targetRow.sentToBottom = true;
+        anexoRows.push(targetRow);
+      } else {
+        if (existingEmptyIdx !== -1) {
+          targetRow = anexoRows[existingEmptyIdx];
+        } else {
+          targetRow = createEmptyAnexoRow();
+          const firstDoneIdx = anexoRows.findIndex(r => !isPreviouslyResolvedRow(r) && r.sentToBottom);
+          if (firstDoneIdx !== -1) {
+            anexoRows.splice(firstDoneIdx, 0, targetRow);
+          } else {
+            anexoRows.push(targetRow);
+          }
+        }
+        targetRow.sentToBottom = false;
       }
 
       targetRow.eq = eq;
@@ -4971,11 +5317,15 @@
       targetRow.foto = dataUrl;
       targetRow.manualPhoto = true;
 
-      highlightedRowId = targetRow.id;
+      highlightedRowId = shouldSendToBottom ? null : targetRow.id;
       closeQuickPhotoModal();
       renderAnexoRows();
       markTouchedAndPersist();
-      scrollToRowId(targetRow.id);
+      if (shouldSendToBottom) {
+        showUndoToast('Adicionado em baixo (Feito)');
+      } else {
+        scrollToRowId(targetRow.id);
+      }
     }
 
     function scrollToRowId(rowId) {
@@ -5077,6 +5427,74 @@
       }
 
       return payload;
+    }
+
+    function renderExportConservacaoModalBody() {
+      const body = document.getElementById('exportConservacaoBody');
+      const badge = document.getElementById('consQuickProgressBadge');
+      if (!body) return;
+
+      const total = conservacaoRows.length;
+      const filled = conservacaoRows.filter(r => r.estado && String(r.estado).trim() !== '').length;
+      if (badge) {
+        badge.textContent = `${filled}/${total} preenchidos`;
+        badge.classList.toggle('complete', filled === total && total > 0);
+      }
+
+      body.innerHTML = conservacaoRows.map((row, idx) => {
+        const isMissing = !row.estado;
+        const empTxt = (row.empresa || '').trim();
+        return `
+          <div class="cons-quick-row ${isMissing ? 'is-missing' : ''}">
+            <div class="cons-quick-sys">
+              <div class="cons-quick-sys-name">${escapeHtml(row.sistema)}</div>
+              ${empTxt ? `<div class="cons-quick-sys-emp">${escapeHtml(empTxt)}</div>` : ''}
+            </div>
+            <div class="cons-quick-dots">
+              ${ESTADOS_CONSERVACAO.map(st => {
+                const isSel = row.estado === st.id;
+                return `
+                  <button type="button"
+                    class="dot-btn ${isSel ? 'selected' : ''}"
+                    title="${st.label}"
+                    aria-label="${escapeAttr(row.sistema)} — ${st.label}"
+                    onclick="setConservacaoEstado(${idx}, '${st.id}')">
+                    ${st.type === 'star'
+                      ? `<span class="dot-star" style="color:${isSel ? '#0f172a' : st.color};">★</span>`
+                      : `<span class="dot-circle" style="background:${st.color};"></span>`
+                    }
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openExportConservacaoModal() {
+      if (!currentStoreName) {
+        alert('Seleciona primeiro o edifício que queres exportar.');
+        return;
+      }
+      saveCurrentStoreDraft(false);
+      renderExportConservacaoModalBody();
+      const modal = document.getElementById('exportConservacaoModal');
+      if (modal) {
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeExportConservacaoModal() {
+      const modal = document.getElementById('exportConservacaoModal');
+      if (modal) modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function proceedFromConservacaoToExport() {
+      closeExportConservacaoModal();
+      openExportConfirmModal();
     }
 
     function openExportConfirmModal() {
