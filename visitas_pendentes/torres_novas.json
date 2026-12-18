@@ -85,7 +85,7 @@
               "label": "Certificado / Estado",
               "valor": "Em falta / Não disponível (Vazio)",
               "problema": true,
-              "observacao": "Ffcg",
+              "observacao": "",
               "col": null
             }
           ]
@@ -167,15 +167,7 @@
           ]
         }
       ],
-      "notasCelulasExcel": [
-        {
-          "tema": "Certificado Energético (CE)",
-          "item": "Certificado / Estado",
-          "valor": "Em falta / Não disponível (Vazio)",
-          "observacao": "Ffcg",
-          "col": null
-        }
-      ],
+      "notasCelulasExcel": [],
       "notasGerais": "Usa Wisemetering,Tem fotovoltaico, CCTV, não tem elevador, tem UPS, não tem sprinklers, PCVE, Iluminação Exterior, PT, VRV, recuperação, extintores de CO2 e pó ABC e carretéis, blocos Autónomos, Cortina Corta fogo.iluminacao toda LED",
       "notasProximaVisita": "",
       "notasVisitaAnterior": "Chamar Nave ao armazém, tem o VRV no topo, acede-se com escadas a parir do 10 andar",
@@ -260,7 +252,7 @@
           "label": "Certificado / Estado",
           "valor": "Em falta / Não disponível (Vazio)",
           "problema": true,
-          "observacao": "Ffcg",
+          "observacao": "",
           "col": null
         }
       ]
@@ -342,20 +334,12 @@
       ]
     }
   ],
-  "notasCelulasExcel": [
-    {
-      "tema": "Certificado Energético (CE)",
-      "item": "Certificado / Estado",
-      "valor": "Em falta / Não disponível (Vazio)",
-      "observacao": "Ffcg",
-      "col": null
-    }
-  ],
+  "notasCelulasExcel": [],
   "notasGerais": "Usa Wisemetering,Tem fotovoltaico, CCTV, não tem elevador, tem UPS, não tem sprinklers, PCVE, Iluminação Exterior, PT, VRV, recuperação, extintores de CO2 e pó ABC e carretéis, blocos Autónomos, Cortina Corta fogo.iluminacao toda LED",
   "notasProximaVisita": "",
   "notasVisitaAnterior": "Chamar Nave ao armazém, tem o VRV no topo, acede-se com escadas a parir do 10 andar",
   "auditorNotes": "Usa Wisemetering,Tem fotovoltaico, CCTV, não tem elevador, tem UPS, não tem sprinklers, PCVE, Iluminação Exterior, PT, VRV, recuperação, extintores de CO2 e pó ABC e carretéis, blocos Autónomos, Cortina Corta fogo.iluminacao toda LED",
-  "savedAt": "2026-12-18T10:08:20.297Z",
+  "savedAt": "2026-12-18T10:08:43.498Z",
   "_fullAnexoRows": [
     {
       "id": "row_1797588438170_705759",
