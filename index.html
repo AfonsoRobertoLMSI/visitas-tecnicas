@@ -39,25 +39,32 @@
       background: #fff; border-radius: 16px; max-width: 410px; width: 100%;
       padding: 26px 22px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.3);
     }
-    .pin-card h2 { margin: 0 0 8px; color: var(--primary); font-size: 20px; }
-    .pin-card p { margin: 0 0 14px; color: var(--muted); font-size: 13px; line-height: 1.4; }
+    .login-title-row {
+      margin: 0 0 16px;
+      color: var(--primary);
+      font-size: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+    }
+    .gh-status-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+      background: #dc2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+    }
+    .gh-status-dot.connected {
+      background: #16a34a;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22);
+    }
     .pin-input {
       width: 100%; padding: 12px; font-size: 14.5px; text-align: center;
-      border: 2px solid var(--border); border-radius: 10px; margin-bottom: 10px; font-weight: 700;
+      border: 2px solid var(--border); border-radius: 10px; margin-bottom: 12px; font-weight: 700;
       background: #fff;
-    }
-    .pin-hint {
-      font-size: 11.5px; color: var(--muted); text-align: left; margin: 2px 0 12px;
-      background: #f8fafc; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border);
-      line-height: 1.45;
-    }
-    .gh-pill-login {
-      display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700;
-      padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
-      background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1;
-    }
-    .gh-pill-login.connected {
-      background: #dcfce7; color: #166534; border-color: #86efac;
     }
     .token-manual-wrap {
       margin-top: 10px; text-align: left;
@@ -72,7 +79,7 @@
     }
     .token-manual-box.open { display: block; }
 
-    /* Barra Superior (Estilo PMP: Sync colorido + Exportar Edifício + Trocar) */
+    /* Barra Superior */
     header {
       background: var(--primary); color: #fff; padding: 10px 14px;
       position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
@@ -188,21 +195,19 @@
       background: #eff6ff; color: var(--primary); font-weight: 600;
     }
     .edificio-visited-tag {
-      font-size: 10.5px; background: #dcfce7; color: #166534; padding: 2px 7px;
-      border-radius: 999px; font-weight: 700; flex-shrink: 0;
+      font-size: 10.5px; padding: 2px 8px; border-radius: 999px; font-weight: 700; flex-shrink: 0;
     }
-    .edificio-visited-tag.pending {
-      background: #fef3c7; color: #92400e;
+    .edificio-visited-tag.status-synced {
+      background: #dcfce7; color: #166534;
     }
-    .ronda-meta-row {
-      margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    .edificio-visited-tag.status-syncing {
+      background: #ffedd5; color: #9a3412;
+    }
+    .edificio-visited-tag.status-error {
+      background: #fee2e2; color: #991b1b;
     }
     .badge-inline {
       font-size: 12px; font-weight: 600; color: var(--primary); background: #eff6ff;
-      padding: 4px 10px; border-radius: 999px;
-    }
-    .badge-success-soft {
-      font-size: 12px; font-weight: 600; color: #166534; background: #dcfce7;
       padding: 4px 10px; border-radius: 999px;
     }
     .active-installations-bar {
@@ -211,21 +216,31 @@
     }
     .active-installations-bar.visible { display: flex; }
     .active-inst-lbl {
-      font-size: 11.5px; font-weight: 700; color: var(--muted); margin-right: 4px;
+      font-size: 12px; font-weight: 700; color: var(--muted); margin-right: 4px;
     }
     .active-inst-chip {
-      border: 1px solid #bfdbfe; background: #eff6ff; color: var(--primary);
-      border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      border: 1.5px solid transparent; transition: transform 0.08s ease;
     }
-    .active-inst-chip.current {
-      background: var(--primary); color: #fff; border-color: var(--primary);
+    .active-inst-chip:active { transform: scale(0.97); }
+    .active-inst-chip.status-synced {
+      background: #dcfce7; color: #166534; border-color: #22c55e;
     }
-    .active-inst-chip.cloud {
-      border-color: #86efac; background: #f0fdf4; color: #166534;
+    .active-inst-chip.status-synced.current {
+      background: #16a34a; color: #ffffff; border-color: #15803d;
     }
-    .active-inst-chip.cloud.current {
-      background: #15803d; color: #fff; border-color: #15803d;
+    .active-inst-chip.status-syncing {
+      background: #ffedd5; color: #9a3412; border-color: #f97316;
+    }
+    .active-inst-chip.status-syncing.current {
+      background: #ea580c; color: #ffffff; border-color: #c2410c;
+    }
+    .active-inst-chip.status-error {
+      background: #fee2e2; color: #991b1b; border-color: #ef4444;
+    }
+    .active-inst-chip.status-error.current {
+      background: #dc2626; color: #ffffff; border-color: #b91c1c;
     }
 
     label.field-lbl { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
@@ -235,19 +250,19 @@
     }
     textarea { resize: vertical; min-height: 62px; }
 
-    /* Bloco Notas do Auditor (Topo da Página Evidências) */
+    /* Bloco Notas do Auditor (Topo da Página Anexo A) */
     .notes-prev-wrap {
       margin-bottom: 12px;
     }
     .notes-prev-box {
-      background: #fffbeb;
-      border: 1px solid #fcd34d;
-      border-left: 4px solid #d97706;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #64748b;
       border-radius: 8px;
       padding: 10px 12px;
       font-size: 13.5px;
       line-height: 1.45;
-      color: #78350f;
+      color: #334155;
       white-space: pre-wrap;
       word-break: break-word;
     }
@@ -278,7 +293,7 @@
       .afetacao-grid { grid-template-columns: 1fr; }
     }
 
-    /* Páginas (Obrigatoriedades Legais vs Evidências) */
+    /* Páginas (Obrigatoriedades Legais vs Anexo A) */
     .page-view { display: none; }
     .page-view.active { display: block; }
 
@@ -304,12 +319,12 @@
       background: #fee2e2; color: #991b1b;
     }
     .theme-items {
-      padding: 10px 12px; display: flex; flex-direction: column; gap: 9px;
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 10px;
     }
     .legal-item-block {
       border-radius: 8px; background: #f8fafc; border: 1px solid #e2e8f0;
-      border-left: 4px solid #94a3b8; padding: 8px 10px;
-      display: flex; flex-direction: column; gap: 7px;
+      border-left: 4px solid #94a3b8; padding: 10px 11px;
+      display: flex; flex-direction: column; gap: 8px;
     }
     .legal-item-block.ok {
       background: #f0fdf4; border-color: #dcfce7; border-left-color: var(--success);
@@ -317,22 +332,49 @@
     .legal-item-block.problem {
       background: #fef2f2; border-color: #fecaca; border-left-color: #dc2626;
     }
-    .legal-edit-row {
-      display: grid; grid-template-columns: 195px 1fr auto; gap: 8px; align-items: center;
-      font-size: 13px;
+    .legal-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .legal-item-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .legal-item-block.problem .legal-item-title {
+      color: #991b1b;
+    }
+    .legal-params-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px;
+    }
+    .legal-param-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .legal-param-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
     }
     .legal-edit-input {
-      padding: 7px 9px !important; font-size: 13px !important; background: rgba(255,255,255,0.95) !important;
+      padding: 7px 9px !important; font-size: 13px !important; background: #ffffff !important;
     }
     .legal-item-block.problem .legal-val-input {
-      color: #b91c1c; font-weight: 700;
+      color: #b91c1c; font-weight: 700; border-color: #fca5a5;
     }
     .legal-row-actions {
-      display: flex; gap: 5px; align-items: center; flex-wrap: wrap;
+      display: flex; gap: 5px; align-items: center; flex-wrap: wrap; flex-shrink: 0;
     }
     .legal-obs-wrap {
       display: flex; align-items: flex-start; gap: 7px;
-      padding-top: 6px; border-top: 1px dashed rgba(100, 116, 139, 0.25);
+      padding-top: 7px; border-top: 1px dashed rgba(100, 116, 139, 0.25);
     }
     .legal-obs-icon {
       font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap;
@@ -344,20 +386,16 @@
       background: #ffffff !important; color: var(--text) !important; resize: vertical;
     }
     .legal-obs-input.has-note {
-      background: #fffbeb !important; border-color: #f59e0b !important; color: #78350f !important;
+      background: #f8fafc !important; border-color: #64748b !important; color: #1e293b !important;
       font-weight: 600;
     }
-    .legal-problem-reason {
-      font-size: 11px; color: #b91c1c; font-weight: 600; margin-top: -2px;
-    }
     @media (max-width: 720px) {
-      .legal-edit-row { grid-template-columns: 1fr; }
+      .legal-params-grid { grid-template-columns: 1fr; }
       .legal-obs-wrap { flex-direction: column; gap: 4px; }
       .legal-obs-icon { padding-top: 0; }
     }
 
-    /* Tabela Estado de Conservação (Evidências) */
-    .cons-intro { font-size: 13px; color: var(--text); margin: 0 0 10px; }
+    /* Tabela Estado de Conservação */
     .cons-table {
       width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden;
     }
@@ -394,14 +432,6 @@
     .dot-star {
       font-size: 18px; line-height: 1; color: var(--grey-dot); display: inline-block;
     }
-    .cons-legend {
-      margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
-    }
-    .cons-legend-title { font-weight: 800; font-size: 13px; margin-bottom: 8px; color: #000; }
-    .cons-legend-items {
-      display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; font-size: 12.5px;
-    }
-    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
 
     @media (max-width: 680px) {
       .cons-table thead { display: none; }
@@ -910,9 +940,10 @@
   <!-- Ecrã de Seleção de Auditor -->
   <div id="pinOverlay" style="display:flex;">
     <div class="pin-card">
-      <h2>🏢 Visitas Técnicas LMSI</h2>
-      <p>Seleciona o teu nome para carregar e sincronizar as visitas.</p>
-      <div id="loginGhStatus" class="gh-pill-login">⚪ Sem Token GitHub (modo local)</div>
+      <h2 class="login-title-row">
+        <span>Visitas Técnicas LMSI</span>
+        <span id="loginGhDot" class="gh-status-dot" title="GitHub desligado (modo local)" aria-label="Estado da ligação GitHub"></span>
+      </h2>
       <select id="techSelect" class="pin-input" style="letter-spacing:0;">
         <option value="">-- Seleciona o Auditor --</option>
         <option value="Bernardo Nunes">Bernardo Nunes</option>
@@ -922,9 +953,6 @@
         <option value="Afonso Roberto">Afonso Roberto</option>
         <option value="António Rato">António Rato</option>
       </select>
-      <div class="pin-hint">
-        💡 Abre o site pelo link com <strong>#token=...</strong> para sincronizar automaticamente instalação a instalação com o GitHub. Quando terminares um edifício, clica em <strong>Exportar Edifício</strong> para gerar o JSON e apagá-lo do GitHub.
-      </div>
       <button type="button" class="btn btn-blue" style="width:100%; padding:13px;" onclick="unlockApp()">Entrar nas Visitas</button>
 
       <div class="token-manual-wrap">
@@ -944,7 +972,7 @@
   <!-- Modal Confirmação Exportar Edifício -->
   <div id="exportConfirmModal" role="dialog" aria-modal="true" aria-label="Confirmar exportação do edifício" onclick="if(event.target.id==='exportConfirmModal') closeExportConfirmModal();">
     <div class="export-modal-card" onclick="event.stopPropagation()">
-      <h3>📤 Confirmar Exportar o edifício?</h3>
+      <h3>Confirmar Exportar o edifício?</h3>
       <p>O ficheiro JSON desta instalação será exportado e, de seguida, os dados deste edifício serão apagados do GitHub e da memória local.</p>
       <div class="export-modal-summary" id="exportConfirmSummary"></div>
       <div class="export-modal-actions">
@@ -962,7 +990,7 @@
       </div>
       <div class="header-btns">
         <button type="button" class="btn-header-sync offline" id="syncBtn" onclick="onSyncButtonClick()" title="Sincronizar com GitHub">🔄 Sync</button>
-        <button type="button" class="btn-header-export" id="headerExportBuildingBtn" onclick="openExportConfirmModal()" disabled>📤 Exportar Edifício</button>
+        <button type="button" class="btn-header-export" id="headerExportBuildingBtn" onclick="openExportConfirmModal()" disabled>Exportar Edifício</button>
         <button type="button" class="btn-header-light" onclick="switchTechnician()">Trocar</button>
       </div>
     </div>
@@ -1002,11 +1030,6 @@
         </div>
       </div>
 
-      <div class="ronda-meta-row">
-        <span class="badge-inline" id="currentEdifSummary">Edifício: —</span>
-        <span class="badge-success-soft" id="rondaCounterLbl">Em curso: 0 instalação(ões)</span>
-      </div>
-
       <!-- Atalhos rápidos para instalações em curso / no GitHub -->
       <div class="active-installations-bar" id="activeInstallationsBar"></div>
     </div>
@@ -1015,43 +1038,42 @@
     <div id="pageLegais" class="page-view active">
       <div class="card">
         <div class="card-title">
-          <span>📋 Obrigatoriedades Legais por Tema</span>
+          <span>Obrigatoriedades Legais</span>
           <span style="font-size:12px; font-weight:700;" id="needsCountLbl"></span>
         </div>
         <div id="needsContainer">
           <div class="legal-item-block ok">
-            <div class="legal-edit-row">
-              <span style="font-weight:700;">Informação</span>
-              <span>Escolhe uma empresa e um edifício acima para ver os temas, problemas e escrever observações para nota no Excel.</span>
-              <span></span>
+            <div class="legal-item-top">
+              <span class="legal-item-title">Informação</span>
             </div>
+            <div style="font-size:13px; color:var(--text);">Escolhe uma empresa e um edifício acima para ver os temas, alterar parâmetros e escrever observações.</div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- PÁGINA 2: EVIDÊNCIAS -->
+    <!-- PÁGINA 2: ANEXO A -->
     <div id="pageEvidencias" class="page-view">
 
-      <!-- Secção 0: Notas do Auditor (Logo no topo, acima da Afetação) -->
+      <!-- Secção 0: Notas do Auditor -->
       <div class="card" id="secNotasAuditor">
         <div class="card-title">
-          <span>📝 Notas do Auditor</span>
+          <span>Notas do Auditor</span>
         </div>
 
         <div class="notes-prev-wrap">
-          <label class="field-lbl">📌 Notas da Visita Anterior (do Excel)</label>
+          <label class="field-lbl">Notas da Visita Anterior</label>
           <div id="prevVisitNotesBox" class="notes-prev-box empty">Sem notas da visita anterior registadas no Excel.</div>
         </div>
 
         <div class="notes-grid">
           <div>
             <label class="field-lbl" for="notasGeraisInput">Notas Gerais</label>
-            <textarea id="notasGeraisInput" placeholder="Observações gerais sobre este edifício (Excel: Notas › Gerais)..." oninput="onAuditorNotesChange()"></textarea>
+            <textarea id="notasGeraisInput" oninput="onAuditorNotesChange()"></textarea>
           </div>
           <div>
             <label class="field-lbl" for="notasProximaVisitaInput">Notas da Próxima Visita</label>
-            <textarea id="notasProximaVisitaInput" placeholder="Pontos a verificar ou lembretes para a próxima visita (Excel: Notas › Próxima Visita)..." oninput="onAuditorNotesChange()"></textarea>
+            <textarea id="notasProximaVisitaInput" oninput="onAuditorNotesChange()"></textarea>
           </div>
         </div>
       </div>
@@ -1059,16 +1081,16 @@
       <!-- Secção A: Afetação do Edifício e Software Utilizado -->
       <div class="card">
         <div class="card-title">
-          <span>👷 Afetação do Edifício e Software Utilizado</span>
+          <span>Afetação do Edifício e Software Utilizado</span>
         </div>
         <div class="afetacao-grid">
           <div>
-            <label class="field-lbl" for="afetacaoInput">Afetação Técnica / Técnico Polivalente</label>
-            <input type="text" id="afetacaoInput" placeholder="Ex: 1 técnico polivalente 2 dias/semana / Sem técnico residente..." oninput="onAfetacaoOrSoftwareChange()" />
+            <label class="field-lbl" for="afetacaoInput">Afetação Técnica</label>
+            <input type="text" id="afetacaoInput" oninput="onAfetacaoOrSoftwareChange()" />
           </div>
           <div>
-            <label class="field-lbl" for="softwareInput">Software Utilizado (GMAO)</label>
-            <input type="text" id="softwareInput" placeholder="Ex: Infraspeak / ManWinWin / N/A..." oninput="onAfetacaoOrSoftwareChange()" />
+            <label class="field-lbl" for="softwareInput">Software Utilizado</label>
+            <input type="text" id="softwareInput" oninput="onAfetacaoOrSoftwareChange()" />
           </div>
         </div>
       </div>
@@ -1076,9 +1098,8 @@
       <!-- Secção B: Estado de Conservação dos Sistemas Técnicos -->
       <div class="card">
         <div class="card-title">
-          <span>🛠️ Estado de Conservação dos Sistemas Técnicos</span>
+          <span>Estado de Conservação dos Sistemas Técnicos</span>
         </div>
-        <p class="cons-intro">Para a execução do PMP dos sistemas técnicos, encontram-se contratados:</p>
         <table class="cons-table" id="conservacaoTable">
           <thead>
             <tr>
@@ -1089,17 +1110,6 @@
           </thead>
           <tbody id="conservacaoBody"></tbody>
         </table>
-
-        <div class="cons-legend">
-          <div class="cons-legend-title">Legenda</div>
-          <div class="cons-legend-items">
-            <span class="legend-item"><span class="dot-circle" style="background:#00b050;"></span> Adequado</span>
-            <span class="legend-item"><span class="dot-circle" style="background:#ffc000;"></span> Razoável</span>
-            <span class="legend-item"><span class="dot-circle" style="background:#c00000;"></span> Não adequado</span>
-            <span class="legend-item"><span class="dot-circle" style="background:#808080;"></span> Não avaliado</span>
-            <span class="legend-item"><span class="dot-star">★</span> Não aplicável</span>
-          </div>
-        </div>
       </div>
 
       <!-- Secção C: Anexo A -->
@@ -1173,10 +1183,10 @@
   <!-- Navegação Inferior -->
   <nav class="bottom-nav">
     <button type="button" class="nav-tab active" id="navLegais" onclick="switchPage('legais')">
-      <span>📋 Obrigatoriedades Legais</span>
+      <span>Obrigatoriedades Legais</span>
     </button>
     <button type="button" class="nav-tab" id="navEvidencias" onclick="switchPage('evidencias')">
-      <span>📸 Evidências / Anexo A</span>
+      <span>📸 Anexo A</span>
     </button>
   </nav>
 
@@ -1245,6 +1255,8 @@
     let remoteFilesIndex = {}; // slug -> { path, sha, name }
     let syncedStoreSlugs = new Set();
     let dirtyStoreNames = new Set();
+    let syncingStoreNames = new Set();
+    let errorStoreNames = new Set();
     let syncDebounceTimer = null;
     let syncInProgress = false;
     let lastSyncError = '';
@@ -1281,21 +1293,20 @@
           window.history.replaceState(null, document.title, cleanUrl);
         } catch (_) {}
       }
-      updateLoginGhPill();
+      updateLoginGhDot();
       return !!foundToken;
     }
 
-    function updateLoginGhPill() {
-      const pill = document.getElementById('loginGhStatus');
-      if (!pill) return;
+    function updateLoginGhDot() {
+      const dot = document.getElementById('loginGhDot');
+      if (!dot) return;
       const tok = getGhToken();
       if (tok) {
-        const tipo = tok.startsWith('ghp_') ? 'Classic' : (tok.startsWith('github_pat_') ? 'Fine-grained' : 'Token');
-        pill.className = 'gh-pill-login connected';
-        pill.textContent = `🟢 GitHub Ligado (${tipo})`;
+        dot.classList.add('connected');
+        dot.title = 'GitHub ligado';
       } else {
-        pill.className = 'gh-pill-login';
-        pill.textContent = '⚪ Sem Token GitHub (modo local)';
+        dot.classList.remove('connected');
+        dot.title = 'GitHub desligado (modo local)';
       }
     }
 
@@ -1317,7 +1328,7 @@
         return;
       }
       localStorage.setItem(TOKEN_STORAGE_KEY, tok);
-      updateLoginGhPill();
+      updateLoginGhDot();
       const box = document.getElementById('manualTokenBox');
       if (box) box.classList.remove('open');
       if (currentTech) {
@@ -1329,8 +1340,10 @@
       localStorage.removeItem(TOKEN_STORAGE_KEY);
       const inp = document.getElementById('manualTokenInput');
       if (inp) inp.value = '';
-      updateLoginGhPill();
+      updateLoginGhDot();
       setSyncButtonState('offline');
+      renderActiveInstallationsBar();
+      filterBuildingsList();
     }
 
     function setSyncButtonState(state, detail) {
@@ -1362,6 +1375,20 @@
         btn.textContent = '🔄 Sync';
         btn.title = 'Sem token GitHub configurado (modo local)';
       }
+    }
+
+    function getStoreSyncStatus(storeName) {
+      const slug = slugifyStore(storeName);
+      if (errorStoreNames.has(storeName) || (lastSyncError && dirtyStoreNames.has(storeName))) {
+        return { cls: 'status-error', label: 'Erro' };
+      }
+      if (syncingStoreNames.has(storeName) || dirtyStoreNames.has(storeName)) {
+        return { cls: 'status-syncing', label: 'A sincronizar' };
+      }
+      if (syncedStoreSlugs.has(slug)) {
+        return { cls: 'status-synced', label: 'Sincronizado' };
+      }
+      return { cls: 'status-syncing', label: 'A sincronizar' };
     }
 
     async function onSyncButtonClick() {
@@ -1512,6 +1539,7 @@
       remoteFilesIndex[slug] = { path: filePath, sha: newSha, name: `${slug}.json` };
       syncedStoreSlugs.add(slug);
       dirtyStoreNames.delete(storeName);
+      errorStoreNames.delete(storeName);
       return newSha;
     }
 
@@ -1566,7 +1594,12 @@
     }
 
     function scheduleAutoSync(storeName) {
-      if (storeName) dirtyStoreNames.add(storeName);
+      if (storeName) {
+        dirtyStoreNames.add(storeName);
+        errorStoreNames.delete(storeName);
+      }
+      renderActiveInstallationsBar();
+      filterBuildingsList();
       if (!getGhToken()) {
         setSyncButtonState('offline');
         return;
@@ -1620,6 +1653,10 @@
       syncInProgress = true;
       setSyncButtonState('syncing');
 
+      const dirtyList = Array.from(dirtyStoreNames).filter(name => visitsByStore[name] && storeHasWorkDone(name));
+      dirtyList.forEach(name => syncingStoreNames.add(name));
+      renderActiveInstallationsBar();
+
       try {
         saveCurrentStoreDraft(false);
 
@@ -1629,9 +1666,18 @@
         syncedStoreSlugs = new Set(Object.keys(latestIndex));
 
         // 2. Enviar instalações com alterações locais pendentes
-        const dirtyList = Array.from(dirtyStoreNames).filter(name => visitsByStore[name] && storeHasWorkDone(name));
+        let uploadErrors = [];
         for (const stName of dirtyList) {
-          await ghWriteStoreJson(stName, visitsByStore[stName]);
+          try {
+            await ghWriteStoreJson(stName, visitsByStore[stName]);
+            syncingStoreNames.delete(stName);
+            errorStoreNames.delete(stName);
+          } catch (upErr) {
+            syncingStoreNames.delete(stName);
+            errorStoreNames.add(stName);
+            uploadErrors.push(`${stName}: ${upErr.message || upErr}`);
+          }
+          renderActiveInstallationsBar();
         }
 
         // 3. Puxar instalações remotas que não existem localmente ou que são mais recentes
@@ -1639,7 +1685,6 @@
           const meta = remoteFilesIndex[slug];
           if (!meta || !meta.path) continue;
 
-          // Verifica se já temos localmente e com o mesmo SHA
           const matchingLocalKey = Object.keys(visitsByStore).find(k => slugifyStore(k) === slug);
           const localDraft = matchingLocalKey ? visitsByStore[matchingLocalKey] : null;
           if (localDraft && localDraft._lastSyncedSha === meta.sha && !dirtyStoreNames.has(matchingLocalKey)) {
@@ -1657,6 +1702,7 @@
 
           if (!localDraft || remoteTime > localTime) {
             visitsByStore[remoteDraft.storeName] = remoteDraft;
+            errorStoreNames.delete(remoteDraft.storeName);
             if (currentStoreName && slugifyStore(currentStoreName) === slug) {
               applyDraftToCurrentUI(remoteDraft);
             }
@@ -1665,7 +1711,6 @@
           }
         }
 
-        // Atualiza _lastSyncedSha para os que acabámos de enviar
         Object.keys(visitsByStore).forEach(k => {
           const sl = slugifyStore(k);
           if (remoteFilesIndex[sl]) {
@@ -1677,12 +1722,23 @@
         updateRondaCounter();
         filterBuildingsList();
         renderActiveInstallationsBar();
+
+        if (uploadErrors.length > 0) {
+          throw new Error(uploadErrors.join(' | '));
+        }
+
         setSyncButtonState('synced');
         syncInProgress = false;
         return true;
       } catch (err) {
         console.error('Erro Sync GitHub:', err);
+        dirtyList.forEach(name => {
+          syncingStoreNames.delete(name);
+          if (dirtyStoreNames.has(name)) errorStoreNames.add(name);
+        });
         setSyncButtonState('error', err.message || String(err));
+        renderActiveInstallationsBar();
+        filterBuildingsList();
         syncInProgress = false;
         if (showAlertOnError) {
           alert(`Erro ao sincronizar com o GitHub:\n${err.message || err}`);
@@ -1703,10 +1759,16 @@
     /* =========================================================================
        REGRAS DE DETEÇÃO DE PROBLEMAS (PÁGINA 1 - OBRIGATORIEDADES LEGAIS)
        ========================================================================= */
+    function cleanDisplayTitle(txt) {
+      return String(txt || '')
+        .replace(/\s*\([^)]*\)/g, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim() || String(txt || '');
+    }
+
     function parseDateFlexible(str) {
       if (!str) return null;
       const s = String(str).trim();
-      // DD/MM/YYYY ou DD-MM-YYYY ou DD.MM.YYYY
       let m = s.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{2,4})$/);
       if (m) {
         let d = parseInt(m[1], 10);
@@ -1718,7 +1780,6 @@
           if (!isNaN(dt.getTime())) return dt;
         }
       }
-      // YYYY-MM-DD
       m = s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
       if (m) {
         const y = parseInt(m[1], 10);
@@ -1727,7 +1788,6 @@
         const dt = new Date(y, mo - 1, d);
         if (!isNaN(dt.getTime())) return dt;
       }
-      // MM/YYYY (assume fim do mês)
       m = s.match(/^(\d{1,2})[\/\-](\d{4})$/);
       if (m) {
         const mo = parseInt(m[1], 10);
@@ -1770,9 +1830,8 @@
     }
 
     function evaluateLegalItemProblem(temaNome, item, allItemsInTheme) {
-      // Se o utilizador alterou manualmente o estado OK/Problema, respeita a escolha manual
       if (item && item.problemaManual === true) {
-        return { problema: !!item.problema, motivo: item.problema ? 'Marcado manualmente' : '' };
+        return { problema: !!item.problema };
       }
 
       const temaNorm = normalizarTexto(temaNome);
@@ -1792,16 +1851,14 @@
       );
       const isLabelObrig = labelNorm.includes('obrigator') || labelNorm.includes('obrigad');
 
-      // 1. Regra geral: "em falta" ou qualquer coisa de "falta" -> problema sempre!
       if (/\bfalta\b/.test(valNorm) || valNorm.includes('em falta') || valNorm.includes('falta de') || valNorm.includes('em falt')) {
-        return { problema: true, motivo: 'Em falta' };
+        return { problema: true };
       }
 
       if (isIdent) {
-        return { problema: false, motivo: '' };
+        return { problema: false };
       }
 
-      // Expressões gerais de incumprimento / ausência / vencido
       const genericProblemTerms = [
         'fora de prazo', 'vencid', 'expirad', 'caducad', 'incumpr',
         'nao conforme', 'nao-conforme', 'nao regulamentar', 'nao-regulamentar',
@@ -1812,7 +1869,7 @@
       ];
       for (const term of genericProblemTerms) {
         if (valNorm.includes(term)) {
-          return { problema: true, motivo: 'Não conforme / Em falta / Expirado' };
+          return { problema: true };
         }
       }
 
@@ -1826,97 +1883,77 @@
       const today = getTodayMidnight();
       const dates = extractAllDatesFromText(rawVal);
 
-      // 2. Regras ASA / QAI: se aparece "-", vazio, falta data, não conforme ou caducado (>1 ano) -> problema
       if (isQaiAsa) {
         if (isLabelObrig && (valNorm === 'nao' || valNorm === 'n')) {
-          return { problema: false, motivo: '' };
+          return { problema: false };
         }
-        if (isDashOrEmpty) {
-          return { problema: true, motivo: 'QAI / ASA em falta (-)' };
-        }
-        if (valNorm === 'nao' || valNorm === 'n') {
-          return { problema: true, motivo: 'QAI / ASA não conforme' };
+        if (isDashOrEmpty || valNorm === 'nao' || valNorm === 'n') {
+          return { problema: true };
         }
         if (labelNorm.includes('data') || labelNorm.includes('valid') || labelNorm.includes('proxim')) {
           if (dates.length === 0 && !isExplicitNA) {
-            return { problema: true, motivo: 'Falta data de QAI / ASA' };
+            return { problema: true };
           }
         }
-        if (dates.length > 0) {
-          const checkValidity = checkDatesExpired(rawVal, valNorm, dates, today, 1);
-          if (checkValidity) return { problema: true, motivo: 'Validade QAI / ASA expirada' };
+        if (dates.length > 0 && checkDatesExpired(rawVal, valNorm, dates, today, 1)) {
+          return { problema: true };
         }
       }
 
-      // 3. Regras Radão: se aparece "-", vazio, falta data, não conforme ou expirado -> problema
       if (isRadao) {
         if (isLabelObrig && (valNorm === 'nao' || valNorm === 'n')) {
-          return { problema: false, motivo: '' };
+          return { problema: false };
         }
-        if (isDashOrEmpty) {
-          return { problema: true, motivo: 'Radão em falta (-)' };
-        }
-        if (valNorm === 'nao' || valNorm === 'n') {
-          return { problema: true, motivo: 'Radão não conforme' };
+        if (isDashOrEmpty || valNorm === 'nao' || valNorm === 'n') {
+          return { problema: true };
         }
         if (labelNorm.includes('data') || labelNorm.includes('valid') || labelNorm.includes('proxim')) {
           if (dates.length === 0 && !isExplicitNA) {
-            return { problema: true, motivo: 'Falta data de Radão' };
+            return { problema: true };
           }
         }
-        // Se é o item principal de Radão (não periodicidade/obrigatoriedade) e não tem data nem noutro item do tema
         const isMetaRadao = isLabelObrig || labelNorm.includes('periodic');
         if (!isMetaRadao && !isExplicitNA) {
           const themeHasAnyDate = Array.isArray(allItemsInTheme) && allItemsInTheme.some(it =>
             extractAllDatesFromText(it && it.valor).length > 0
           );
           if (dates.length === 0 && !themeHasAnyDate) {
-            return { problema: true, motivo: 'Falta data da avaliação de Radão' };
+            return { problema: true };
           }
         }
-        if (dates.length > 0) {
-          const hasExplicitValidity = /(limite|valid|expira|proxim|ate\b)/.test(valNorm);
-          if (hasExplicitValidity) {
-            if (checkDatesExpired(rawVal, valNorm, dates, today, 0)) {
-              return { problema: true, motivo: 'Validade Radão expirada' };
-            }
+        if (dates.length > 0 && /(limite|valid|expira|proxim|ate\b)/.test(valNorm)) {
+          if (checkDatesExpired(rawVal, valNorm, dates, today, 0)) {
+            return { problema: true };
           }
         }
       }
 
-      // 4. Regras Deteção de Fugas e TIS: por disponibilizar, não disponibilizado, vazio/- ou validade passada -> problema
       if (isFugas || isTis) {
         if (isExplicitNA) {
-          return { problema: false, motivo: '' };
+          return { problema: false };
         }
         if (isDashOrEmpty || valNorm === 'nao' || valNorm === 'n') {
-          return { problema: true, motivo: isTis ? 'TIS em falta / por disponibilizar' : 'Deteção de fugas em falta / por disponibilizar' };
+          return { problema: true };
         }
-        if (dates.length > 0) {
-          const expired = checkFugasOrTisExpired(rawVal, valNorm, dates, today);
-          if (expired) {
-            return { problema: true, motivo: isTis ? 'Validade TIS ultrapassada' : 'Validade deteção de fugas ultrapassada' };
-          }
+        if (dates.length > 0 && checkFugasOrTisExpired(rawVal, valNorm, dates, today)) {
+          return { problema: true };
         }
       }
 
-      // 5. Verificação genérica de validade expirada noutros temas (CE, Legionella, etc.)
       if (dates.length > 0 && /(limite|valid|expira|proxim|ate\b)/.test(valNorm)) {
         if (checkDatesExpired(rawVal, valNorm, dates, today, 0)) {
-          return { problema: true, motivo: 'Prazo / validade ultrapassada' };
+          return { problema: true };
         }
       }
 
-      // Se já veio sinalizado como problema do Excel/JS e o texto não foi corrigido para algo válido
       if (item && item.problemaOrigem === true) {
-        return { problema: true, motivo: 'Assinalado no Excel' };
+        return { problema: true };
       }
 
-      return { problema: false, motivo: '' };
+      return { problema: false };
     }
 
     function checkDatesExpired(rawVal, valNorm, dates, today, defaultValidityYearsIfRealized) {
-      // Procura data associada a limite / validade / próxima / expira / até
       const limRegex = /(limite|valid[ao]?\s*ate|expira(?:\s*a)?|proxim[ao][^\d]{0,18}|ate)\s*[:\-]?\s*(\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}|\d{4}[\/\-]\d{1,2}[\/\-]\d{1,2}|\d{1,2}\/\d{4})/gi;
       let match;
       let foundExplicitLimit = false;
@@ -1927,7 +1964,6 @@
       }
       if (foundExplicitLimit) return false;
 
-      // Se não há palavra de limite mas há periodicidade anual implícita (ex.: QAI/ASA)
       if (defaultValidityYearsIfRealized > 0 && dates.length > 0) {
         const lastDt = dates[dates.length - 1].date;
         if (addYearsToDate(lastDt, defaultValidityYearsIfRealized) < today) {
@@ -1938,7 +1974,6 @@
     }
 
     function checkFugasOrTisExpired(rawVal, valNorm, dates, today) {
-      // 1. Verifica datas explicitamente marcadas como limite/próxima/validade/expira
       const limRegex = /(limite|valid[ao]?\s*ate|expira(?:\s*a)?|proxim[ao][^\d]{0,20}|ate)\s*[:\-]?\s*(\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}|\d{4}[\/\-]\d{1,2}[\/\-]\d{1,2}|\d{1,2}\/\d{4})/gi;
       let match;
       let foundExplicitLimit = false;
@@ -1949,19 +1984,16 @@
       }
       if (foundExplicitLimit) return false;
 
-      // 2. Se houver 2 ou mais datas (ex.: "12/01/2025 | 12/01/2026"), a última costuma ser a validade/próxima
       if (dates.length >= 2) {
         const ultima = dates[dates.length - 1].date;
         return ultima < today;
       }
 
-      // 3. Se só houver 1 data e NÃO disser explicitamente "realizado/ultima/efetuada" com periodicidade futura
       if (dates.length === 1) {
         const isOnlyRealizedDate = /(ultim[ao]|realizad[ao]|efetuad[ao])/.test(valNorm);
         if (!isOnlyRealizedDate) {
           return dates[0].date < today;
         }
-        // Se disser "Última: DD/MM/AAAA" + periodicidade (ex.: "Anual" ou "6 meses" ou "2 anos" ou "4 anos")
         const dt = dates[0].date;
         if (valNorm.includes('3 meses') || valNorm.includes('trimestr')) {
           const lim = new Date(dt.getFullYear(), dt.getMonth() + 3, dt.getDate());
@@ -1984,28 +2016,55 @@
       return false;
     }
 
+    function parseValorToParts(valor) {
+      const raw = String(valor !== undefined && valor !== null ? valor : '');
+      const hasSeparator = raw.includes('|') || raw.includes('\n');
+      if (!hasSeparator) return null;
+
+      const rawSegs = raw.split(/\s*\|\s*|\r?\n/);
+      if (rawSegs.length < 2) return null;
+
+      return rawSegs.map((seg) => {
+        const trimmed = seg.trim();
+        const m = trimmed.match(/^([^:]{1,48}):\s*(.*)$/);
+        if (m) {
+          return { key: m[1].trim(), val: m[2].trim(), hasKey: true };
+        }
+        return { key: '', val: trimmed, hasKey: false };
+      });
+    }
+
+    function rebuildValorFromParts(parts) {
+      if (!Array.isArray(parts)) return '';
+      return parts.map(p => (p.hasKey ? `${p.key}: ${p.val}` : p.val)).join(' | ');
+    }
+
     function normalizeAndEvaluateTemas(temas) {
       if (!Array.isArray(temas)) return [];
       return temas.map(t => {
         const temaNome = String(t.tema || 'Geral');
         const itens = Array.isArray(t.itens) ? t.itens : [];
         const normalizedItens = itens.map(it => {
-          const itemObj = {
+          const valStr = String(it.valor !== undefined && it.valor !== null ? it.valor : '');
+          const parts = Array.isArray(it._parts) && it._parts.length >= 2
+            ? it._parts
+            : parseValorToParts(valStr);
+          return {
             label: String(it.label || ''),
-            valor: String(it.valor !== undefined && it.valor !== null ? it.valor : ''),
+            valor: valStr,
             observacao: String(it.observacao || it.nota || ''),
             problema: !!it.problema,
             problemaManual: !!it.problemaManual,
             problemaOrigem: (it.problemaOrigem !== undefined) ? !!it.problemaOrigem : !!it.problema,
-            col: it.col || it.colName || it.colIndex || null
+            isCustom: !!it.isCustom,
+            col: it.col || it.colName || it.colIndex || null,
+            _parts: parts
           };
-          return itemObj;
         });
 
         normalizedItens.forEach(itemObj => {
           const res = evaluateLegalItemProblem(temaNome, itemObj, normalizedItens);
           itemObj.problema = res.problema;
-          itemObj._motivo = res.motivo;
         });
 
         return {
@@ -2326,8 +2385,6 @@
       const triggerTxt = document.getElementById('edificioTriggerText');
       if (triggerBtn) triggerBtn.classList.add('placeholder');
       if (triggerTxt) triggerTxt.textContent = 'Selecionar Edifício...';
-      const summaryEl = document.getElementById('currentEdifSummary');
-      if (summaryEl) summaryEl.textContent = 'Edifício: —';
       const exportBtn = document.getElementById('headerExportBuildingBtn');
       if (exportBtn) exportBtn.disabled = true;
       const needsCount = document.getElementById('needsCountLbl');
@@ -2336,11 +2393,10 @@
       if (needsCont) {
         needsCont.innerHTML = `
           <div class="legal-item-block ok">
-            <div class="legal-edit-row">
-              <span style="font-weight:700;">Informação</span>
-              <span>Escolhe uma empresa e um edifício acima para ver os temas, problemas e escrever observações para nota no Excel.</span>
-              <span></span>
+            <div class="legal-item-top">
+              <span class="legal-item-title">Informação</span>
             </div>
+            <div style="font-size:13px; color:var(--text);">Escolhe uma empresa e um edifício acima para ver os temas, alterar parâmetros e escrever observações.</div>
           </div>`;
       }
       afetacaoVal = '';
@@ -2421,7 +2477,7 @@
 
     function switchTechnician() {
       persistAllState(false);
-      updateLoginGhPill();
+      updateLoginGhDot();
       document.getElementById('pinOverlay').style.display = 'flex';
     }
 
@@ -2471,6 +2527,8 @@
 
       visitsByStore = {};
       dirtyStoreNames.clear();
+      syncingStoreNames.clear();
+      errorStoreNames.clear();
       resetSelectedStoreUI();
 
       await restorePersistedRonda();
@@ -2601,7 +2659,6 @@
       if (currentStoreName && currentStoreName !== storeName) {
         saveCurrentStoreDraft(false);
       }
-      // Limpa filtro de empresa se o edifício pertencer a outra empresa
       const st = storesData[idx];
       const compSel = document.getElementById('companySelect');
       if (compSel && compSel.value && st.emp && compSel.value !== st.emp) {
@@ -2629,16 +2686,15 @@
       }
 
       bar.classList.add('visible');
-      bar.innerHTML = `<span class="active-inst-lbl">📌 Em curso:</span>` + activeNames.map(name => {
-        const slug = slugifyStore(name);
-        const isCloud = syncedStoreSlugs.has(slug) && !dirtyStoreNames.has(name);
+      bar.innerHTML = `<span class="active-inst-lbl">Em curso:</span>` + activeNames.map(name => {
+        const stInfo = getStoreSyncStatus(name);
         const isCurrent = currentStoreName === name;
-        const icon = isCloud ? '☁️' : '⏳';
         return `
           <button type="button"
-            class="active-inst-chip ${isCloud ? 'cloud' : ''} ${isCurrent ? 'current' : ''}"
+            class="active-inst-chip ${stInfo.cls} ${isCurrent ? 'current' : ''}"
+            title="${escapeAttr(stInfo.label)}"
             onclick="selectStoreByName('${escapeAttr(name)}')">
-            ${icon} ${escapeHtml(name)}
+            ${escapeHtml(name)}
           </button>
         `;
       }).join('');
@@ -2680,14 +2736,10 @@
 
         const isCurrent = currentStoreName && st.edif === currentStoreName;
         const visited = storeHasWorkDone(st.edif);
-        const slug = slugifyStore(st.edif);
-        const isCloud = syncedStoreSlugs.has(slug) && !dirtyStoreNames.has(st.edif);
-
         let tagHtml = '';
-        if (isCloud) {
-          tagHtml = '<span class="edificio-visited-tag">☁️ Sincronizado</span>';
-        } else if (visited) {
-          tagHtml = '<span class="edificio-visited-tag pending">⏳ Em curso</span>';
+        if (visited) {
+          const stInfo = getStoreSyncStatus(st.edif);
+          tagHtml = `<span class="edificio-visited-tag ${stInfo.cls}">${escapeHtml(stInfo.label)}</span>`;
         }
 
         const div = document.createElement('div');
@@ -2808,17 +2860,11 @@
     }
 
     function updateRondaCounter() {
-      const activeKeys = Object.keys(visitsByStore).filter(k => storeHasWorkDone(k));
-      const count = activeKeys.length;
-
       const storePhotos = currentStoreName
         ? anexoRows.filter(r => !isPreviouslyResolvedRow(r) && r.foto).length
         : 0;
       const storePhotoBadge = document.getElementById('storePhotosBadge');
       if (storePhotoBadge) storePhotoBadge.textContent = `${storePhotos} foto(s) nesta instalação`;
-
-      const lbl = document.getElementById('rondaCounterLbl');
-      if (lbl) lbl.textContent = `Em curso: ${count} instalação(ões)`;
 
       const exportBtn = document.getElementById('headerExportBuildingBtn');
       if (exportBtn) {
@@ -2837,7 +2883,6 @@
       const triggerBtn = document.getElementById('edificioTriggerBtn');
       if (triggerBtn) triggerBtn.classList.remove('placeholder');
       document.getElementById('edificioTriggerText').textContent = currentStoreName || 'Selecionar Edifício...';
-      document.getElementById('currentEdifSummary').textContent = `Edifício: ${currentStoreName || '—'} (${st.emp || '—'})`;
       const exportBtn = document.getElementById('headerExportBuildingBtn');
       if (exportBtn) exportBtn.disabled = !currentStoreName;
 
@@ -2913,8 +2958,66 @@
     }
 
     /* =========================================================================
-       PÁGINA 1: OBRIGATORIEDADES LEGAIS (Com regras + caixa de observação/nota)
+       PÁGINA 1: OBRIGATORIEDADES LEGAIS (Parâmetros identificados e editáveis)
        ========================================================================= */
+    function renderLegalItemFieldsHtml(t, tIdx, it, iIdx) {
+      const cleanLbl = cleanDisplayTitle(it.label || t.tema || 'Parâmetro');
+
+      if (it.isCustom) {
+        return `
+          <div class="legal-params-grid">
+            <div class="legal-param-field">
+              <label class="legal-param-lbl">Parâmetro</label>
+              <input type="text" class="legal-edit-input" value="${escapeAttr(it.label || '')}" oninput="updateLegalItem(${tIdx}, ${iIdx}, 'label', this.value)" />
+            </div>
+            <div class="legal-param-field">
+              <label class="legal-param-lbl">Valor</label>
+              <input type="text" class="legal-edit-input legal-val-input" value="${escapeAttr(it.valor || '')}" oninput="updateLegalItem(${tIdx}, ${iIdx}, 'valor', this.value)" onchange="reevaluateLegalThemeAfterEdit(${tIdx}, ${iIdx})" />
+            </div>
+          </div>
+        `;
+      }
+
+      if (Array.isArray(it._parts) && it._parts.length >= 2) {
+        return `
+          <div class="legal-params-grid">
+            ${it._parts.map((part, pIdx) => {
+              const paramTitle = part.hasKey
+                ? cleanDisplayTitle(part.key)
+                : (pIdx === 0 ? cleanLbl : `Parâmetro ${pIdx + 1}`);
+              return `
+                <div class="legal-param-field">
+                  <label class="legal-param-lbl">${escapeHtml(paramTitle)}</label>
+                  <input
+                    type="text"
+                    class="legal-edit-input legal-val-input"
+                    value="${escapeAttr(part.val)}"
+                    oninput="updateLegalParam(${tIdx}, ${iIdx}, ${pIdx}, this.value)"
+                    onchange="reevaluateLegalThemeAfterEdit(${tIdx}, ${iIdx})"
+                  />
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="legal-params-grid">
+          <div class="legal-param-field">
+            <label class="legal-param-lbl">${escapeHtml(cleanLbl)}</label>
+            <input
+              type="text"
+              class="legal-edit-input legal-val-input"
+              value="${escapeAttr(it.valor || '')}"
+              oninput="updateLegalItem(${tIdx}, ${iIdx}, 'valor', this.value)"
+              onchange="reevaluateLegalThemeAfterEdit(${tIdx}, ${iIdx})"
+            />
+          </div>
+        </div>
+      `;
+    }
+
     function renderLegalRequirementsByTheme(st) {
       const cont = document.getElementById('needsContainer');
       const countLbl = document.getElementById('needsCountLbl');
@@ -2956,7 +3059,6 @@
         });
       }
 
-      // Aplica sempre a normalização e as novas regras automáticas de deteção de problema
       const temas = normalizeAndEvaluateTemas(rawTemas);
       st.temas = temas;
 
@@ -2967,20 +3069,19 @@
 
       if (totalProblems > 0) {
         countLbl.style.color = '#b91c1c';
-        countLbl.textContent = `⚠️ ${totalProblems} problema(s) detetado(s)`;
+        countLbl.textContent = `${totalProblems} problema(s) detetado(s)`;
       } else {
         countLbl.style.color = '#166534';
-        countLbl.textContent = '✅ Tudo conforme';
+        countLbl.textContent = 'Tudo conforme';
       }
 
       if (temas.length === 0) {
         cont.innerHTML = `
           <div class="legal-item-block ok">
-            <div class="legal-edit-row">
-              <span style="font-weight:700;">Estado Geral</span>
-              <span>Sem registos ou incumprimentos para esta instalação.</span>
-              <span></span>
+            <div class="legal-item-top">
+              <span class="legal-item-title">Estado Geral</span>
             </div>
+            <div style="font-size:13px; color:var(--text);">Sem registos ou incumprimentos para esta instalação.</div>
           </div>`;
         return;
       }
@@ -2990,11 +3091,12 @@
         const hasProb = itens.some(it => it.problema);
         const probCount = itens.filter(it => it.problema).length;
         const isIdentBlock = normalizarTexto(t.tema).includes('identificac');
+        const temaDisplay = cleanDisplayTitle(t.tema);
 
         return `
           <div class="theme-group ${hasProb ? 'has-problem' : ''}">
             <div class="theme-header">
-              <span>${escapeHtml(t.tema)}</span>
+              <span>${escapeHtml(temaDisplay)}</span>
               <div style="display:flex; gap:6px; align-items:center;">
                 <span class="theme-badge ${hasProb ? 'problem' : ''}">
                   ${hasProb ? `${probCount} com problema` : 'Conforme'}
@@ -3005,26 +3107,26 @@
             <div class="theme-items">
               ${itens.map((it, iIdx) => {
                 const hasNote = !!(it.observacao && it.observacao.trim());
-                const obsPlaceholder = `Nota p/ célula "${it.label || t.tema}" no Excel (ex.: fizeram este mês)...`;
+                const showItemHeaderTitle = (Array.isArray(it._parts) && it._parts.length >= 2)
+                  ? cleanDisplayTitle(it.label || temaDisplay)
+                  : '';
                 return `
                   <div class="legal-item-block ${it.problema ? 'problem' : 'ok'}" id="legal-item-${tIdx}-${iIdx}">
-                    <div class="legal-edit-row">
-                      <input type="text" class="legal-edit-input" value="${escapeAttr(it.label)}" oninput="updateLegalItem(${tIdx}, ${iIdx}, 'label', this.value)" />
-                      <input type="text" class="legal-edit-input legal-val-input" value="${escapeAttr(it.valor || '')}" oninput="updateLegalItem(${tIdx}, ${iIdx}, 'valor', this.value)" onchange="reevaluateLegalThemeAfterEdit(${tIdx}, ${iIdx})" />
+                    <div class="legal-item-top">
+                      <span class="legal-item-title">${escapeHtml(showItemHeaderTitle)}</span>
                       <div class="legal-row-actions">
                         <button type="button" class="btn btn-xs ${it.problema ? 'btn-danger' : 'btn-green'}" onclick="toggleLegalProblem(${tIdx}, ${iIdx})">
-                          ${it.problema ? '⚠️ Problema' : '✅ OK'}
+                          ${it.problema ? 'Problema' : 'OK'}
                         </button>
                       </div>
                     </div>
-                    ${it.problema && it._motivo ? `<div class="legal-problem-reason">↳ ${escapeHtml(it._motivo)}</div>` : ''}
+                    ${renderLegalItemFieldsHtml(t, tIdx, it, iIdx)}
                     ${!isIdentBlock ? `
                       <div class="legal-obs-wrap">
-                        <span class="legal-obs-icon">💬 Obs.:</span>
+                        <span class="legal-obs-icon">Obs.:</span>
                         <textarea
                           rows="1"
                           class="legal-obs-input ${hasNote ? 'has-note' : ''}"
-                          placeholder="${escapeAttr(obsPlaceholder)}"
                           oninput="updateLegalObservacao(${tIdx}, ${iIdx}, this)"
                         >${escapeHtml(it.observacao || '')}</textarea>
                       </div>
@@ -3053,6 +3155,18 @@
         item.problemaManual = false;
         item.problemaOrigem = false;
       }
+      markTouchedAndPersist();
+    }
+
+    function updateLegalParam(tIdx, iIdx, pIdx, val) {
+      const st = getActiveStoreObj();
+      if (!st || !st.temas[tIdx] || !st.temas[tIdx].itens[iIdx]) return;
+      const item = st.temas[tIdx].itens[iIdx];
+      if (!Array.isArray(item._parts) || !item._parts[pIdx]) return;
+      item._parts[pIdx].val = val;
+      item.valor = rebuildValorFromParts(item._parts);
+      item.problemaManual = false;
+      item.problemaOrigem = false;
       markTouchedAndPersist();
     }
 
@@ -3092,7 +3206,9 @@
         problema: false,
         problemaManual: true,
         problemaOrigem: false,
-        col: null
+        isCustom: true,
+        col: null,
+        _parts: null
       });
       renderLegalRequirementsByTheme(st);
       markTouchedAndPersist();
@@ -3104,10 +3220,10 @@
       if (c.includes('legionella')) return 'Legionella';
       if (c.includes('qai') || c.includes('asa')) return 'QAI / ASA';
       if (c.includes('radao') || c.includes('radão')) return 'Radão';
-      if (c.includes('tis')) return 'Inspeções Técnicas (TIS)';
-      if (c.includes('ce') || c.includes('certificado')) return 'Certificação Energética';
-      if (c.includes('pmp') || c.includes('manutenc') || c.includes('consumo')) return 'Manutenção Preventiva (PMP)';
-      return cat;
+      if (c.includes('tis')) return 'Inspeções Técnicas';
+      if (c.includes('ce') || c.includes('certificado')) return 'Certificado Energético';
+      if (c.includes('pmp') || c.includes('manutenc') || c.includes('consumo')) return 'Manutenção Preventiva';
+      return cleanDisplayTitle(cat);
     }
 
     /* =========================================================================
@@ -3123,7 +3239,7 @@
           </td>
           <td>
             <div class="cons-emp-wrap">
-              <input type="text" class="cons-emp-input" value="${escapeAttr(row.empresa)}" placeholder="Ex: CME / N/A..." oninput="updateConservacaoEmpresa(${idx}, this.value)" />
+              <input type="text" class="cons-emp-input" value="${escapeAttr(row.empresa)}" oninput="updateConservacaoEmpresa(${idx}, this.value)" />
             </div>
           </td>
           <td>
@@ -3319,16 +3435,16 @@
           <td>
             ${(!isResolvedSection && row.sentToBottom) ? '<div class="done-status-tag">✓ Feito</div>' : ''}
             <label class="field-lbl">Equipamento</label>
-            <textarea class="eq-input-large" rows="4" placeholder="Ex: UTA 1 / Quadro..." oninput="updateRowById('${escapeAttr(rowId)}', 'eq', this.value)">${escapeHtml(row.eq)}</textarea>
+            <textarea class="eq-input-large" rows="4" oninput="updateRowById('${escapeAttr(rowId)}', 'eq', this.value)">${escapeHtml(row.eq)}</textarea>
             <div style="margin-top:8px;">
               <button type="button" class="btn btn-danger btn-xs" onclick="removeAnexoRowById('${escapeAttr(rowId)}')">🗑️ Apagar</button>
             </div>
           </td>
           <td>
             <div class="desc-label"><span>Anomalia:</span></div>
-            <textarea placeholder="Descreve a anomalia..." oninput="updateRowById('${escapeAttr(rowId)}', 'anomalia', this.value)">${escapeHtml(row.anomalia)}</textarea>
+            <textarea oninput="updateRowById('${escapeAttr(rowId)}', 'anomalia', this.value)">${escapeHtml(row.anomalia)}</textarea>
             <div class="desc-label" style="margin-top:8px;"><span>Ação:</span></div>
-            <textarea placeholder="Descreve a ação recomendada..." oninput="updateRowById('${escapeAttr(rowId)}', 'acao', this.value)">${escapeHtml(row.acao)}</textarea>
+            <textarea oninput="updateRowById('${escapeAttr(rowId)}', 'acao', this.value)">${escapeHtml(row.acao)}</textarea>
           </td>
           <td>
             <div class="photo-box">
@@ -3864,7 +3980,6 @@
         dataRonda: dtVisit,
         totalInstalacoes: 1,
         instalacoes: [inst],
-        /* Compatibilidade direta na raiz com macros de 1 instalação */
         storeName: inst.storeName,
         company: inst.company,
         visitDate: inst.visitDate,
@@ -3909,7 +4024,7 @@
           <div><strong>Anexo A:</strong> ${exportRows.length} registo(s) (${numFotos} foto(s))</div>
           <div><strong>Notas nas células legais:</strong> ${numNotasLegais} observação(ões)</div>
           <div style="margin-top:6px; color:${temToken ? '#166534' : '#92400e'}; font-weight:700;">
-            ${temToken ? '☁️ Após exportar, este edifício será apagado do GitHub.' : '⚪ Modo local (sem token): será apagado apenas da memória deste telemóvel.'}
+            ${temToken ? 'Após exportar, este edifício será apagado do GitHub.' : 'Modo local (sem token): será apagado apenas da memória deste telemóvel.'}
           </div>
         `;
       }
@@ -3981,7 +4096,6 @@
       try {
         saveCurrentStoreDraft(false);
 
-        // Se houver token, sincroniza primeiro para garantir que apanha tudo
         if (getGhToken()) {
           await syncAllWithGitHub(false);
         }
@@ -4003,18 +4117,18 @@
         );
 
         if (outcome === 'cancelled') {
-          // Utilizador cancelou a janela de partilha: não apaga nada!
           return;
         }
 
-        // Apagar do GitHub se houver token configurado
         if (getGhToken()) {
           try {
             setSyncButtonState('syncing');
             await ghDeleteStoreJson(storeToExport);
             setSyncButtonState('synced');
           } catch (delErr) {
+            errorStoreNames.add(storeToExport);
             setSyncButtonState('error', delErr.message || String(delErr));
+            renderActiveInstallationsBar();
             alert(
               `O ficheiro JSON de "${storeToExport}" foi exportado, mas não foi possível apagar do GitHub:\n${delErr.message}\n\n` +
               `Os dados locais foram mantidos para poderes tentar novamente quando tiveres ligação.`
@@ -4023,12 +4137,12 @@
           }
         }
 
-        // Limpa apenas os dados locais desta instalação
         delete visitsByStore[storeToExport];
         dirtyStoreNames.delete(storeToExport);
+        syncingStoreNames.delete(storeToExport);
+        errorStoreNames.delete(storeToExport);
         await persistLocalDBOnly();
 
-        // Restaura temas originais do storesData (para se o utilizador voltar a abrir mais tarde estar limpo)
         resetSelectedStoreUI();
         document.getElementById('visitDate').value = getTodayLocalDateStr();
         userEditedDateThisSession = false;
