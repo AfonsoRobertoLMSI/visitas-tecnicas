@@ -61,7 +61,7 @@
           "urgencia": "",
           "tendencia": "",
           "gut": "",
-          "entraNoRelatorio": "S"
+          "entraNoRelatorio": "N"
         }
       ],
       "temasLegais": [
@@ -215,7 +215,7 @@
       "urgencia": "",
       "tendencia": "",
       "gut": "",
-      "entraNoRelatorio": "S"
+      "entraNoRelatorio": "N"
     }
   ],
   "temasLegais": [
@@ -313,7 +313,7 @@
   "notasProximaVisita": "",
   "notasVisitaAnterior": "Chamar Nave ao armazém, tem o VRV no topo, acede-se com escadas a parir do 10 andar",
   "auditorNotes": "",
-  "savedAt": "2026-12-18T10:55:41.721Z",
+  "savedAt": "2026-12-18T11:02:53.186Z",
   "_fullAnexoRows": [
     {
       "id": "row_1797588438170_348339",
@@ -325,7 +325,7 @@
       "gravidade": "",
       "urgencia": "",
       "tendencia": "",
-      "entraNoRelatorio": true,
+      "entraNoRelatorio": false,
       "sentToBottom": false,
       "previouslyResolved": false,
       "manualPhoto": true
