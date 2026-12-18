@@ -51,19 +51,6 @@
       ],
       "anexoRows": [
         {
-          "id": "row_1797588438170_348339",
-          "eq": "Certificado de Inspeção do Elevador Exposto",
-          "anomalia": "",
-          "acao": "",
-          "foto": "",
-          "estado": "",
-          "gravidade": "",
-          "urgencia": "",
-          "tendencia": "",
-          "gut": "",
-          "entraNoRelatorio": "S"
-        },
-        {
           "id": "row_1797591953980_247763",
           "eq": "",
           "anomalia": "",
@@ -83,6 +70,19 @@
           "acao": "",
           "foto": "",
           "estado": "Novo",
+          "gravidade": "",
+          "urgencia": "",
+          "tendencia": "",
+          "gut": "",
+          "entraNoRelatorio": "S"
+        },
+        {
+          "id": "row_1797588438170_348339",
+          "eq": "Certificado de Inspeção do Elevador Exposto",
+          "anomalia": "",
+          "acao": "",
+          "foto": "",
+          "estado": "",
           "gravidade": "",
           "urgencia": "",
           "tendencia": "",
@@ -238,19 +238,6 @@
   ],
   "anexoRows": [
     {
-      "id": "row_1797588438170_348339",
-      "eq": "Certificado de Inspeção do Elevador Exposto",
-      "anomalia": "",
-      "acao": "",
-      "foto": "",
-      "estado": "",
-      "gravidade": "",
-      "urgencia": "",
-      "tendencia": "",
-      "gut": "",
-      "entraNoRelatorio": "S"
-    },
-    {
       "id": "row_1797591953980_247763",
       "eq": "",
       "anomalia": "",
@@ -270,6 +257,19 @@
       "acao": "",
       "foto": "",
       "estado": "Novo",
+      "gravidade": "",
+      "urgencia": "",
+      "tendencia": "",
+      "gut": "",
+      "entraNoRelatorio": "S"
+    },
+    {
+      "id": "row_1797588438170_348339",
+      "eq": "Certificado de Inspeção do Elevador Exposto",
+      "anomalia": "",
+      "acao": "",
+      "foto": "",
+      "estado": "",
       "gravidade": "",
       "urgencia": "",
       "tendencia": "",
@@ -379,23 +379,8 @@
   "notasProximaVisita": "",
   "notasVisitaAnterior": "Chamar Nave ao armazém, tem o VRV no topo, acede-se com escadas a parir do 10 andar",
   "auditorNotes": "",
-  "savedAt": "2026-12-18T11:35:13.110Z",
+  "savedAt": "2026-12-18T11:35:26.699Z",
   "_fullAnexoRows": [
-    {
-      "id": "row_1797588438170_348339",
-      "eq": "Certificado de Inspeção do Elevador Exposto",
-      "anomalia": "",
-      "acao": "",
-      "foto": "",
-      "estado": "",
-      "gravidade": "",
-      "urgencia": "",
-      "tendencia": "",
-      "entraNoRelatorio": true,
-      "sentToBottom": false,
-      "previouslyResolved": false,
-      "manualPhoto": true
-    },
     {
       "id": "row_1797591953980_247763",
       "eq": "",
@@ -424,6 +409,21 @@
       "entraNoRelatorio": true,
       "sentToBottom": false,
       "previouslyResolved": false
+    },
+    {
+      "id": "row_1797588438170_348339",
+      "eq": "Certificado de Inspeção do Elevador Exposto",
+      "anomalia": "",
+      "acao": "",
+      "foto": "",
+      "estado": "",
+      "gravidade": "",
+      "urgencia": "",
+      "tendencia": "",
+      "entraNoRelatorio": true,
+      "sentToBottom": true,
+      "previouslyResolved": false,
+      "manualPhoto": true
     }
   ]
 }
