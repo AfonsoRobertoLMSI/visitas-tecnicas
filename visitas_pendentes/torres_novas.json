@@ -10,7 +10,7 @@
       "storeName": "TORRES NOVAS",
       "company": "CTT",
       "visitDate": "2026-12-18",
-      "afetacao": "Ativ",
+      "afetacao": "",
       "software": "",
       "conservacaoRows": [
         {
@@ -168,16 +168,16 @@
         }
       ],
       "notasCelulasExcel": [],
-      "notasGerais": "Usa Wisemetering,Tem fotovoltaico, CCTV, não tem elevador, tem UPS, não tem sprinklers, PCVE, Iluminação Exterior, PT, VRV, recuperação, extintores de CO2 e pó ABC e carretéis, blocos Autónomos, Cortina Corta fogo.iluminacao toda LED",
+      "notasGerais": "",
       "notasProximaVisita": "",
       "notasVisitaAnterior": "Chamar Nave ao armazém, tem o VRV no topo, acede-se com escadas a parir do 10 andar",
-      "auditorNotes": "Usa Wisemetering,Tem fotovoltaico, CCTV, não tem elevador, tem UPS, não tem sprinklers, PCVE, Iluminação Exterior, PT, VRV, recuperação, extintores de CO2 e pó ABC e carretéis, blocos Autónomos, Cortina Corta fogo.iluminacao toda LED"
+      "auditorNotes": ""
     }
   ],
   "storeName": "TORRES NOVAS",
   "company": "CTT",
   "visitDate": "2026-12-18",
-  "afetacao": "Ativ",
+  "afetacao": "",
   "software": "",
   "conservacaoRows": [
     {
@@ -335,11 +335,11 @@
     }
   ],
   "notasCelulasExcel": [],
-  "notasGerais": "Usa Wisemetering,Tem fotovoltaico, CCTV, não tem elevador, tem UPS, não tem sprinklers, PCVE, Iluminação Exterior, PT, VRV, recuperação, extintores de CO2 e pó ABC e carretéis, blocos Autónomos, Cortina Corta fogo.iluminacao toda LED",
+  "notasGerais": "",
   "notasProximaVisita": "",
   "notasVisitaAnterior": "Chamar Nave ao armazém, tem o VRV no topo, acede-se com escadas a parir do 10 andar",
-  "auditorNotes": "Usa Wisemetering,Tem fotovoltaico, CCTV, não tem elevador, tem UPS, não tem sprinklers, PCVE, Iluminação Exterior, PT, VRV, recuperação, extintores de CO2 e pó ABC e carretéis, blocos Autónomos, Cortina Corta fogo.iluminacao toda LED",
-  "savedAt": "2026-12-18T10:25:23.298Z",
+  "auditorNotes": "",
+  "savedAt": "2026-12-18T10:29:24.320Z",
   "_fullAnexoRows": [
     {
       "id": "row_1797588438170_705759",
