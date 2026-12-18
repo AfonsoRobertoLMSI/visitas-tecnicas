@@ -15,7 +15,7 @@
       --warning: #ffc000;
       --danger: #c00000;
       --grey-dot: #808080;
-      --bg: #f3f6f9;
+      --bg: #e2e8f0;
       --card: #ffffff;
       --border: #d8e0e8;
       --text: #1e293b;
@@ -137,10 +137,10 @@
     .btn-danger { background: #c82333; color: #fff; }
     .btn-xs { padding: 4px 8px; font-size: 11px; border-radius: 6px; }
 
-    .container { max-width: 1180px; margin: 12px auto; padding: 0 12px; }
+    .container { max-width: 1240px; margin: 12px auto; padding: 0 12px; }
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      background: var(--card); border: 1.5px solid #cbd5e1; border-radius: 14px;
+      padding: 15px; margin-bottom: 18px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
     }
     .card-title {
       font-size: 15px; font-weight: 700; color: var(--primary); margin: 0 0 10px;
@@ -244,13 +244,14 @@
     }
 
     label.field-lbl { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .mobile-col-lbl { display: none; font-size: 12px; font-weight: 700; color: var(--primary); margin-bottom: 5px; }
     select, input[type="text"], input[type="password"], input[type="date"], textarea {
       width: 100%; padding: 10px 11px; border: 1px solid var(--border); border-radius: 8px;
       font-size: 14px; font-family: inherit; background: #fff; color: var(--text);
     }
     textarea { resize: vertical; min-height: 62px; }
 
-    /* Bloco Notas do Auditor (Topo da Página Anexo A) */
+    /* Bloco Notas do Auditor */
     .notes-prev-wrap {
       margin-bottom: 12px;
     }
@@ -299,14 +300,14 @@
 
     /* Obrigatoriedades Legais por Tema */
     .theme-group {
-      border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; overflow: hidden;
-      background: #fff;
+      border: 2px solid #94a3b8; border-radius: 12px; margin-bottom: 18px; overflow: hidden;
+      background: #fff; box-shadow: 0 4px 10px rgba(15, 23, 42, 0.09);
     }
-    .theme-group.has-problem { border-color: #fca5a5; }
+    .theme-group.has-problem { border-color: #ef4444; }
     .theme-header {
-      background: #f8fafc; padding: 10px 12px; font-weight: 700; font-size: 13.5px;
+      background: #f1f5f9; padding: 11px 13px; font-weight: 700; font-size: 13.5px;
       color: var(--primary); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1.5px solid #cbd5e1;
     }
     .theme-group.has-problem .theme-header {
       background: #fef2f2; color: #991b1b; border-bottom-color: #fecaca;
@@ -319,12 +320,26 @@
       background: #fee2e2; color: #991b1b;
     }
     .theme-items {
-      padding: 10px 12px; display: flex; flex-direction: column; gap: 10px;
+      padding: 12px; display: flex; flex-direction: column; gap: 12px;
     }
     .legal-item-block {
-      border-radius: 8px; background: #f8fafc; border: 1px solid #e2e8f0;
-      border-left: 4px solid #94a3b8; padding: 10px 11px;
+      border-radius: 10px; background: #f8fafc; border: 1.5px solid #cbd5e1;
+      border-left: 5px solid #94a3b8; padding: 11px 12px;
       display: flex; flex-direction: column; gap: 8px;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
+    }
+    .legal-empty-equip {
+      border-radius: 9px;
+      background: #f8fafc;
+      border: 1.5px dashed #94a3b8;
+      padding: 12px 13px;
+      font-size: 13px;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .legal-item-block.ok {
       background: #f0fdf4; border-color: #dcfce7; border-left-color: var(--success);
@@ -332,24 +347,35 @@
     .legal-item-block.problem {
       background: #fef2f2; border-color: #fecaca; border-left-color: #dc2626;
     }
-    .legal-item-top {
+    .legal-subtitle-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(100, 116, 139, 0.22);
     }
-    .legal-item-title {
-      font-size: 12.5px;
+    .legal-subtitle-text {
+      font-size: 13.5px;
       font-weight: 800;
       color: var(--primary);
+      letter-spacing: 0.01em;
     }
-    .legal-item-block.problem .legal-item-title {
+    .legal-item-block.problem .legal-subtitle-text {
       color: #991b1b;
+    }
+    .legal-inline-body {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .legal-inline-body .legal-params-grid {
+      flex: 1 1 260px;
     }
     .legal-params-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
       gap: 8px;
     }
     .legal-param-field {
@@ -390,9 +416,12 @@
       font-weight: 600;
     }
     @media (max-width: 720px) {
-      .legal-params-grid { grid-template-columns: 1fr; }
+      .legal-params-grid { grid-template-columns: 1fr 1fr; }
       .legal-obs-wrap { flex-direction: column; gap: 4px; }
       .legal-obs-icon { padding-top: 0; }
+    }
+    @media (max-width: 460px) {
+      .legal-params-grid { grid-template-columns: 1fr; }
     }
 
     /* Tabela Estado de Conservação */
@@ -437,8 +466,9 @@
       .cons-table thead { display: none; }
       .cons-table, .cons-table tbody, .cons-table tr, .cons-table td { display: block; width: 100%; }
       .cons-table tr {
-        border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px;
-        padding: 10px; background: #fff !important;
+        border: 2px solid #94a3b8; border-left: 5px solid var(--olive); border-radius: 12px;
+        margin-bottom: 14px; padding: 11px; background: #fff !important;
+        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.09);
       }
       .cons-table td {
         border: none; padding: 4px 0; text-align: left !important;
@@ -459,10 +489,13 @@
     }
     table.anexo-table th {
       background: #7f7f7f; color: #fff; font-weight: 700; font-size: 13px;
-      padding: 10px; border: 1px solid #d0d0d0; text-align: center;
+      padding: 10px 8px; border: 1px solid #d0d0d0; text-align: center;
     }
     table.anexo-table td {
-      border: 1px solid #d0d0d0; padding: 10px; vertical-align: top;
+      border: 1px solid #cbd5e1; padding: 11px 10px; vertical-align: top;
+    }
+    table.anexo-table tbody tr td {
+      border-bottom: 3px solid #94a3b8;
     }
     .anexo-row-highlight {
       outline: 3px solid var(--accent);
@@ -487,18 +520,28 @@
     }
     .eq-input-large {
       min-height: 112px !important;
-      padding: 11px 12px !important;
-      font-size: 14.5px !important;
+      padding: 10px 11px !important;
+      font-size: 14px !important;
       line-height: 1.4 !important;
       font-weight: 600;
       resize: vertical;
     }
-    .desc-label { font-weight: 700; font-size: 12px; margin-top: 4px; display: flex; justify-content: space-between; align-items: center; }
+    .desc-label { font-weight: 700; font-size: 12px; margin-top: 2px; display: flex; justify-content: space-between; align-items: center; }
+
+    /* Coluna Foto: botões redondos (em baixo no PC, de lado no telemóvel) */
     .photo-box {
-      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+    }
+    .photo-preview-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
     }
     .photo-preview {
-      width: 180px; max-width: 100%; height: 135px; object-fit: contain;
+      width: 175px; max-width: 100%; height: 132px; object-fit: contain;
       border: 1px dashed #94a3b8; border-radius: 8px; background: #f8fafc;
     }
     .photo-preview-clickable {
@@ -511,23 +554,72 @@
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
       transform: scale(1.02);
     }
-    .photo-zoom-hint {
-      font-size: 11px;
-      color: var(--accent);
-      font-weight: 600;
-      cursor: pointer;
-      user-select: none;
+    .photo-actions-group {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-shrink: 0;
     }
-
-    /* Checkbox "Entra no Relatório" (S / N) */
-    .report-check-pill {
+    .photo-round-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14);
+      transition: transform 0.08s ease, opacity 0.15s ease, background 0.15s ease;
+      user-select: none;
+    }
+    .photo-round-btn:active { transform: scale(0.92); }
+    .photo-round-btn.cam {
+      background: #217346;
+      color: #ffffff;
+    }
+    .photo-round-btn.cam:hover { background: #1a5c38; }
+    .photo-round-btn.trash {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+    .photo-round-btn.trash:hover { background: #fecaca; }
+    .photo-round-btn.trash:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .photo-round-btn.gallery {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      font-size: 22px;
+      font-weight: 600;
+    }
+    .photo-round-btn.gallery:hover { background: #dbeafe; }
+
+    /* Coluna Linha (Entra no Relatório + Enviar para baixo + Apagar Linha) */
+    .row-actions-col {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+      gap: 9px;
+    }
+    .report-check-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
       gap: 7px;
       width: 100%;
-      margin-top: 4px;
-      padding: 7px 10px;
+      padding: 8px 9px;
       border-radius: 8px;
       border: 1px solid #86efac;
       background: #f0fdf4;
@@ -536,11 +628,12 @@
       font-weight: 700;
       cursor: pointer;
       user-select: none;
+      line-height: 1.25;
       transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
     .report-check-pill input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       margin: 0;
       accent-color: #16a34a;
       cursor: pointer;
@@ -555,49 +648,35 @@
       accent-color: #ea580c;
     }
 
-    /* Matriz GUT (Gravidade, Urgência, Tendência 0-10) */
+    .btn-delete-row-full {
+      width: 100%;
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s, transform 0.08s;
+    }
+    .btn-delete-row-full:hover {
+      background: #fee2e2;
+    }
+    .btn-delete-row-full:active {
+      transform: scale(0.97);
+    }
+
+    /* Matriz GUT (apenas os 3 seletores, sem título nem total) */
     .gut-box {
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .gut-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .gut-title {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--primary);
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-    }
-    .gut-score-badge {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: #e2e8f0;
-      color: #475569;
-      white-space: nowrap;
-    }
-    .gut-score-badge.gut-low {
-      background: #dcfce7;
-      color: #166534;
-    }
-    .gut-score-badge.gut-med {
-      background: #fef3c7;
-      color: #92400e;
-    }
-    .gut-score-badge.gut-high {
-      background: #fee2e2;
-      color: #991b1b;
+      padding: 7px;
     }
     .gut-grid {
       display: grid;
@@ -620,7 +699,7 @@
     }
     .gut-select {
       width: 100%;
-      padding: 6px 3px !important;
+      padding: 6px 2px !important;
       font-size: 13px !important;
       font-weight: 700;
       text-align: center;
@@ -746,7 +825,7 @@
     .estado-combo-wrap {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
     .estado-dropdown {
       position: relative;
@@ -762,7 +841,7 @@
       font-size: 13.5px;
     }
     .estado-dropdown-btn {
-      width: 36px;
+      width: 34px;
       flex-shrink: 0;
       border: 1px solid var(--border);
       border-top-right-radius: 8px;
@@ -822,10 +901,13 @@
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
+      text-align: center;
+      margin: 0 auto;
       gap: 6px;
+      line-height: 1.25;
       transition: background 0.15s, transform 0.08s;
     }
     .btn-send-bottom:hover {
@@ -898,17 +980,96 @@
       line-height: 1.35;
     }
 
+    /* Responsivo Telemóvel para Anexo A */
     @media (max-width: 768px) {
+      table.anexo-table {
+        background: #e2e8f0;
+        padding: 10px 8px;
+        border-radius: 14px;
+      }
       table.anexo-table thead { display: none; }
       table.anexo-table, table.anexo-table tbody, table.anexo-table tr, table.anexo-table td {
         display: block; width: 100%;
       }
       table.anexo-table tr {
-        margin-bottom: 14px; border: 2px solid var(--border); border-radius: 12px;
-        overflow: visible; box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        background: #ffffff;
+        margin-bottom: 22px;
+        border: 2px solid #64748b;
+        border-top: 6px solid var(--primary);
+        border-radius: 14px;
+        overflow: visible;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
       }
-      table.anexo-table td { border: none; border-bottom: 1px solid #edf2f7; }
-      .photo-preview { width: 100%; height: 190px; }
+      table.anexo-table tr:last-child {
+        margin-bottom: 0;
+      }
+      table.anexo-table tr.anexo-row-done {
+        border-color: #4ade80;
+        border-top-color: #16a34a;
+      }
+      table.anexo-table tr.anexo-row-excluded {
+        border-color: #fb923c;
+        border-top-color: #ea580c;
+      }
+      table.anexo-table tbody tr td {
+        border: none;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 11px 12px;
+      }
+      table.anexo-table tbody tr td:first-child {
+        border-left: none;
+        border-radius: 8px 8px 0 0;
+      }
+      table.anexo-table tbody tr td:last-child {
+        border-bottom: none;
+        background: #f8fafc;
+        border-radius: 0 0 12px 12px;
+      }
+      .row-actions-col {
+        align-items: center;
+      }
+      .report-check-pill {
+        justify-content: center;
+        text-align: center;
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+      .btn-send-bottom,
+      .btn-delete-row-full {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        margin: 0 auto;
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+      .mobile-col-lbl { display: block; }
+
+      /* No telemóvel: foto à esquerda e botões redondos ao lado direito */
+      .photo-box {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .photo-preview-wrap {
+        flex: 1;
+        min-width: 0;
+      }
+      .photo-preview {
+        width: 100%;
+        height: 165px;
+      }
+      .photo-actions-group {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .photo-round-btn {
+        width: 44px;
+        height: 44px;
+      }
     }
 
     /* Navegação Inferior (2 Páginas) */
@@ -932,6 +1093,136 @@
       background: #217346; color: #fff; border: none; border-radius: 999px;
       padding: 13px 17px; font-size: 13.5px; font-weight: 700;
       box-shadow: 0 6px 16px rgba(0,0,0,0.25); cursor: pointer;
+    }
+
+    /* Modal Foto Rápida — Nova Constatação */
+    #quickPhotoModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 9998;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    #quickPhotoModal.open {
+      display: flex;
+    }
+    .qf-modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 460px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 18px 16px;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.35);
+      border: 1.5px solid #cbd5e1;
+    }
+    .qf-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .qf-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .qf-close-btn {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .qf-close-btn:active { transform: scale(0.94); }
+    .qf-photo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .qf-photo-preview {
+      max-width: 100%;
+      max-height: 170px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      object-fit: contain;
+      background: #f8fafc;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+    }
+    .qf-field-group {
+      margin-bottom: 12px;
+    }
+    .qf-field-lbl {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+    .qf-input-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .qf-input-row input,
+    .qf-input-row textarea {
+      flex: 1;
+      min-width: 0;
+    }
+    .qf-mic-btn {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+      user-select: none;
+    }
+    .qf-mic-btn:active { transform: scale(0.93); }
+    .qf-mic-btn.listening {
+      background: #fee2e2;
+      border-color: #dc2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22);
+      animation: qfPulse 1.1s infinite;
+    }
+    @keyframes qfPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .qf-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.45fr;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
     }
   </style>
 </head>
@@ -982,7 +1273,7 @@
     </div>
   </div>
 
-  <!-- Barra Superior (Sync colorido | Exportar Edifício | Trocar Auditor) -->
+  <!-- Barra Superior -->
   <header>
     <div class="header-single-line">
       <div class="ronda-top-wrap">
@@ -1043,8 +1334,8 @@
         </div>
         <div id="needsContainer">
           <div class="legal-item-block ok">
-            <div class="legal-item-top">
-              <span class="legal-item-title">Informação</span>
+            <div class="legal-subtitle-bar">
+              <span class="legal-subtitle-text">Informação</span>
             </div>
             <div style="font-size:13px; color:var(--text);">Escolhe uma empresa e um edifício acima para ver os temas, alterar parâmetros e escrever observações.</div>
           </div>
@@ -1125,10 +1416,11 @@
         <table class="anexo-table" id="anexoTable">
           <thead>
             <tr>
-              <th style="width:23%;">Equipamento</th>
-              <th style="width:30%;">Descrição (Anomalia / Ação)</th>
-              <th style="width:23%;">Foto</th>
-              <th style="width:24%;">Estado / GUT</th>
+              <th style="width:19%;">Equipamento</th>
+              <th style="width:27%;">Descrição</th>
+              <th style="width:21%;">Foto</th>
+              <th style="width:18%;">Estado</th>
+              <th style="width:15%;">Linha</th>
             </tr>
           </thead>
           <tbody id="anexoBody"></tbody>
@@ -1147,10 +1439,11 @@
             <table class="anexo-table resolved-table" id="resolvedPrevTable">
               <thead>
                 <tr>
-                  <th style="width:23%;">Equipamento</th>
-                  <th style="width:30%;">Descrição (Anomalia / Ação)</th>
-                  <th style="width:23%;">Foto</th>
-                  <th style="width:24%;">Estado / GUT</th>
+                  <th style="width:19%;">Equipamento</th>
+                  <th style="width:27%;">Descrição</th>
+                  <th style="width:21%;">Foto</th>
+                  <th style="width:18%;">Estado</th>
+                  <th style="width:15%;">Linha</th>
                 </tr>
               </thead>
               <tbody id="resolvedPrevBody"></tbody>
@@ -1173,6 +1466,80 @@
     </div>
     <div class="photo-modal-stage" id="photoModalStage" onclick="onPhotoModalBackdropClick(event)">
       <img id="photoModalImg" class="photo-modal-img" src="" alt="Fotografia ampliada" onclick="event.stopPropagation(); togglePhotoModalZoom();" />
+    </div>
+  </div>
+
+  <!-- Modal Foto Rápida — Nova Constatação -->
+  <div id="quickPhotoModal" role="dialog" aria-modal="true" aria-label="Foto Rápida — Nova Constatação" onclick="if(event.target.id==='quickPhotoModal') closeQuickPhotoModal();">
+    <div class="qf-modal-card" onclick="event.stopPropagation()">
+      <div class="qf-header">
+        <h3 class="qf-title">📷 Foto Rápida — Nova Constatação</h3>
+        <button type="button" class="qf-close-btn" onclick="closeQuickPhotoModal()" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="qf-photo-wrap">
+        <img id="qfPhotoPreview" class="qf-photo-preview" src="" alt="Fotografia capturada" />
+      </div>
+
+      <div class="qf-field-group">
+        <label class="qf-field-lbl" for="qfEquipamento">1. Equipamento</label>
+        <div class="qf-input-row">
+          <input
+            type="text"
+            id="qfEquipamento"
+            placeholder="Ex: Unidade de Tratamento de Ar (UTA 1)"
+            onkeydown="if(event.key==='Enter'){ event.preventDefault(); document.getElementById('qfAnomalia').focus(); }"
+          />
+          <button
+            type="button"
+            class="qf-mic-btn"
+            title="Ditar equipamento"
+            aria-label="Ditar equipamento"
+            onclick="toggleQuickPhotoDictation('qfEquipamento', this)">🎙️</button>
+        </div>
+      </div>
+
+      <div class="qf-field-group">
+        <label class="qf-field-lbl" for="qfAnomalia">2. Anomalia</label>
+        <div class="qf-input-row">
+          <textarea id="qfAnomalia" rows="3" placeholder="Descreve a anomalia detetada..."></textarea>
+          <button
+            type="button"
+            class="qf-mic-btn"
+            title="Ditar anomalia"
+            aria-label="Ditar anomalia"
+            onclick="toggleQuickPhotoDictation('qfAnomalia', this)">🎙️</button>
+        </div>
+      </div>
+
+      <div class="qf-field-group">
+        <label class="qf-field-lbl" for="qfAcao">3. Ação</label>
+        <div class="qf-input-row">
+          <textarea id="qfAcao" rows="3" placeholder="Descreve a ação recomendada..."></textarea>
+          <button
+            type="button"
+            class="qf-mic-btn"
+            title="Ditar ação"
+            aria-label="Ditar ação"
+            onclick="toggleQuickPhotoDictation('qfAcao', this)">🎙️</button>
+        </div>
+      </div>
+
+      <div class="qf-field-group">
+        <label class="qf-field-lbl" for="qfEstado">4. Estado</label>
+        <select id="qfEstado">
+          <option value="Novo" selected>Novo</option>
+          <option value="Mantém-se">Mantém-se</option>
+          <option value="Informativo">Informativo</option>
+          <option value="Em curso">Em curso</option>
+          <option value="Resolvido">Resolvido</option>
+        </select>
+      </div>
+
+      <div class="qf-actions">
+        <button type="button" class="btn btn-outline" onclick="closeQuickPhotoModal()">Cancelar</button>
+        <button type="button" class="btn btn-green" onclick="saveQuickPhotoEntry()">Adicionar ao Anexo A</button>
+      </div>
     </div>
   </div>
 
@@ -1232,6 +1599,15 @@
       'Exposto mas Expirado'
     ];
 
+    /* Ícone vetorial limpo de ocular/lente da câmara (sem corpo de câmara) */
+    const OCULAR_SVG = `
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"></circle>
+        <circle cx="12" cy="12" r="4"></circle>
+        <circle cx="13.8" cy="10.2" r="1" fill="currentColor" stroke="none"></circle>
+      </svg>
+    `;
+
     let currentTech = '';
     let activePage = 'legais';
     let storesData = [];
@@ -1252,7 +1628,7 @@
     let initialNotasGerais = '';
 
     /* Estado de sincronização GitHub */
-    let remoteFilesIndex = {}; // slug -> { path, sha, name }
+    let remoteFilesIndex = {};
     let syncedStoreSlugs = new Set();
     let dirtyStoreNames = new Set();
     let syncingStoreNames = new Set();
@@ -1660,12 +2036,10 @@
       try {
         saveCurrentStoreDraft(false);
 
-        // 1. Listar instalações existentes no GitHub
         const latestIndex = await ghListRemoteVisitFiles();
         remoteFilesIndex = latestIndex;
         syncedStoreSlugs = new Set(Object.keys(latestIndex));
 
-        // 2. Enviar instalações com alterações locais pendentes
         let uploadErrors = [];
         for (const stName of dirtyList) {
           try {
@@ -1680,7 +2054,6 @@
           renderActiveInstallationsBar();
         }
 
-        // 3. Puxar instalações remotas que não existem localmente ou que são mais recentes
         for (const slug of Object.keys(remoteFilesIndex)) {
           const meta = remoteFilesIndex[slug];
           if (!meta || !meta.path) continue;
@@ -1757,7 +2130,7 @@
     }
 
     /* =========================================================================
-       REGRAS DE DETEÇÃO DE PROBLEMAS (PÁGINA 1 - OBRIGATORIEDADES LEGAIS)
+       REGRAS E ESTRUTURA DAS OBRIGATORIEDADES LEGAIS (ALINHADAS COM O EXCEL)
        ========================================================================= */
     function cleanDisplayTitle(txt) {
       return String(txt || '')
@@ -1887,45 +2260,40 @@
         if (isLabelObrig && (valNorm === 'nao' || valNorm === 'n')) {
           return { problema: false };
         }
-        if (isDashOrEmpty || valNorm === 'nao' || valNorm === 'n') {
+        const parts = Array.isArray(item._parts) ? item._parts : [];
+        const confPart = parts.find(p => normalizarTexto(p.key).includes('conform'));
+        const confValNorm = confPart ? normalizarTexto(confPart.val) : valNorm;
+        if (!confValNorm || confValNorm === '-' || confValNorm === '—' || confValNorm === 'nao' || confValNorm === 'n') {
           return { problema: true };
-        }
-        if (labelNorm.includes('data') || labelNorm.includes('valid') || labelNorm.includes('proxim')) {
-          if (dates.length === 0 && !isExplicitNA) {
-            return { problema: true };
-          }
         }
         if (dates.length > 0 && checkDatesExpired(rawVal, valNorm, dates, today, 1)) {
           return { problema: true };
         }
+        return { problema: false };
       }
 
       if (isRadao) {
-        if (isLabelObrig && (valNorm === 'nao' || valNorm === 'n')) {
+        const parts = Array.isArray(item._parts) ? item._parts : [];
+        const obrPart = parts.find(p => normalizarTexto(p.key).includes('obrig'));
+        const confPart = parts.find(p => normalizarTexto(p.key).includes('conform'));
+        const obrNorm = obrPart ? normalizarTexto(obrPart.val) : '';
+        const confNorm = confPart ? normalizarTexto(confPart.val) : '';
+
+        if (obrNorm === 'nao' || obrNorm === 'n') {
           return { problema: false };
         }
-        if (isDashOrEmpty || valNorm === 'nao' || valNorm === 'n') {
+        if (isDashOrEmpty || confNorm === 'nao' || confNorm === 'n' || confNorm === '' || confNorm === '-') {
           return { problema: true };
         }
-        if (labelNorm.includes('data') || labelNorm.includes('valid') || labelNorm.includes('proxim')) {
-          if (dates.length === 0 && !isExplicitNA) {
-            return { problema: true };
-          }
-        }
-        const isMetaRadao = isLabelObrig || labelNorm.includes('periodic');
-        if (!isMetaRadao && !isExplicitNA) {
-          const themeHasAnyDate = Array.isArray(allItemsInTheme) && allItemsInTheme.some(it =>
-            extractAllDatesFromText(it && it.valor).length > 0
-          );
-          if (dates.length === 0 && !themeHasAnyDate) {
-            return { problema: true };
-          }
+        if (dates.length === 0 && !isExplicitNA) {
+          return { problema: true };
         }
         if (dates.length > 0 && /(limite|valid|expira|proxim|ate\b)/.test(valNorm)) {
           if (checkDatesExpired(rawVal, valNorm, dates, today, 0)) {
             return { problema: true };
           }
         }
+        return { problema: false };
       }
 
       if (isFugas || isTis) {
@@ -2016,27 +2384,173 @@
       return false;
     }
 
-    function parseValorToParts(valor) {
-      const raw = String(valor !== undefined && valor !== null ? valor : '');
-      const hasSeparator = raw.includes('|') || raw.includes('\n');
-      if (!hasSeparator) return null;
+    /* Decompõe cada item nos parâmetros exatos da folha "Registo" do Excel */
+    function buildExcelPartsForLegalItem(temaNome, label, valor) {
+      const temaNorm = normalizarTexto(temaNome);
+      const labelNorm = normalizarTexto(label);
+      const raw = String(valor !== undefined && valor !== null ? valor : '').trim();
 
-      const rawSegs = raw.split(/\s*\|\s*|\r?\n/);
-      if (rawSegs.length < 2) return null;
-
-      return rawSegs.map((seg) => {
-        const trimmed = seg.trim();
-        const m = trimmed.match(/^([^:]{1,48}):\s*(.*)$/);
-        if (m) {
-          return { key: m[1].trim(), val: m[2].trim(), hasKey: true };
+      // 1. Certificado Energético (Excel cols T e U: Certificado Energético | Expira a)
+      if (temaNorm.includes('certificado') || labelNorm.includes('certificado')) {
+        if (raw.includes('|')) {
+          const segs = raw.split(/\s*\|\s*/);
+          const p0 = segs[0] ? segs[0].replace(/^[^:]+:\s*/, '').trim() : '';
+          const p1 = segs[1] ? segs[1].replace(/^[^:]+:\s*/, '').trim() : '';
+          return [
+            { key: 'Certificado Energético', val: p0, hasKey: true },
+            { key: 'Expira a', val: p1, hasKey: true }
+          ];
         }
-        return { key: '', val: trimmed, hasKey: false };
-      });
+        // Formato do VBA: "SCE398915338 — Válido até 20/03/2036" ou "SCE... — Expirado a 30/06/2025"
+        const mDash = raw.match(/^(.*?)\s*[—–-]\s*(?:V[aá]lido\s+at[eé]|Expirado\s+a|Expira\s+a:?)\s*(.*)$/i);
+        if (mDash) {
+          return [
+            { key: 'Certificado Energético', val: mDash[1].trim(), hasKey: true },
+            { key: 'Expira a', val: mDash[2].trim(), hasKey: true }
+          ];
+        }
+        const mMissing = raw.match(/^Em falta\s*\/\s*N[aã]o dispon[ií]vel\s*(?:\((.*?)\))?$/i);
+        if (mMissing) {
+          const inside = (mMissing[1] || '').trim();
+          const numVal = (!inside || normalizarTexto(inside) === 'vazio') ? '' : inside;
+          return [
+            { key: 'Certificado Energético', val: numVal, hasKey: true },
+            { key: 'Expira a', val: '', hasKey: true }
+          ];
+        }
+        return [
+          { key: 'Certificado Energético', val: raw, hasKey: true },
+          { key: 'Expira a', val: '', hasKey: true }
+        ];
+      }
+
+      // 2. Exposição ao Radão (Excel cols AU:AX: Obrigatório | Conforme | Data Radão | Periodicidade)
+      if (temaNorm.includes('radao') || labelNorm.includes('radao')) {
+        let obr = '', conf = '', dt = '', per = '';
+        if (raw.includes('|')) {
+          const segs = raw.split(/\s*\|\s*/);
+          segs.forEach((seg, idx) => {
+            const m = seg.match(/^([^:]{1,40}):\s*(.*)$/);
+            if (m) {
+              const k = normalizarTexto(m[1]);
+              const v = m[2].trim();
+              if (k.includes('obrig')) obr = v;
+              else if (k.includes('conform')) conf = v;
+              else if (k.includes('data')) dt = v;
+              else if (k.includes('periodic')) per = v;
+            } else {
+              const v = seg.trim();
+              if (idx === 3 || /anual|quinquenal/i.test(v)) per = v;
+              else if (!obr) obr = v;
+            }
+          });
+        } else {
+          dt = raw;
+        }
+        return [
+          { key: 'Obrigatório', val: obr, hasKey: true },
+          { key: 'Conforme', val: conf, hasKey: true },
+          { key: 'Data Radão', val: dt, hasKey: true },
+          { key: 'Periodicidade', val: per, hasKey: true }
+        ];
+      }
+
+      // 3. Qualidade do Ar Interior (Excel cols AQ:AT -> QAI: Conforme + Data QAI | ASA: Conforme + Data ASA)
+      if (temaNorm.includes('qualidade do ar') || temaNorm.includes('qai') || labelNorm === 'qai' || labelNorm === 'asa') {
+        const isAsa = labelNorm.includes('asa');
+        const dataLbl = isAsa ? 'Data ASA' : 'Data QAI';
+        let conf = '', dt = '';
+        if (raw.includes('|')) {
+          const segs = raw.split(/\s*\|\s*/);
+          segs.forEach((seg, idx) => {
+            const m = seg.match(/^([^:]{1,40}):\s*(.*)$/);
+            if (m) {
+              const k = normalizarTexto(m[1]);
+              const v = m[2].trim();
+              if (k.includes('data')) dt = v;
+              else conf = v;
+            } else if (idx === 0) {
+              conf = seg.trim();
+            } else {
+              dt = seg.trim();
+            }
+          });
+        } else {
+          conf = (normalizarTexto(raw) === 'sem registo') ? '' : raw;
+        }
+        return [
+          { key: 'Conforme', val: conf, hasKey: true },
+          { key: dataLbl, val: dt, hasKey: true }
+        ];
+      }
+
+      // 4. Deteção de Fugas (Excel cols CC..ML: Tipo | kg | Última Inspeção | Data Limite)
+      if (temaNorm.includes('fuga') || temaNorm.includes('fluorad')) {
+        let tipo = '', kg = '', ult = '', lim = '', per = '';
+        const segs = raw ? raw.split(/\s*\|\s*/) : [];
+        segs.forEach((seg) => {
+          const s = seg.trim();
+          if (!s) return;
+          const m = s.match(/^([^:]{1,40}):\s*(.*)$/);
+          if (m) {
+            const k = normalizarTexto(m[1]);
+            const v = m[2].replace(/\s*\(VENCIDA\)\s*/gi, '').trim();
+            if (k.includes('tipo') || k.includes('fluido') || k.includes('gas')) tipo = v;
+            else if (k === 'kg' || k.includes('carga')) kg = v;
+            else if (k.includes('ultim')) ult = v;
+            else if (k.includes('limite') || k.includes('proxim')) lim = v;
+            else if (k.includes('periodic')) per = v;
+          } else {
+            if (/\bkg\b/i.test(s)) {
+              kg = s.replace(/\s*kg\b/i, '').trim();
+            } else if (/sem data limite/i.test(s)) {
+              lim = '';
+            } else if (/^R-?\d+/i.test(s) || !tipo) {
+              tipo = s;
+            } else if (/anual|semestral|trimestral|isento/i.test(s)) {
+              per = s;
+            } else if (!lim) {
+              lim = s.replace(/\s*\(VENCIDA\)\s*/gi, '').trim();
+            }
+          }
+        });
+        const parts = [
+          { key: 'Fluido', val: tipo, hasKey: true },
+          { key: 'Carga (kg)', val: kg, hasKey: true },
+          { key: 'Última Inspeção', val: ult, hasKey: true },
+          { key: 'Data Limite', val: lim, hasKey: true }
+        ];
+        if (per) parts.push({ key: 'Periodicidade', val: per, hasKey: true });
+        return parts;
+      }
+
+      // 5. Qualquer outro item composto com "|" ou quebras de linha (ex.: Legionella detalhada, TIS, etc.)
+      if (raw.includes('|') || raw.includes('\n')) {
+        const rawSegs = raw.split(/\s*\|\s*|\r?\n/).filter(s => s.trim() !== '');
+        if (rawSegs.length >= 2) {
+          return rawSegs.map((seg, idx) => {
+            const m = seg.trim().match(/^([^:]{1,48}):\s*(.*)$/);
+            if (m) return { key: cleanDisplayTitle(m[1]), val: m[2].trim(), hasKey: true };
+            return { key: idx === 0 ? cleanDisplayTitle(label) : `Campo ${idx + 1}`, val: seg.trim(), hasKey: true };
+          });
+        }
+      }
+
+      return null;
     }
 
     function rebuildValorFromParts(parts) {
       if (!Array.isArray(parts)) return '';
       return parts.map(p => (p.hasKey ? `${p.key}: ${p.val}` : p.val)).join(' | ');
+    }
+
+    function shouldHideItemSubtitle(temaNome, item, totalItensNoTema) {
+      if (item && item.isCustom) return false;
+      const tNorm = normalizarTexto(temaNome);
+      const lNorm = normalizarTexto(item ? item.label : '');
+      if (tNorm.includes('radao') && (lNorm.includes('radao') || totalItensNoTema === 1)) return true;
+      if (tNorm.includes('certificado') && (lNorm.includes('certificado') || totalItensNoTema === 1)) return true;
+      return false;
     }
 
     function normalizeAndEvaluateTemas(temas) {
@@ -2048,7 +2562,7 @@
           const valStr = String(it.valor !== undefined && it.valor !== null ? it.valor : '');
           const parts = Array.isArray(it._parts) && it._parts.length >= 2
             ? it._parts
-            : parseValorToParts(valStr);
+            : buildExcelPartsForLegalItem(temaNome, it.label || '', valStr);
           return {
             label: String(it.label || ''),
             valor: valStr,
@@ -2057,6 +2571,7 @@
             problemaManual: !!it.problemaManual,
             problemaOrigem: (it.problemaOrigem !== undefined) ? !!it.problemaOrigem : !!it.problema,
             isCustom: !!it.isCustom,
+            equipType: it.equipType || null,
             col: it.col || it.colName || it.colIndex || null,
             _parts: parts
           };
@@ -2115,22 +2630,6 @@
       const n = Number(val);
       if (!Number.isFinite(n)) return '';
       return Math.max(0, Math.min(10, Math.round(n)));
-    }
-
-    function computeGutScore(row) {
-      if (!row) return '';
-      const g = parseGutVal(row.gravidade);
-      const u = parseGutVal(row.urgencia);
-      const t = parseGutVal(row.tendencia);
-      if (g === '' || u === '' || t === '') return '';
-      return g * u * t;
-    }
-
-    function getGutBadgeClass(score) {
-      if (score === '' || score === null || score === undefined) return '';
-      if (score >= 500) return 'gut-high';
-      if (score >= 125) return 'gut-med';
-      return 'gut-low';
     }
 
     function buildGutOptionsHtml(selectedVal) {
@@ -2393,8 +2892,8 @@
       if (needsCont) {
         needsCont.innerHTML = `
           <div class="legal-item-block ok">
-            <div class="legal-item-top">
-              <span class="legal-item-title">Informação</span>
+            <div class="legal-subtitle-bar">
+              <span class="legal-subtitle-text">Informação</span>
             </div>
             <div style="font-size:13px; color:var(--text);">Escolhe uma empresa e um edifício acima para ver os temas, alterar parâmetros e escrever observações.</div>
           </div>`;
@@ -2461,6 +2960,7 @@
         if (ev.key === 'Escape') {
           closePhotoModal();
           closeExportConfirmModal();
+          closeQuickPhotoModal();
           closeAllEstadoMenus();
         }
       });
@@ -2958,22 +3458,87 @@
     }
 
     /* =========================================================================
-       PÁGINA 1: OBRIGATORIEDADES LEGAIS (Parâmetros identificados e editáveis)
+       PÁGINA 1: OBRIGATORIEDADES LEGAIS
        ========================================================================= */
-    function renderLegalItemFieldsHtml(t, tIdx, it, iIdx) {
+    function isFugasTheme(temaNome) {
+      const n = normalizarTexto(temaNome);
+      return n.includes('fuga') || n.includes('fgas') || n.includes('rgas') || n.includes('fluorad');
+    }
+
+    function isTisTheme(temaNome) {
+      const n = normalizarTexto(temaNome);
+      return n.includes('tis') || n.includes('inspec');
+    }
+
+    function isEquipmentTheme(temaNome) {
+      return isFugasTheme(temaNome) || isTisTheme(temaNome);
+    }
+
+    function ensureMandatoryEquipmentThemes(temas) {
+      const list = Array.isArray(temas) ? temas.slice() : [];
+      const hasFugas = list.some(t => isFugasTheme(t.tema));
+      const hasTis = list.some(t => isTisTheme(t.tema));
+      if (!hasFugas) {
+        list.push({ tema: 'Deteção de Fugas', itens: [] });
+      }
+      if (!hasTis) {
+        list.push({ tema: 'Inspeções Técnicas — TIS', itens: [] });
+      }
+      return list;
+    }
+
+    function renderLegalItemFieldsHtml(t, tIdx, it, iIdx, hasSubtitle) {
       const cleanLbl = cleanDisplayTitle(it.label || t.tema || 'Parâmetro');
 
       if (it.isCustom) {
+        const equipPlaceholder = isFugasTheme(t.tema)
+          ? 'Ex: Chiller 1 / VRV Piso 2...'
+          : (isTisTheme(t.tema) ? 'Ex: Caldeira / Chiller / UTA...' : 'Nome do equipamento');
+        const partsHtml = (Array.isArray(it._parts) && it._parts.length >= 2)
+          ? it._parts.map((part, pIdx) => {
+              const paramTitle = part.hasKey
+                ? cleanDisplayTitle(part.key)
+                : `Parâmetro ${pIdx + 1}`;
+              return `
+                <div class="legal-param-field">
+                  <label class="legal-param-lbl">${escapeHtml(paramTitle)}</label>
+                  <input
+                    type="text"
+                    class="legal-edit-input legal-val-input"
+                    value="${escapeAttr(part.val)}"
+                    oninput="updateLegalParam(${tIdx}, ${iIdx}, ${pIdx}, this.value)"
+                    onchange="reevaluateLegalThemeAfterEdit(${tIdx}, ${iIdx})"
+                  />
+                </div>
+              `;
+            }).join('')
+          : `
+              <div class="legal-param-field">
+                <label class="legal-param-lbl">Valor</label>
+                <input
+                  type="text"
+                  class="legal-edit-input legal-val-input"
+                  value="${escapeAttr(it.valor || '')}"
+                  oninput="updateLegalItem(${tIdx}, ${iIdx}, 'valor', this.value)"
+                  onchange="reevaluateLegalThemeAfterEdit(${tIdx}, ${iIdx})"
+                />
+              </div>
+            `;
+
         return `
           <div class="legal-params-grid">
             <div class="legal-param-field">
-              <label class="legal-param-lbl">Parâmetro</label>
-              <input type="text" class="legal-edit-input" value="${escapeAttr(it.label || '')}" oninput="updateLegalItem(${tIdx}, ${iIdx}, 'label', this.value)" />
+              <label class="legal-param-lbl">Equipamento</label>
+              <input
+                type="text"
+                id="legal-custom-label-${tIdx}-${iIdx}"
+                class="legal-edit-input"
+                placeholder="${escapeAttr(equipPlaceholder)}"
+                value="${escapeAttr(it.label || '')}"
+                oninput="updateLegalItem(${tIdx}, ${iIdx}, 'label', this.value)"
+              />
             </div>
-            <div class="legal-param-field">
-              <label class="legal-param-lbl">Valor</label>
-              <input type="text" class="legal-edit-input legal-val-input" value="${escapeAttr(it.valor || '')}" oninput="updateLegalItem(${tIdx}, ${iIdx}, 'valor', this.value)" onchange="reevaluateLegalThemeAfterEdit(${tIdx}, ${iIdx})" />
-            </div>
+            ${partsHtml}
           </div>
         `;
       }
@@ -3002,10 +3567,11 @@
         `;
       }
 
+      /* Item de campo único (ex.: PMP, RM, RC, Legionella) — se já tem subtítulo na barra, não repete rótulo */
       return `
         <div class="legal-params-grid">
           <div class="legal-param-field">
-            <label class="legal-param-lbl">${escapeHtml(cleanLbl)}</label>
+            ${!hasSubtitle ? `<label class="legal-param-lbl">${escapeHtml(cleanLbl)}</label>` : ''}
             <input
               type="text"
               class="legal-edit-input legal-val-input"
@@ -3059,6 +3625,7 @@
         });
       }
 
+      rawTemas = ensureMandatoryEquipmentThemes(rawTemas);
       const temas = normalizeAndEvaluateTemas(rawTemas);
       st.temas = temas;
 
@@ -3069,17 +3636,17 @@
 
       if (totalProblems > 0) {
         countLbl.style.color = '#b91c1c';
-        countLbl.textContent = `${totalProblems} problema(s) detetado(s)`;
+        countLbl.textContent = `⚠️ ${totalProblems} problema(s) detetado(s)`;
       } else {
         countLbl.style.color = '#166534';
-        countLbl.textContent = 'Tudo conforme';
+        countLbl.textContent = '✅ Tudo conforme';
       }
 
       if (temas.length === 0) {
         cont.innerHTML = `
           <div class="legal-item-block ok">
-            <div class="legal-item-top">
-              <span class="legal-item-title">Estado Geral</span>
+            <div class="legal-subtitle-bar">
+              <span class="legal-subtitle-text">Estado Geral</span>
             </div>
             <div style="font-size:13px; color:var(--text);">Sem registos ou incumprimentos para esta instalação.</div>
           </div>`;
@@ -3091,36 +3658,61 @@
         const hasProb = itens.some(it => it.problema);
         const probCount = itens.filter(it => it.problema).length;
         const isIdentBlock = normalizarTexto(t.tema).includes('identificac');
+        const isEquipBlock = isEquipmentTheme(t.tema);
         const temaDisplay = cleanDisplayTitle(t.tema);
+
+        const badgeText = hasProb
+          ? `⚠️ ${probCount} com problema`
+          : (isEquipBlock && itens.length === 0 ? '✅ Sem equipamentos' : '✅ Conforme');
+
+        const emptyMsg = isFugasTheme(t.tema)
+          ? 'Não tem equipamentos de deteção de fugas registados.'
+          : 'Não tem equipamentos sujeitos a TIS registados.';
 
         return `
           <div class="theme-group ${hasProb ? 'has-problem' : ''}">
             <div class="theme-header">
               <span>${escapeHtml(temaDisplay)}</span>
-              <div style="display:flex; gap:6px; align-items:center;">
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
                 <span class="theme-badge ${hasProb ? 'problem' : ''}">
-                  ${hasProb ? `${probCount} com problema` : 'Conforme'}
+                  ${badgeText}
                 </span>
-                <button type="button" class="btn btn-outline btn-xs" onclick="addLegalItem(${tIdx})">+ Item</button>
+                ${isEquipBlock ? `<button type="button" class="btn btn-outline btn-xs" onclick="addEquipmentToTheme(${tIdx})">+ Equipamento</button>` : ''}
               </div>
             </div>
             <div class="theme-items">
-              ${itens.map((it, iIdx) => {
+              ${itens.length === 0 && isEquipBlock ? `
+                <div class="legal-empty-equip">
+                  <span>${escapeHtml(emptyMsg)}</span>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="addEquipmentToTheme(${tIdx})">+ Adicionar equipamento</button>
+                </div>
+              ` : itens.map((it, iIdx) => {
                 const hasNote = !!(it.observacao && it.observacao.trim());
-                const showItemHeaderTitle = (Array.isArray(it._parts) && it._parts.length >= 2)
-                  ? cleanDisplayTitle(it.label || temaDisplay)
-                  : '';
+                const hideSub = shouldHideItemSubtitle(t.tema, it, itens.length);
+                const subtitleText = it.isCustom
+                  ? (cleanDisplayTitle(it.label) || 'Novo Equipamento')
+                  : (hideSub ? '' : cleanDisplayTitle(it.label || temaDisplay));
+                const statusBtnHtml = `
+                  <button type="button" class="btn btn-xs ${it.problema ? 'btn-danger' : 'btn-green'}" onclick="toggleLegalProblem(${tIdx}, ${iIdx})">
+                    ${it.problema ? '⚠️ Problema' : '✅ OK'}
+                  </button>
+                  ${it.isCustom ? `<button type="button" class="btn btn-outline btn-xs" title="Remover equipamento adicionado" onclick="removeCustomLegalItem(${tIdx}, ${iIdx})">✕</button>` : ''}
+                `;
+
                 return `
                   <div class="legal-item-block ${it.problema ? 'problem' : 'ok'}" id="legal-item-${tIdx}-${iIdx}">
-                    <div class="legal-item-top">
-                      <span class="legal-item-title">${escapeHtml(showItemHeaderTitle)}</span>
-                      <div class="legal-row-actions">
-                        <button type="button" class="btn btn-xs ${it.problema ? 'btn-danger' : 'btn-green'}" onclick="toggleLegalProblem(${tIdx}, ${iIdx})">
-                          ${it.problema ? 'Problema' : 'OK'}
-                        </button>
+                    ${subtitleText ? `
+                      <div class="legal-subtitle-bar">
+                        <span class="legal-subtitle-text">${escapeHtml(subtitleText)}</span>
+                        <div class="legal-row-actions">${statusBtnHtml}</div>
                       </div>
-                    </div>
-                    ${renderLegalItemFieldsHtml(t, tIdx, it, iIdx)}
+                      ${renderLegalItemFieldsHtml(t, tIdx, it, iIdx, true)}
+                    ` : `
+                      <div class="legal-inline-body">
+                        ${renderLegalItemFieldsHtml(t, tIdx, it, iIdx, false)}
+                        <div class="legal-row-actions" style="padding-bottom:2px;">${statusBtnHtml}</div>
+                      </div>
+                    `}
                     ${!isIdentBlock ? `
                       <div class="legal-obs-wrap">
                         <span class="legal-obs-icon">Obs.:</span>
@@ -3151,6 +3743,11 @@
       if (!st || !st.temas[tIdx] || !st.temas[tIdx].itens[iIdx]) return;
       const item = st.temas[tIdx].itens[iIdx];
       item[field] = val;
+      if (field === 'label' && item.isCustom) {
+        const block = document.getElementById(`legal-item-${tIdx}-${iIdx}`);
+        const subEl = block ? block.querySelector('.legal-subtitle-text') : null;
+        if (subEl) subEl.textContent = cleanDisplayTitle(val) || 'Novo Equipamento';
+      }
       if (field === 'valor') {
         item.problemaManual = false;
         item.problemaOrigem = false;
@@ -3196,20 +3793,50 @@
       markTouchedAndPersist();
     }
 
-    function addLegalItem(tIdx) {
+    function addEquipmentToTheme(tIdx) {
       const st = getActiveStoreObj();
       if (!st || !st.temas[tIdx]) return;
+      const temaNome = st.temas[tIdx].tema || '';
+      const isFugas = isFugasTheme(temaNome);
+
+      const parts = isFugas
+        ? [
+            { key: 'Fluido', val: '', hasKey: true },
+            { key: 'Carga (kg)', val: '', hasKey: true },
+            { key: 'Última Inspeção', val: '', hasKey: true },
+            { key: 'Data Limite', val: '', hasKey: true }
+          ]
+        : [
+            { key: 'Última Inspeção', val: '', hasKey: true },
+            { key: 'Data Limite', val: '', hasKey: true },
+            { key: 'Periodicidade', val: '', hasKey: true }
+          ];
+
+      const newIdx = st.temas[tIdx].itens.length;
       st.temas[tIdx].itens.push({
-        label: 'Novo apontamento',
-        valor: '',
+        label: '',
+        valor: rebuildValorFromParts(parts),
         observacao: '',
         problema: false,
         problemaManual: true,
         problemaOrigem: false,
         isCustom: true,
+        equipType: isFugas ? 'fugas' : 'tis',
         col: null,
-        _parts: null
+        _parts: parts
       });
+      renderLegalRequirementsByTheme(st);
+      markTouchedAndPersist();
+      setTimeout(() => {
+        const inp = document.getElementById(`legal-custom-label-${tIdx}-${newIdx}`);
+        if (inp) inp.focus();
+      }, 40);
+    }
+
+    function removeCustomLegalItem(tIdx, iIdx) {
+      const st = getActiveStoreObj();
+      if (!st || !st.temas[tIdx] || !st.temas[tIdx].itens[iIdx]) return;
+      st.temas[tIdx].itens.splice(iIdx, 1);
       renderLegalRequirementsByTheme(st);
       markTouchedAndPersist();
     }
@@ -3217,12 +3844,12 @@
     function mapCategoryToTheme(cat) {
       const c = normalizarTexto(cat);
       if (c.includes('fuga') || c.includes('rgas') || c.includes('fgas')) return 'Deteção de Fugas';
-      if (c.includes('legionella')) return 'Legionella';
-      if (c.includes('qai') || c.includes('asa')) return 'QAI / ASA';
-      if (c.includes('radao') || c.includes('radão')) return 'Radão';
-      if (c.includes('tis')) return 'Inspeções Técnicas';
+      if (c.includes('legionella')) return 'Prevenção de Legionella';
+      if (c.includes('qai') || c.includes('asa')) return 'Qualidade do Ar Interior';
+      if (c.includes('radao') || c.includes('radão')) return 'Exposição ao Radão';
+      if (c.includes('tis')) return 'Inspeções Técnicas — TIS';
       if (c.includes('ce') || c.includes('certificado')) return 'Certificado Energético';
-      if (c.includes('pmp') || c.includes('manutenc') || c.includes('consumo')) return 'Manutenção Preventiva';
+      if (c.includes('pmp') || c.includes('manutenc') || c.includes('consumo')) return 'Manutenção e Consumos';
       return cleanDisplayTitle(cat);
     }
 
@@ -3421,8 +4048,6 @@
       const rowId = String(row.id);
       const isHighlighted = highlightedRowId && String(highlightedRowId) === rowId;
       const optionsList = getEstadoOptionsForRow(row);
-      const gutScore = computeGutScore(row);
-      const gutClass = getGutBadgeClass(gutScore);
       const entraRel = parseEntraNoRelatorio(row.entraNoRelatorio);
       const rowClasses = [
         isHighlighted ? 'anexo-row-highlight' : '',
@@ -3432,59 +4057,61 @@
 
       return `
         <tr id="anexo-row-${escapeAttr(rowId)}" class="${rowClasses}">
+          <!-- 1. Equipamento -->
           <td>
             ${(!isResolvedSection && row.sentToBottom) ? '<div class="done-status-tag">✓ Feito</div>' : ''}
-            <label class="field-lbl">Equipamento</label>
+            <span class="mobile-col-lbl">Equipamento</span>
             <textarea class="eq-input-large" rows="4" oninput="updateRowById('${escapeAttr(rowId)}', 'eq', this.value)">${escapeHtml(row.eq)}</textarea>
-            <div style="margin-top:8px;">
-              <button type="button" class="btn btn-danger btn-xs" onclick="removeAnexoRowById('${escapeAttr(rowId)}')">🗑️ Apagar</button>
-            </div>
           </td>
+
+          <!-- 2. Descrição -->
           <td>
             <div class="desc-label"><span>Anomalia:</span></div>
             <textarea oninput="updateRowById('${escapeAttr(rowId)}', 'anomalia', this.value)">${escapeHtml(row.anomalia)}</textarea>
             <div class="desc-label" style="margin-top:8px;"><span>Ação:</span></div>
             <textarea oninput="updateRowById('${escapeAttr(rowId)}', 'acao', this.value)">${escapeHtml(row.acao)}</textarea>
           </td>
+
+          <!-- 3. Foto -->
           <td>
             <div class="photo-box">
-              ${row.foto
-                ? `<img src="${row.foto}" class="photo-preview photo-preview-clickable" alt="Fotografia" title="Clica para ampliar" onclick="openPhotoModalById('${escapeAttr(rowId)}')" />
-                   <div class="photo-zoom-hint" onclick="openPhotoModalById('${escapeAttr(rowId)}')">🔍 Toca na foto para ampliar</div>`
-                : `<div class="photo-preview" style="display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;">Sem fotografia</div>`
-              }
-              <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin-top:2px;">
-                <label class="btn btn-green" style="padding:7px 11px; font-size:12px;">
-                  📷 Câmara / Foto
+              <div class="photo-preview-wrap">
+                ${row.foto
+                  ? `<img src="${row.foto}" class="photo-preview photo-preview-clickable" alt="Fotografia" onclick="openPhotoModalById('${escapeAttr(rowId)}')" />`
+                  : `<div class="photo-preview" style="display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;">Sem fotografia</div>`
+                }
+              </div>
+              <div class="photo-actions-group">
+                <label class="photo-round-btn cam" title="Tirar fotografia" aria-label="Tirar fotografia">
+                  ${OCULAR_SVG}
                   <input type="file" accept="image/*" capture="environment" style="display:none" onchange="handleRowPhotoById(event, '${escapeAttr(rowId)}')" />
                 </label>
-                <label class="btn btn-outline" style="padding:7px 11px; font-size:12px;">
-                  🖼️ Galeria
+                <button
+                  type="button"
+                  class="photo-round-btn trash"
+                  title="Apagar fotografia atual"
+                  aria-label="Apagar fotografia atual"
+                  ${row.foto ? '' : 'disabled'}
+                  onclick="removeRowPhotoById('${escapeAttr(rowId)}')">
+                  🗑️
+                </button>
+                <label class="photo-round-btn gallery" title="Escolher da galeria" aria-label="Escolher da galeria">
+                  +
                   <input type="file" accept="image/*" style="display:none" onchange="handleRowPhotoById(event, '${escapeAttr(rowId)}')" />
                 </label>
               </div>
-              <label class="report-check-pill ${entraRel ? 'is-included' : 'is-excluded'}" id="report-pill-${escapeAttr(rowId)}" title="Desmarca se esta foto/registo não dever entrar no relatório (no Excel aparece S ou N)">
-                <input
-                  type="checkbox"
-                  id="report-chk-${escapeAttr(rowId)}"
-                  ${entraRel ? 'checked' : ''}
-                  onchange="toggleEntraNoRelatorioById('${escapeAttr(rowId)}', this.checked)"
-                />
-                <span id="report-lbl-${escapeAttr(rowId)}">
-                  ${entraRel ? 'Entra no Relatório (S)' : 'Não entra no Relatório (N)'}
-                </span>
-              </label>
             </div>
           </td>
+
+          <!-- 4. Estado -->
           <td>
-            <label class="field-lbl">Estado (escolher ou escrever)</label>
+            <span class="mobile-col-lbl">Estado</span>
             <div class="estado-combo-wrap">
               <div class="estado-dropdown">
                 <input
                   type="text"
                   id="estado-input-${escapeAttr(rowId)}"
                   value="${escapeAttr(row.estado)}"
-                  placeholder="Escolhe ou escreve..."
                   autocomplete="off"
                   oninput="updateEstadoInputById('${escapeAttr(rowId)}', this.value)"
                   onchange="onEstadoCommitById('${escapeAttr(rowId)}', this.value)"
@@ -3508,12 +4135,6 @@
               </div>
 
               <div class="gut-box">
-                <div class="gut-header">
-                  <span class="gut-title">GUT (0–10)</span>
-                  <span class="gut-score-badge ${gutClass}" id="gut-score-${escapeAttr(rowId)}">
-                    ${gutScore !== '' ? `GUT: ${gutScore}` : 'GUT: —'}
-                  </span>
-                </div>
                 <div class="gut-grid">
                   <div class="gut-field">
                     <label for="gut-g-${escapeAttr(rowId)}" title="Gravidade (0 a 10)">Gravidade</label>
@@ -3535,17 +4156,34 @@
                   </div>
                 </div>
               </div>
+            </div>
+          </td>
+
+          <!-- 5. Ações da Linha (Entra no Relatório + Enviar para baixo + Apagar linha) -->
+          <td>
+            <div class="row-actions-col">
+              <label class="report-check-pill ${entraRel ? 'is-included' : 'is-excluded'}" id="report-pill-${escapeAttr(rowId)}">
+                <input
+                  type="checkbox"
+                  id="report-chk-${escapeAttr(rowId)}"
+                  ${entraRel ? 'checked' : ''}
+                  onchange="toggleEntraNoRelatorioById('${escapeAttr(rowId)}', this.checked)"
+                />
+                <span id="report-lbl-${escapeAttr(rowId)}">
+                  ${entraRel ? 'Entra no Relatório' : 'Não entra no Relatório'}
+                </span>
+              </label>
 
               ${isResolvedSection ? `
                 <div class="reactivate-hint">
-                  Muda o estado de <strong>Resolvido</strong> para outra opção para mover esta anomalia para a lista ativa.
+                  Muda o estado de <strong>Resolvido</strong> para outra opção para mover para a lista ativa.
                 </div>
               ` : `
                 <button
                   type="button"
                   class="btn-send-bottom ${row.sentToBottom ? 'is-done' : ''}"
                   onclick="sendAnexoRowToBottom('${escapeAttr(rowId)}')">
-                  ${row.sentToBottom ? '⬇️ Enviar para baixo (Feito)' : '⬇️ Enviar para baixo'}
+                  <span>⬇️</span><span>${row.sentToBottom ? 'Enviar para baixo (Feito)' : 'Enviar para baixo'}</span>
                 </button>
                 ${row.sentToBottom ? `
                   <button
@@ -3557,6 +4195,13 @@
                   </button>
                 ` : ''}
               `}
+
+              <button
+                type="button"
+                class="btn-delete-row-full"
+                onclick="removeAnexoRowById('${escapeAttr(rowId)}')">
+                🗑️ Apagar linha
+              </button>
             </div>
           </td>
         </tr>
@@ -3578,7 +4223,7 @@
       if (activeRows.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="4" style="text-align:center; color:var(--muted); padding:16px; font-size:13px;">
+            <td colspan="5" style="text-align:center; color:var(--muted); padding:16px; font-size:13px;">
               Sem anomalias ativas. Usa <strong>+ Adicionar Linha</strong> ou reativa uma anomalia resolvida abaixo.
             </td>
           </tr>
@@ -3634,7 +4279,7 @@
         pill.classList.toggle('is-excluded', !val);
       }
       if (lbl) {
-        lbl.textContent = val ? 'Entra no Relatório (S)' : 'Não entra no Relatório (N)';
+        lbl.textContent = val ? 'Entra no Relatório' : 'Não entra no Relatório';
       }
       if (tr && !isPreviouslyResolvedRow(anexoRows[idx])) {
         tr.classList.toggle('anexo-row-excluded', !val);
@@ -3660,12 +4305,15 @@
       const idx = findRowIndexById(rowId);
       if (idx === -1) return;
       anexoRows[idx][field] = parseGutVal(val);
-      const badge = document.getElementById(`gut-score-${rowId}`);
-      if (badge) {
-        const score = computeGutScore(anexoRows[idx]);
-        badge.textContent = score !== '' ? `GUT: ${score}` : 'GUT: —';
-        badge.className = `gut-score-badge ${getGutBadgeClass(score)}`.trim();
-      }
+      markTouchedAndPersist();
+    }
+
+    function removeRowPhotoById(rowId) {
+      const idx = findRowIndexById(rowId);
+      if (idx === -1 || !anexoRows[idx] || !anexoRows[idx].foto) return;
+      anexoRows[idx].foto = '';
+      anexoRows[idx].manualPhoto = true;
+      renderAnexoRows();
       markTouchedAndPersist();
     }
 
@@ -3842,7 +4490,13 @@
     function removeAnexoRowById(rowId) {
       const idx = findRowIndexById(rowId);
       if (idx === -1) return;
-      const wasActive = !isPreviouslyResolvedRow(anexoRows[idx]);
+      const row = anexoRows[idx];
+      const hasData = !!(row.foto || (row.eq && row.eq.trim()) || (row.anomalia && row.anomalia.trim()) || (row.acao && row.acao.trim()));
+      if (hasData) {
+        const labelEq = (row.eq && row.eq.trim()) ? `"${row.eq.trim()}"` : 'esta linha';
+        if (!confirm(`Queres apagar a linha inteira (${labelEq})?`)) return;
+      }
+      const wasActive = !isPreviouslyResolvedRow(row);
       anexoRows.splice(idx, 1);
       if (wasActive && anexoRows.filter(r => !isPreviouslyResolvedRow(r)).length === 0) {
         anexoRows.unshift(createEmptyAnexoRow());
@@ -3868,6 +4522,11 @@
       e.target.value = '';
     }
 
+    let pendingQuickPhotoDataUrl = '';
+    let activeSpeechRec = null;
+    let activeSpeechBtn = null;
+    let activeSpeechFieldId = '';
+
     function quickCameraRow() {
       if (activePage !== 'evidencias') {
         switchPage('evidencias');
@@ -3879,27 +4538,154 @@
       const file = e.target.files[0];
       if (!file) return;
       compressImage(file, 720, 0.62, (dataUrl) => {
-        let targetRow = anexoRows.find(r => !isPreviouslyResolvedRow(r) && !r.sentToBottom && !r.foto && !r.eq && !r.anomalia);
-        if (targetRow) {
-          targetRow.foto = dataUrl;
-          targetRow.manualPhoto = true;
-        } else {
-          targetRow = createEmptyAnexoRow();
-          targetRow.foto = dataUrl;
-          targetRow.manualPhoto = true;
-          const firstDoneIdx = anexoRows.findIndex(r => !isPreviouslyResolvedRow(r) && r.sentToBottom);
-          if (firstDoneIdx !== -1) {
-            anexoRows.splice(firstDoneIdx, 0, targetRow);
-          } else {
-            anexoRows.push(targetRow);
-          }
-        }
-        highlightedRowId = targetRow.id;
-        renderAnexoRows();
-        markTouchedAndPersist();
-        scrollToRowId(targetRow.id);
+        openQuickPhotoModal(dataUrl);
       });
       e.target.value = '';
+    }
+
+    function openQuickPhotoModal(dataUrl) {
+      stopQuickPhotoDictation();
+      pendingQuickPhotoDataUrl = dataUrl || '';
+      const img = document.getElementById('qfPhotoPreview');
+      const eqEl = document.getElementById('qfEquipamento');
+      const anEl = document.getElementById('qfAnomalia');
+      const acEl = document.getElementById('qfAcao');
+      const stEl = document.getElementById('qfEstado');
+      const modal = document.getElementById('quickPhotoModal');
+
+      if (img) img.src = pendingQuickPhotoDataUrl;
+      if (eqEl) eqEl.value = '';
+      if (anEl) anEl.value = '';
+      if (acEl) acEl.value = '';
+      if (stEl) stEl.value = 'Novo';
+
+      if (modal) {
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      setTimeout(() => {
+        if (eqEl) eqEl.focus();
+      }, 90);
+    }
+
+    function closeQuickPhotoModal() {
+      stopQuickPhotoDictation();
+      pendingQuickPhotoDataUrl = '';
+      const modal = document.getElementById('quickPhotoModal');
+      const img = document.getElementById('qfPhotoPreview');
+      if (modal) modal.classList.remove('open');
+      if (img) img.src = '';
+      document.body.style.overflow = '';
+    }
+
+    function stopQuickPhotoDictation() {
+      if (activeSpeechRec) {
+        try { activeSpeechRec.onend = null; activeSpeechRec.stop(); } catch (_) {}
+        activeSpeechRec = null;
+      }
+      if (activeSpeechBtn) {
+        activeSpeechBtn.classList.remove('listening');
+        activeSpeechBtn = null;
+      }
+      activeSpeechFieldId = '';
+    }
+
+    function toggleQuickPhotoDictation(fieldId, btnEl) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        alert('O teu navegador não suporta ditado direto por voz. Podes usar o microfone do teclado do telemóvel.');
+        return;
+      }
+
+      if (activeSpeechRec && activeSpeechFieldId === fieldId) {
+        stopQuickPhotoDictation();
+        return;
+      }
+
+      stopQuickPhotoDictation();
+
+      const targetEl = document.getElementById(fieldId);
+      if (!targetEl) return;
+
+      try {
+        const rec = new SpeechRec();
+        rec.lang = 'pt-PT';
+        rec.interimResults = false;
+        rec.continuous = false;
+
+        activeSpeechRec = rec;
+        activeSpeechBtn = btnEl;
+        activeSpeechFieldId = fieldId;
+        if (btnEl) btnEl.classList.add('listening');
+
+        rec.onresult = (ev) => {
+          let transcript = '';
+          for (let i = ev.resultIndex; i < ev.results.length; i++) {
+            if (ev.results[i][0] && ev.results[i][0].transcript) {
+              transcript += ev.results[i][0].transcript;
+            }
+          }
+          transcript = transcript.trim();
+          if (transcript) {
+            const atual = targetEl.value.trim();
+            targetEl.value = atual ? `${atual} ${transcript}` : transcript;
+            targetEl.focus();
+          }
+        };
+
+        rec.onerror = (ev) => {
+          const errCode = ev && ev.error ? ev.error : '';
+          stopQuickPhotoDictation();
+          if (errCode === 'not-allowed' || errCode === 'service-not-allowed') {
+            alert('Permissão de microfone bloqueada. Permite o acesso ao microfone nas definições do navegador.');
+          }
+        };
+
+        rec.onend = () => {
+          stopQuickPhotoDictation();
+        };
+
+        rec.start();
+      } catch (err) {
+        stopQuickPhotoDictation();
+        alert('Não foi possível iniciar o ditado por voz: ' + (err.message || err));
+      }
+    }
+
+    function saveQuickPhotoEntry() {
+      stopQuickPhotoDictation();
+      const eq = (document.getElementById('qfEquipamento').value || '').trim();
+      const anomalia = (document.getElementById('qfAnomalia').value || '').trim();
+      const acao = (document.getElementById('qfAcao').value || '').trim();
+      const estado = (document.getElementById('qfEstado').value || 'Novo').trim() || 'Novo';
+      const dataUrl = pendingQuickPhotoDataUrl;
+
+      let targetRow = anexoRows.find(r =>
+        !isPreviouslyResolvedRow(r) && !r.sentToBottom && !r.foto && !r.eq && !r.anomalia && !r.acao
+      );
+      if (!targetRow) {
+        targetRow = createEmptyAnexoRow();
+        const firstDoneIdx = anexoRows.findIndex(r => !isPreviouslyResolvedRow(r) && r.sentToBottom);
+        if (firstDoneIdx !== -1) {
+          anexoRows.splice(firstDoneIdx, 0, targetRow);
+        } else {
+          anexoRows.push(targetRow);
+        }
+      }
+
+      targetRow.eq = eq;
+      targetRow.anomalia = anomalia;
+      targetRow.acao = acao;
+      targetRow.estado = estado;
+      targetRow.foto = dataUrl;
+      targetRow.manualPhoto = true;
+
+      highlightedRowId = targetRow.id;
+      closeQuickPhotoModal();
+      renderAnexoRows();
+      markTouchedAndPersist();
+      scrollToRowId(targetRow.id);
     }
 
     function scrollToRowId(rowId) {
