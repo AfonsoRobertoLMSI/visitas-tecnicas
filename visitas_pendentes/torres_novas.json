@@ -15,7 +15,7 @@
       "conservacaoRows": [
         {
           "sistema": "AVAC",
-          "empresa": "N/D",
+          "empresa": "",
           "estado": ""
         },
         {
@@ -182,7 +182,7 @@
   "conservacaoRows": [
     {
       "sistema": "AVAC",
-      "empresa": "N/D",
+      "empresa": "",
       "estado": ""
     },
     {
@@ -339,7 +339,7 @@
   "notasProximaVisita": "",
   "notasVisitaAnterior": "Chamar Nave ao armazém, tem o VRV no topo, acede-se com escadas a parir do 10 andar",
   "auditorNotes": "",
-  "savedAt": "2026-12-18T10:29:24.320Z",
+  "savedAt": "2026-12-18T10:30:25.242Z",
   "_fullAnexoRows": [
     {
       "id": "row_1797588438170_705759",
