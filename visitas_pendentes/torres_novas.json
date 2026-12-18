@@ -113,6 +113,13 @@
               "problema": true,
               "observacao": "",
               "col": null
+            },
+            {
+              "label": "Novo apontamento",
+              "valor": "",
+              "problema": false,
+              "observacao": "",
+              "col": null
             }
           ]
         },
@@ -280,6 +287,13 @@
           "problema": true,
           "observacao": "",
           "col": null
+        },
+        {
+          "label": "Novo apontamento",
+          "valor": "",
+          "problema": false,
+          "observacao": "",
+          "col": null
         }
       ]
     },
@@ -339,7 +353,7 @@
   "notasProximaVisita": "",
   "notasVisitaAnterior": "Chamar Nave ao armazém, tem o VRV no topo, acede-se com escadas a parir do 10 andar",
   "auditorNotes": "",
-  "savedAt": "2026-12-18T11:10:27.030Z",
+  "savedAt": "2026-12-18T11:28:22.032Z",
   "_fullAnexoRows": [
     {
       "id": "row_1797588438170_348339",
