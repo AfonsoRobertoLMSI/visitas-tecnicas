@@ -83,26 +83,72 @@
     header {
       background: var(--primary); color: #fff; padding: 10px 14px;
       position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      transition: padding 0.15s ease;
+    }
+    header.is-scrolled {
+      padding: 8px 14px;
     }
     .header-single-line {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      flex-wrap: nowrap; overflow-x: auto;
+      flex-wrap: nowrap;
     }
     .ronda-top-wrap {
-      display: flex; flex-direction: column; min-width: 0;
+      display: flex; flex-direction: column; min-width: 0; flex: 1;
     }
     .ronda-top-label {
       font-size: 14px; font-weight: 700; white-space: nowrap;
       overflow: hidden; text-overflow: ellipsis;
+    }
+    .header-building-wrap {
+      display: none; flex-direction: column; min-width: 0; flex: 1;
+      cursor: pointer; user-select: none;
+    }
+    .header-building-company {
+      font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, 0.82);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;
+    }
+    .header-building-name {
+      font-size: 14px; font-weight: 800; color: #ffffff;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25;
+    }
+    header.is-scrolled.has-building .ronda-top-wrap {
+      display: none;
+    }
+    header.is-scrolled.has-building .header-building-wrap {
+      display: flex;
+    }
+    header.is-scrolled .header-top-only {
+      display: none !important;
+    }
+    header.is-scrolled .sync-btn-text {
+      display: none !important;
     }
     .header-btns {
       display: flex; align-items: center; gap: 7px; flex-shrink: 0;
     }
     .btn-header-sync {
       background: #f59e0b; color: #ffffff; border: none; border-radius: 8px;
-      padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
-      display: inline-flex; align-items: center; gap: 5px;
+      padding: 7px 10px; min-width: 34px; min-height: 32px; font-size: 12px; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
       transition: background 0.2s ease, transform 0.08s ease;
+    }
+    @media (max-width: 640px) {
+      header:not(.is-scrolled) .header-single-line {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      header:not(.is-scrolled) .ronda-top-wrap {
+        flex: 1 1 100%;
+      }
+      header:not(.is-scrolled) .ronda-top-label {
+        white-space: normal;
+        line-height: 1.25;
+      }
+      header:not(.is-scrolled) .header-btns {
+        width: 100%;
+        justify-content: flex-end;
+      }
     }
     .btn-header-sync:active { transform: scale(0.97); }
     .btn-header-sync.synced { background: #16a34a; color: #fff; }
@@ -1072,20 +1118,84 @@
       }
     }
 
-    /* Navegação Inferior (2 Páginas) */
+    /* Navegação Inferior (Botão Desfazer à esquerda + 2 Páginas) */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
       background: #fff; border-top: 1px solid var(--border);
-      display: flex; justify-content: space-around; align-items: center; z-index: 200;
+      display: flex; align-items: center; z-index: 200;
       box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    }
+    .nav-undo-slot {
+      flex: 0 0 60px;
+      width: 60px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .nav-undo-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      position: relative;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s, transform 0.08s;
+    }
+    .nav-undo-btn:active:not(:disabled) {
+      transform: scale(0.92);
+      background: #eff6ff;
+    }
+    .nav-undo-btn:disabled {
+      opacity: 0.34;
+      cursor: not-allowed;
+      background: #f1f5f9;
+      color: var(--muted);
+      border-color: #e2e8f0;
+    }
+    .nav-undo-btn .ui-ico {
+      width: 20px;
+      height: 20px;
+      vertical-align: middle;
     }
     .nav-tab {
       flex: 1; height: 100%; text-align: center; font-size: 13px; font-weight: 600; color: var(--muted);
       padding: 8px 6px; cursor: pointer; border: none; background: none;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      min-width: 0;
     }
     .nav-tab.active {
       color: var(--primary); font-weight: 800; border-top: 3px solid var(--primary); background: #f8fafc;
+    }
+    .undo-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 76px;
+      transform: translateX(-50%) translateY(12px);
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 250;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+    .undo-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     .fab-camera {
@@ -1224,6 +1334,71 @@
       padding-top: 12px;
       border-top: 1px solid var(--border);
     }
+
+    /* Ícones vetoriais minimalistas (linha limpa) */
+    .ui-ico {
+      width: 1.15em;
+      height: 1.15em;
+      display: inline-block;
+      vertical-align: -0.2em;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .ui-ico-lg {
+      width: 20px;
+      height: 20px;
+      vertical-align: middle;
+    }
+    .ui-ico-spin {
+      animation: uiSpin 1.1s linear infinite;
+    }
+    @keyframes uiSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .token-manual-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .theme-badge,
+    #needsCountLbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .fab-camera {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .nav-tab span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .qf-mic-btn {
+      color: #334155;
+    }
+    .qf-mic-btn.listening {
+      color: #dc2626;
+    }
+    .photo-round-btn.trash .ui-ico {
+      width: 19px;
+      height: 19px;
+      vertical-align: middle;
+    }
+    #resolvedPrevTitleText {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
   </style>
 </head>
 <body>
@@ -1247,7 +1422,7 @@
       <button type="button" class="btn btn-blue" style="width:100%; padding:13px;" onclick="unlockApp()">Entrar nas Visitas</button>
 
       <div class="token-manual-wrap">
-        <button type="button" class="token-manual-toggle" onclick="toggleManualTokenBox()">🔑 Configurar token GitHub manualmente</button>
+        <button type="button" class="token-manual-toggle" onclick="toggleManualTokenBox()"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M10.85 12.15 19 4"></path><path d="M18 5l2 2"></path><path d="M15 8l2 2"></path></svg><span>Configurar token GitHub manualmente</span></button>
         <div id="manualTokenBox" class="token-manual-box">
           <label class="field-lbl" for="manualTokenInput">Token GitHub (ghp_... ou github_pat_...)</label>
           <input type="password" id="manualTokenInput" placeholder="Cola o token aqui..." style="margin-bottom:8px;" />
@@ -1274,22 +1449,26 @@
   </div>
 
   <!-- Barra Superior -->
-  <header>
+  <header id="mainHeader">
     <div class="header-single-line">
-      <div class="ronda-top-wrap">
+      <div class="ronda-top-wrap" id="headerRondaInfo">
         <div class="ronda-top-label" id="rondaTopLabel">Ronda —: 0 edifício(s)</div>
       </div>
+      <div class="header-building-wrap" id="headerBuildingInfo" onclick="scrollBackToTop()" title="Tocar para voltar ao topo">
+        <div class="header-building-company" id="headerCompanyLabel"></div>
+        <div class="header-building-name" id="headerBuildingLabel"></div>
+      </div>
       <div class="header-btns">
-        <button type="button" class="btn-header-sync offline" id="syncBtn" onclick="onSyncButtonClick()" title="Sincronizar com GitHub">🔄 Sync</button>
-        <button type="button" class="btn-header-export" id="headerExportBuildingBtn" onclick="openExportConfirmModal()" disabled>Exportar Edifício</button>
-        <button type="button" class="btn-header-light" onclick="switchTechnician()">Trocar</button>
+        <button type="button" class="btn-header-sync offline" id="syncBtn" onclick="onSyncButtonClick()" title="Sincronizar com GitHub"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg><span class="sync-btn-text">Sync</span></button>
+        <button type="button" class="btn-header-export header-top-only" id="headerExportBuildingBtn" onclick="openExportConfirmModal()" disabled>Exportar Edifício</button>
+        <button type="button" class="btn-header-light header-top-only" onclick="switchTechnician()">Trocar</button>
       </div>
     </div>
   </header>
 
   <div class="container">
     <!-- Bloco de Seleção: Empresa -> Edifício -> Data -->
-    <div class="card">
+    <div class="card" id="selectorCard">
       <div class="main-selector-row">
         <div>
           <label class="field-lbl" for="companySelect">Empresa</label>
@@ -1430,7 +1609,7 @@
         <div id="resolvedPrevContainer" class="resolved-prev-section" style="display:none;">
           <div class="resolved-prev-header">
             <div class="resolved-prev-title">
-              <span id="resolvedPrevTitleText">✅ Já resolvidas na visita anterior (0)</span>
+              <span id="resolvedPrevTitleText"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m9 12 2 2 4-4"></path></svg><span>Já resolvidas na visita anterior (0)</span></span>
               <span class="resolved-prev-sub">Não são enviadas para o JSON</span>
             </div>
             <button type="button" class="btn btn-outline btn-xs" id="toggleResolvedPrevBtn" onclick="toggleResolvedPrevSection()">Ocultar</button>
@@ -1460,7 +1639,7 @@
     <div class="photo-modal-bar" onclick="event.stopPropagation()">
       <div class="photo-modal-title" id="photoModalTitle">Fotografia</div>
       <div class="photo-modal-actions">
-        <button type="button" class="btn btn-outline btn-xs" id="photoModalZoomBtn" onclick="togglePhotoModalZoom()">🔍 Zoom 2x</button>
+        <button type="button" class="btn btn-outline btn-xs" id="photoModalZoomBtn" onclick="togglePhotoModalZoom()"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg><span>Zoom 2x</span></button>
         <button type="button" class="btn btn-danger btn-xs" onclick="closePhotoModal()">✕ Fechar</button>
       </div>
     </div>
@@ -1473,7 +1652,7 @@
   <div id="quickPhotoModal" role="dialog" aria-modal="true" aria-label="Foto Rápida — Nova Constatação" onclick="if(event.target.id==='quickPhotoModal') closeQuickPhotoModal();">
     <div class="qf-modal-card" onclick="event.stopPropagation()">
       <div class="qf-header">
-        <h3 class="qf-title">📷 Foto Rápida — Nova Constatação</h3>
+        <h3 class="qf-title"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h2.2l1.2-2h5.2l1.2 2H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8z"></path><circle cx="12" cy="12.5" r="3.2"></circle></svg><span>Foto Rápida — Nova Constatação</span></h3>
         <button type="button" class="qf-close-btn" onclick="closeQuickPhotoModal()" aria-label="Fechar">✕</button>
       </div>
 
@@ -1495,7 +1674,7 @@
             class="qf-mic-btn"
             title="Ditar equipamento"
             aria-label="Ditar equipamento"
-            onclick="toggleQuickPhotoDictation('qfEquipamento', this)">🎙️</button>
+            onclick="toggleQuickPhotoDictation('qfEquipamento', this)"><svg class="ui-ico ui-ico-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path><path d="M9 21h6"></path></svg></button>
         </div>
       </div>
 
@@ -1508,7 +1687,7 @@
             class="qf-mic-btn"
             title="Ditar anomalia"
             aria-label="Ditar anomalia"
-            onclick="toggleQuickPhotoDictation('qfAnomalia', this)">🎙️</button>
+            onclick="toggleQuickPhotoDictation('qfAnomalia', this)"><svg class="ui-ico ui-ico-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path><path d="M9 21h6"></path></svg></button>
         </div>
       </div>
 
@@ -1521,7 +1700,7 @@
             class="qf-mic-btn"
             title="Ditar ação"
             aria-label="Ditar ação"
-            onclick="toggleQuickPhotoDictation('qfAcao', this)">🎙️</button>
+            onclick="toggleQuickPhotoDictation('qfAcao', this)"><svg class="ui-ico ui-ico-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path><path d="M9 21h6"></path></svg></button>
         </div>
       </div>
 
@@ -1544,16 +1723,24 @@
   </div>
 
   <!-- Botão Flutuante Foto Rápida -->
-  <button type="button" class="fab-camera" id="fabCameraBtn" onclick="quickCameraRow()">📷 + Foto Rápida</button>
+  <button type="button" class="fab-camera" id="fabCameraBtn" onclick="quickCameraRow()"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h2.2l1.2-2h5.2l1.2 2H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8z"></path><circle cx="12" cy="12.5" r="3.2"></circle></svg><span>+ Foto Rápida</span></button>
   <input type="file" id="quickCamInput" accept="image/*" capture="environment" style="display:none" onchange="handleQuickCam(event)" />
+
+  <!-- Aviso rápido de Desfazer -->
+  <div id="undoToast" class="undo-toast" role="status" aria-live="polite"></div>
 
   <!-- Navegação Inferior -->
   <nav class="bottom-nav">
+    <div class="nav-undo-slot">
+      <button type="button" class="nav-undo-btn" id="navUndoBtn" onclick="undoLastChange()" disabled title="Voltar atrás na última alteração" aria-label="Voltar atrás na última alteração">
+        <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg>
+      </button>
+    </div>
     <button type="button" class="nav-tab active" id="navLegais" onclick="switchPage('legais')">
       <span>Obrigatoriedades Legais</span>
     </button>
     <button type="button" class="nav-tab" id="navEvidencias" onclick="switchPage('evidencias')">
-      <span>📸 Anexo A</span>
+      <span><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h2.2l1.2-2h5.2l1.2 2H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8z"></path><circle cx="12" cy="12.5" r="3.2"></circle></svg><span>Anexo A</span></span>
     </button>
   </nav>
 
@@ -1607,6 +1794,21 @@
         <circle cx="13.8" cy="10.2" r="1" fill="currentColor" stroke="none"></circle>
       </svg>
     `;
+    /* Ícones SVG minimalistas (estilo contorno limpo) */
+    const UI_ICONS = {
+      sync: '<svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>',
+      syncSpin: '<svg class="ui-ico ui-ico-spin" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>',
+      clock: '<svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>',
+      check: '<svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>',
+      checkCircle: '<svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m9 12 2 2 4-4"></path></svg>',
+      alert: '<svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>',
+      trash: '<svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"></path><path d="M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7"></path><path d="M6 7l1 12.5A2 2 0 0 0 9 21h6a2 2 0 0 0 2-1.5L18 7"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>',
+      zoomIn: '<svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>',
+      zoomOut: '<svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path><path d="M8 11h6"></path></svg>',
+      arrowDown: '<svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"></path><path d="m6 13 6 6 6-6"></path></svg>',
+      arrowUp: '<svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"></path><path d="m6 11 6-6 6 6"></path></svg>'
+    };
+
 
     let currentTech = '';
     let activePage = 'legais';
@@ -1731,24 +1933,24 @@
         lastSyncError = '';
         lastSyncTimeStr = detail || new Date().toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
         btn.classList.add('synced');
-        btn.textContent = `✓ ${lastSyncTimeStr}`;
+        btn.innerHTML = `${UI_ICONS.check}`;
         btn.title = `GitHub sincronizado às ${lastSyncTimeStr} (clica para atualizar)`;
       } else if (state === 'syncing') {
         btn.classList.add('syncing');
-        btn.textContent = '🔄 Sync...';
+        btn.innerHTML = `${UI_ICONS.syncSpin}<span class="sync-btn-text">Sync...</span>`;
         btn.title = 'A sincronizar com o GitHub...';
       } else if (state === 'pending') {
         btn.classList.add('pending');
-        btn.textContent = '⏳ Sync';
+        btn.innerHTML = `${UI_ICONS.clock}<span class="sync-btn-text">Sync</span>`;
         btn.title = 'Alterações locais por enviar para o GitHub';
       } else if (state === 'error') {
         lastSyncError = detail || 'Erro de comunicação com o GitHub';
         btn.classList.add('error');
-        btn.textContent = '⚠️ Sync';
+        btn.innerHTML = `${UI_ICONS.alert}<span class="sync-btn-text">Sync</span>`;
         btn.title = `Erro GitHub: ${lastSyncError}`;
       } else {
         btn.classList.add('offline');
-        btn.textContent = '🔄 Sync';
+        btn.innerHTML = `${UI_ICONS.sync}<span class="sync-btn-text">Sync</span>`;
         btn.title = 'Sem token GitHub configurado (modo local)';
       }
     }
@@ -2911,6 +3113,9 @@
       renderAnexoRows();
       updateRondaCounter();
       renderActiveInstallationsBar();
+      updateHeaderBuildingDisplay();
+      resetUndoBaselineForCurrentStore();
+      updateStickyHeaderState();
     }
 
     function closeAllEstadoMenus(exceptRowId) {
@@ -2927,6 +3132,75 @@
         syncAllWithGitHub(false);
       }
     });
+
+
+    /* =========================================================================
+       BARRA SUPERIOR DINÂMICA (Topo vs. Scroll abaixo da caixa do edifício)
+       ========================================================================= */
+    let headerScrollRaf = null;
+
+    function updateHeaderBuildingDisplay() {
+      const header = document.getElementById('mainHeader');
+      const compEl = document.getElementById('headerCompanyLabel');
+      const bldEl = document.getElementById('headerBuildingLabel');
+      if (!header || !compEl || !bldEl) return;
+
+      const storeName = (currentStoreName || '').trim();
+      if (!storeName) {
+        header.classList.remove('has-building');
+        compEl.textContent = '';
+        bldEl.textContent = '';
+        return;
+      }
+
+      const activeObj = getActiveStoreObj();
+      const draft = visitsByStore[storeName];
+      const compName = (activeObj && activeObj.emp)
+        ? String(activeObj.emp).trim()
+        : ((draft && draft.company) ? String(draft.company).trim() : (document.getElementById('companySelect').value || '').trim());
+
+      compEl.textContent = compName || 'Instalação';
+      bldEl.textContent = storeName;
+      header.classList.add('has-building');
+    }
+
+    function updateStickyHeaderState() {
+      const header = document.getElementById('mainHeader');
+      const selectorCard = document.getElementById('selectorCard');
+      if (!header || !selectorCard) return;
+
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      if (scrollY <= 8) {
+        header.classList.remove('is-scrolled');
+        return;
+      }
+
+      const rect = selectorCard.getBoundingClientRect();
+      const headerH = header.offsetHeight || 56;
+      const isCompact = header.classList.contains('is-scrolled');
+
+      if (!isCompact) {
+        if (rect.bottom <= headerH + 4) {
+          header.classList.add('is-scrolled');
+        }
+      } else {
+        if (rect.bottom >= headerH + 44) {
+          header.classList.remove('is-scrolled');
+        }
+      }
+    }
+
+    function onWindowScrollHeader() {
+      if (headerScrollRaf) return;
+      headerScrollRaf = window.requestAnimationFrame(() => {
+        headerScrollRaf = null;
+        updateStickyHeaderState();
+      });
+    }
+
+    function scrollBackToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
     window.addEventListener('DOMContentLoaded', () => {
       captureTokenFromUrl();
@@ -2964,6 +3238,11 @@
           closeAllEstadoMenus();
         }
       });
+
+      window.addEventListener('scroll', onWindowScrollHeader, { passive: true });
+      window.addEventListener('resize', onWindowScrollHeader, { passive: true });
+      updateStickyHeaderState();
+      updateUndoButtonUI();
     });
 
     function switchPage(page) {
@@ -3272,7 +3551,8 @@
     function onAfetacaoOrSoftwareChange() {
       afetacaoVal = document.getElementById('afetacaoInput').value;
       softwareVal = document.getElementById('softwareInput').value;
-      markTouchedAndPersist();
+      const activeId = (document.activeElement && document.activeElement.id) || 'afetacao_software';
+      markTouchedAndPersist('typing:' + activeId);
     }
 
     function onAuditorNotesChange() {
@@ -3280,7 +3560,8 @@
       const npEl = document.getElementById('notasProximaVisitaInput');
       notasGerais = ngEl ? ngEl.value : '';
       notasProximaVisita = npEl ? npEl.value : '';
-      markTouchedAndPersist();
+      const activeId = (document.activeElement && document.activeElement.id) || 'auditor_notes';
+      markTouchedAndPersist('typing:' + activeId);
     }
 
     function syncAfetacaoAndNotesInputs() {
@@ -3330,6 +3611,8 @@
       renderConservacaoTable();
       renderAnexoRows();
       updateRondaCounter();
+      updateHeaderBuildingDisplay();
+      resetUndoBaselineForCurrentStore();
     }
 
     function saveCurrentStoreDraft(markTouched = false) {
@@ -3439,6 +3722,9 @@
       saveCurrentStoreDraft(false);
       persistLocalDBOnly();
       filterBuildingsList();
+      updateHeaderBuildingDisplay();
+      resetUndoBaselineForCurrentStore();
+      updateStickyHeaderState();
     }
 
     function createDefaultConservacaoFromStore(st) {
@@ -3636,10 +3922,10 @@
 
       if (totalProblems > 0) {
         countLbl.style.color = '#b91c1c';
-        countLbl.textContent = `⚠️ ${totalProblems} problema(s) detetado(s)`;
+        countLbl.innerHTML = `${UI_ICONS.alert}<span>${totalProblems} problema(s) detetado(s)</span>`;
       } else {
         countLbl.style.color = '#166534';
-        countLbl.textContent = '✅ Tudo conforme';
+        countLbl.innerHTML = `${UI_ICONS.checkCircle}<span>Tudo conforme</span>`;
       }
 
       if (temas.length === 0) {
@@ -3662,8 +3948,8 @@
         const temaDisplay = cleanDisplayTitle(t.tema);
 
         const badgeText = hasProb
-          ? `⚠️ ${probCount} com problema`
-          : (isEquipBlock && itens.length === 0 ? '✅ Sem equipamentos' : '✅ Conforme');
+          ? `${UI_ICONS.alert}<span>${probCount} com problema</span>`
+          : (isEquipBlock && itens.length === 0 ? `${UI_ICONS.checkCircle}<span>Sem equipamentos</span>` : `${UI_ICONS.checkCircle}<span>Conforme</span>`);
 
         const emptyMsg = isFugasTheme(t.tema)
           ? 'Não tem equipamentos de deteção de fugas registados.'
@@ -3694,7 +3980,7 @@
                   : (hideSub ? '' : cleanDisplayTitle(it.label || temaDisplay));
                 const statusBtnHtml = `
                   <button type="button" class="btn btn-xs ${it.problema ? 'btn-danger' : 'btn-green'}" onclick="toggleLegalProblem(${tIdx}, ${iIdx})">
-                    ${it.problema ? '⚠️ Problema' : '✅ OK'}
+                    ${it.problema ? `${UI_ICONS.alert}<span>Problema</span>` : `${UI_ICONS.checkCircle}<span>OK</span>`}
                   </button>
                   ${it.isCustom ? `<button type="button" class="btn btn-outline btn-xs" title="Remover equipamento adicionado" onclick="removeCustomLegalItem(${tIdx}, ${iIdx})">✕</button>` : ''}
                 `;
@@ -3752,7 +4038,7 @@
         item.problemaManual = false;
         item.problemaOrigem = false;
       }
-      markTouchedAndPersist();
+      markTouchedAndPersist(`typing:legal_${tIdx}_${iIdx}_${field}`);
     }
 
     function updateLegalParam(tIdx, iIdx, pIdx, val) {
@@ -3764,14 +4050,16 @@
       item.valor = rebuildValorFromParts(item._parts);
       item.problemaManual = false;
       item.problemaOrigem = false;
-      markTouchedAndPersist();
+      markTouchedAndPersist(`typing:legal_param_${tIdx}_${iIdx}_${pIdx}`);
     }
 
     function reevaluateLegalThemeAfterEdit(tIdx, iIdx) {
       const st = getActiveStoreObj();
       if (!st || !st.temas[tIdx] || !st.temas[tIdx].itens[iIdx]) return;
       renderLegalRequirementsByTheme(st);
-      markTouchedAndPersist();
+      saveCurrentStoreDraft(true);
+      persistAllState(true);
+      syncUndoBaselineSilently();
     }
 
     function updateLegalObservacao(tIdx, iIdx, el) {
@@ -3780,7 +4068,7 @@
       const val = el.value;
       st.temas[tIdx].itens[iIdx].observacao = val;
       el.classList.toggle('has-note', !!val.trim());
-      markTouchedAndPersist();
+      markTouchedAndPersist(`typing:legal_obs_${tIdx}_${iIdx}`);
     }
 
     function toggleLegalProblem(tIdx, iIdx) {
@@ -3895,7 +4183,7 @@
     function updateConservacaoEmpresa(idx, val) {
       if (!conservacaoRows[idx]) return;
       conservacaoRows[idx].empresa = val;
-      markTouchedAndPersist();
+      markTouchedAndPersist(`typing:cons_emp_${idx}`);
     }
 
     function setConservacaoEstado(idx, estadoId) {
@@ -4059,7 +4347,7 @@
         <tr id="anexo-row-${escapeAttr(rowId)}" class="${rowClasses}">
           <!-- 1. Equipamento -->
           <td>
-            ${(!isResolvedSection && row.sentToBottom) ? '<div class="done-status-tag">✓ Feito</div>' : ''}
+            ${(!isResolvedSection && row.sentToBottom) ? `<div class="done-status-tag">${UI_ICONS.check}<span>Feito</span></div>` : ''}
             <span class="mobile-col-lbl">Equipamento</span>
             <textarea class="eq-input-large" rows="4" oninput="updateRowById('${escapeAttr(rowId)}', 'eq', this.value)">${escapeHtml(row.eq)}</textarea>
           </td>
@@ -4093,7 +4381,7 @@
                   aria-label="Apagar fotografia atual"
                   ${row.foto ? '' : 'disabled'}
                   onclick="removeRowPhotoById('${escapeAttr(rowId)}')">
-                  🗑️
+                  ${UI_ICONS.trash}
                 </button>
                 <label class="photo-round-btn gallery" title="Escolher da galeria" aria-label="Escolher da galeria">
                   +
@@ -4183,7 +4471,7 @@
                   type="button"
                   class="btn-send-bottom ${row.sentToBottom ? 'is-done' : ''}"
                   onclick="sendAnexoRowToBottom('${escapeAttr(rowId)}')">
-                  <span>⬇️</span><span>${row.sentToBottom ? 'Enviar para baixo (Feito)' : 'Enviar para baixo'}</span>
+                  ${UI_ICONS.arrowDown}<span>${row.sentToBottom ? 'Enviar para baixo (Feito)' : 'Enviar para baixo'}</span>
                 </button>
                 ${row.sentToBottom ? `
                   <button
@@ -4191,7 +4479,7 @@
                     class="btn btn-outline btn-xs"
                     style="width:100%;"
                     onclick="restoreAnexoRowFromBottom('${escapeAttr(rowId)}')">
-                    ⬆️ Voltar para cima
+                    ${UI_ICONS.arrowUp}<span>Voltar para cima</span>
                   </button>
                 ` : ''}
               `}
@@ -4200,7 +4488,7 @@
                 type="button"
                 class="btn-delete-row-full"
                 onclick="removeAnexoRowById('${escapeAttr(rowId)}')">
-                🗑️ Apagar linha
+                ${UI_ICONS.trash}<span>Apagar linha</span>
               </button>
             </div>
           </td>
@@ -4236,7 +4524,7 @@
         if (resolvedPrevRows.length > 0) {
           resolvedCont.style.display = 'block';
           if (resolvedTitle) {
-            resolvedTitle.textContent = `✅ Já resolvidas na visita anterior (${resolvedPrevRows.length})`;
+            resolvedTitle.innerHTML = `${UI_ICONS.checkCircle}<span>Já resolvidas na visita anterior (${resolvedPrevRows.length})</span>`;
           }
           resolvedBody.innerHTML = resolvedPrevRows.map(row => buildAnexoRowHtml(row, true)).join('');
           if (resolvedWrap) resolvedWrap.classList.toggle('collapsed', resolvedPrevCollapsed);
@@ -4298,7 +4586,7 @@
           refreshEstadoMenuForRow(rowId);
         }
       }
-      markTouchedAndPersist();
+      markTouchedAndPersist(`typing:anexo_${rowId}_${field}`);
     }
 
     function updateGutById(rowId, field, val) {
@@ -4335,7 +4623,7 @@
         stage.scrollTop = 0;
         stage.scrollLeft = 0;
       }
-      if (zoomBtn) zoomBtn.textContent = '🔍 Zoom 2x';
+      if (zoomBtn) zoomBtn.innerHTML = `${UI_ICONS.zoomIn}<span>Zoom 2x</span>`;
       if (titleEl) {
         titleEl.textContent = (row.eq && row.eq.trim()) ? row.eq.trim() : 'Fotografia da Anomalia';
       }
@@ -4350,7 +4638,7 @@
       if (!img) return;
       const zoomed = img.classList.toggle('zoomed');
       if (stage) stage.classList.toggle('is-zoomed', zoomed);
-      if (zoomBtn) zoomBtn.textContent = zoomed ? '🔍 Ajustar' : '🔍 Zoom 2x';
+      if (zoomBtn) zoomBtn.innerHTML = zoomed ? `${UI_ICONS.zoomOut}<span>Ajustar</span>` : `${UI_ICONS.zoomIn}<span>Zoom 2x</span>`;
     }
 
     function onPhotoModalBackdropClick(ev) {
@@ -4396,7 +4684,7 @@
           el.classList.toggle('active', el.textContent.trim() === val.trim());
         });
       }
-      markTouchedAndPersist();
+      markTouchedAndPersist(`typing:estado_${rowId}`);
     }
 
     function reactivatePreviouslyResolvedIfNeeded(idx) {
@@ -4426,7 +4714,9 @@
       if (idx === -1) return;
       anexoRows[idx].estado = val;
       if (!reactivatePreviouslyResolvedIfNeeded(idx)) {
-        markTouchedAndPersist();
+        saveCurrentStoreDraft(true);
+        persistAllState(true);
+        syncUndoBaselineSilently();
       }
     }
 
@@ -4924,6 +5214,8 @@
         }
 
         delete visitsByStore[storeToExport];
+        delete undoStacksByStore[storeToExport];
+        delete lastSnapshotByStore[storeToExport];
         dirtyStoreNames.delete(storeToExport);
         syncingStoreNames.delete(storeToExport);
         errorStoreNames.delete(storeToExport);
@@ -4943,9 +5235,191 @@
     }
 
     /* =========================================================================
+       HISTÓRICO DE ALTERAÇÕES (DESFAZER / VOLTAR ATRÁS)
+       ========================================================================= */
+    const MAX_UNDO_STEPS = 25;
+    let undoStacksByStore = {};
+    let lastSnapshotByStore = {};
+    let undoBurstState = { storeKey: '', sourceTag: '', timer: null };
+    let undoToastTimer = null;
+
+    function getUndoStoreKey() {
+      return (currentStoreName || '').trim() || '__global__';
+    }
+
+    function cloneTemasForUndo(temas) {
+      if (!Array.isArray(temas)) return null;
+      return temas.map(t => ({
+        tema: t.tema,
+        itens: Array.isArray(t.itens) ? t.itens.map(it => ({
+          ...it,
+          _parts: Array.isArray(it._parts) ? it._parts.map(p => ({ ...p })) : null
+        })) : []
+      }));
+    }
+
+    function captureCurrentStoreSnapshot() {
+      const st = getActiveStoreObj();
+      const dateEl = document.getElementById('visitDate');
+      return {
+        visitDate: dateEl ? dateEl.value : getTodayLocalDateStr(),
+        afetacaoVal: afetacaoVal,
+        softwareVal: softwareVal,
+        notasGerais: notasGerais,
+        notasProximaVisita: notasProximaVisita,
+        conservacaoRows: conservacaoRows.map(r => ({ ...r })),
+        anexoRows: anexoRows.map(r => ({ ...r })),
+        temasLegais: (st && Array.isArray(st.temas)) ? cloneTemasForUndo(st.temas) : null
+      };
+    }
+
+    function cloneUndoSnapshot(snap) {
+      if (!snap) return null;
+      return {
+        visitDate: snap.visitDate,
+        afetacaoVal: snap.afetacaoVal,
+        softwareVal: snap.softwareVal,
+        notasGerais: snap.notasGerais,
+        notasProximaVisita: snap.notasProximaVisita,
+        conservacaoRows: Array.isArray(snap.conservacaoRows) ? snap.conservacaoRows.map(r => ({ ...r })) : createDefaultConservacao(),
+        anexoRows: Array.isArray(snap.anexoRows) ? snap.anexoRows.map(r => ({ ...r })) : createDefaultAnexoRows(),
+        temasLegais: cloneTemasForUndo(snap.temasLegais)
+      };
+    }
+
+    function clearUndoBurst() {
+      if (undoBurstState.timer) {
+        clearTimeout(undoBurstState.timer);
+      }
+      undoBurstState = { storeKey: '', sourceTag: '', timer: null };
+    }
+
+    function resetUndoBaselineForCurrentStore() {
+      clearUndoBurst();
+      const key = getUndoStoreKey();
+      lastSnapshotByStore[key] = captureCurrentStoreSnapshot();
+      updateUndoButtonUI();
+    }
+
+    function syncUndoBaselineSilently() {
+      const key = getUndoStoreKey();
+      lastSnapshotByStore[key] = captureCurrentStoreSnapshot();
+    }
+
+    function recordUndoStepIfNeeded(sourceTag) {
+      const key = getUndoStoreKey();
+      const prevSnap = lastSnapshotByStore[key];
+      const currSnap = captureCurrentStoreSnapshot();
+      const isTyping = typeof sourceTag === 'string' && sourceTag.startsWith('typing:');
+
+      const sameTypingBurst = isTyping &&
+        undoBurstState.timer !== null &&
+        undoBurstState.storeKey === key &&
+        undoBurstState.sourceTag === sourceTag;
+
+      if (!sameTypingBurst && prevSnap) {
+        if (!Array.isArray(undoStacksByStore[key])) {
+          undoStacksByStore[key] = [];
+        }
+        undoStacksByStore[key].push(cloneUndoSnapshot(prevSnap));
+        if (undoStacksByStore[key].length > MAX_UNDO_STEPS) {
+          undoStacksByStore[key].shift();
+        }
+      }
+
+      lastSnapshotByStore[key] = currSnap;
+
+      if (isTyping) {
+        if (undoBurstState.timer) clearTimeout(undoBurstState.timer);
+        undoBurstState = {
+          storeKey: key,
+          sourceTag: sourceTag,
+          timer: setTimeout(() => {
+            undoBurstState.timer = null;
+            undoBurstState.sourceTag = '';
+          }, 1100)
+        };
+      } else {
+        clearUndoBurst();
+      }
+
+      updateUndoButtonUI();
+    }
+
+    function updateUndoButtonUI() {
+      const btn = document.getElementById('navUndoBtn');
+      if (!btn) return;
+      const key = getUndoStoreKey();
+      const stack = undoStacksByStore[key];
+      const count = Array.isArray(stack) ? stack.length : 0;
+      btn.disabled = count === 0;
+      btn.title = count > 0
+        ? `Voltar atrás na última alteração (${count} disponível)`
+        : 'Sem alterações para desfazer';
+    }
+
+    function showUndoToast(msg) {
+      const toast = document.getElementById('undoToast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('visible');
+      if (undoToastTimer) clearTimeout(undoToastTimer);
+      undoToastTimer = setTimeout(() => {
+        toast.classList.remove('visible');
+      }, 1700);
+    }
+
+    function undoLastChange() {
+      const key = getUndoStoreKey();
+      const stack = undoStacksByStore[key];
+      if (!Array.isArray(stack) || stack.length === 0) return;
+
+      clearUndoBurst();
+      const prevSnap = stack.pop();
+      if (!prevSnap) {
+        updateUndoButtonUI();
+        return;
+      }
+
+      const dateEl = document.getElementById('visitDate');
+      if (dateEl && prevSnap.visitDate) {
+        dateEl.value = prevSnap.visitDate;
+      }
+      afetacaoVal = prevSnap.afetacaoVal || '';
+      softwareVal = prevSnap.softwareVal || '';
+      notasGerais = prevSnap.notasGerais || '';
+      notasProximaVisita = prevSnap.notasProximaVisita || '';
+      conservacaoRows = Array.isArray(prevSnap.conservacaoRows)
+        ? prevSnap.conservacaoRows.map(r => ({ ...r }))
+        : createDefaultConservacao();
+      anexoRows = Array.isArray(prevSnap.anexoRows)
+        ? prevSnap.anexoRows.map(r => ({ ...r }))
+        : createDefaultAnexoRows();
+
+      const st = getActiveStoreObj();
+      if (st && Array.isArray(prevSnap.temasLegais)) {
+        st.temas = cloneTemasForUndo(prevSnap.temasLegais);
+        renderLegalRequirementsByTheme(st);
+      }
+
+      syncAfetacaoAndNotesInputs();
+      renderConservacaoTable();
+      renderAnexoRows();
+      updateRondaCounter();
+
+      lastSnapshotByStore[key] = captureCurrentStoreSnapshot();
+      updateUndoButtonUI();
+
+      saveCurrentStoreDraft(true);
+      persistAllState(true);
+      showUndoToast('Última alteração desfeita');
+    }
+
+    /* =========================================================================
        PERSISTÊNCIA LOCAL (IndexedDB) + AUTO-SYNC GITHUB
        ========================================================================= */
-    function markTouchedAndPersist() {
+    function markTouchedAndPersist(sourceTag = '') {
+      recordUndoStepIfNeeded(sourceTag);
       saveCurrentStoreDraft(true);
       persistAllState(true);
     }
