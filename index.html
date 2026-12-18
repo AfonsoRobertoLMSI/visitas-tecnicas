@@ -1599,6 +1599,354 @@
       border-top: 1px solid var(--border);
     }
 
+    /* Wizard Foto Rápida (4 passos: Equipamento -> Anomalia -> Ação -> Validação) */
+    .qf-modal-card {
+      display: flex;
+      flex-direction: column;
+      max-height: 92vh;
+      overflow: hidden;
+      padding: 14px 14px 12px;
+    }
+    .qf-header {
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      flex-shrink: 0;
+    }
+    .qf-steps-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+    .qf-step-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 5px 4px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #94a3b8;
+      cursor: default;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .qf-step-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .qf-step-pill.done {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #166534;
+      cursor: pointer;
+    }
+    .qf-step-pane {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .qf-step-pane.active {
+      display: flex;
+    }
+    .qf-step-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 2px;
+    }
+    .qf-mini-context {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 9px;
+      margin-bottom: 9px;
+      flex-shrink: 0;
+    }
+    .qf-mini-thumb {
+      width: 46px;
+      height: 46px;
+      border-radius: 7px;
+      object-fit: cover;
+      border: 1px solid #cbd5e1;
+      background: #e2e8f0;
+      flex-shrink: 0;
+    }
+    .qf-mini-info {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .qf-mini-line {
+      font-size: 12px;
+      color: var(--text);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .qf-mini-line strong {
+      color: var(--primary);
+    }
+    .qf-mini-sub {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .qf-search-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+    .qf-search-box {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+    .qf-search-box input {
+      width: 100%;
+      padding: 10px 34px 10px 11px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #ffffff;
+    }
+    .qf-search-box input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(31, 78, 121, 0.14);
+    }
+    .qf-search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .qf-search-clear.visible {
+      display: inline-flex;
+    }
+    .qf-cat-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      flex-shrink: 0;
+      scrollbar-width: none;
+    }
+    .qf-cat-chips::-webkit-scrollbar { display: none; }
+    .qf-cat-chip {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .qf-cat-chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .qf-list-wrap {
+      flex: 1;
+      min-height: 180px;
+      max-height: 48vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 2px;
+    }
+    .qf-section-hdr {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      padding: 6px 4px 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .qf-pick-item {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: inherit;
+      transition: background 0.12s, border-color 0.12s, transform 0.08s;
+    }
+    .qf-pick-item:hover {
+      background: #f0f7ff;
+      border-color: var(--accent);
+    }
+    .qf-pick-item:active {
+      transform: scale(0.985);
+    }
+    .qf-pick-item.is-recommended {
+      background: #f0fdf4;
+      border-color: #22c55e;
+      border-width: 2px;
+    }
+    .qf-pick-item.is-custom-add {
+      background: #eff6ff;
+      border: 1.5px dashed var(--accent);
+      color: var(--primary);
+    }
+    .qf-pick-main {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .qf-pick-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .qf-pick-item.is-custom-add .qf-pick-title {
+      color: var(--primary);
+    }
+    .qf-pick-meta {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .qf-code-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #e8f1f8;
+      color: var(--primary);
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+    .qf-rec-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #16a34a;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .qf-count-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+      flex-shrink: 0;
+    }
+    .qf-count-pill.has-items {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .qf-empty-msg {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      padding: 16px 10px;
+      background: #f8fafc;
+      border-radius: 10px;
+      border: 1px dashed #cbd5e1;
+    }
+    .qf-step-footer {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .qf-val-code-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .qf-val-code-bar button {
+      background: #ffffff;
+      border: 1px solid #93c5fd;
+      color: var(--primary);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qf-photo-preview {
+      max-height: 140px;
+    }
+
     /* Ícones vetoriais minimalistas (linha limpa) */
     .ui-ico {
       width: 1.15em;
@@ -1940,11 +2288,11 @@
     </div>
   </div>
 
-  <!-- Modal Foto Rápida — Nova Constatação -->
+  <!-- Modal Foto Rápida — Assistente em 4 Passos (Equipamento -> Anomalia -> Ação -> Validação) -->
   <div id="quickPhotoModal" role="dialog" aria-modal="true" aria-label="Foto Rápida — Nova Constatação" onclick="if(event.target.id==='quickPhotoModal') closeQuickPhotoModal();">
     <div class="qf-modal-card" onclick="event.stopPropagation()">
       <div class="qf-header">
-        <h3 class="qf-title"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h2.2l1.2-2h5.2l1.2 2H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8z"></path><circle cx="12" cy="12.5" r="3.2"></circle></svg><span>Foto Rápida — Nova Constatação</span></h3>
+        <h3 class="qf-title" id="qfModalTitle"><svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h2.2l1.2-2h5.2l1.2 2H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8z"></path><circle cx="12" cy="12.5" r="3.2"></circle></svg><span id="qfModalTitleText">Foto Rápida — Equipamento</span></h3>
         <div class="qf-header-actions">
           <button
             type="button"
@@ -1960,68 +2308,202 @@
         </div>
       </div>
 
-      <div class="qf-photo-wrap">
-        <img id="qfPhotoPreview" class="qf-photo-preview" src="" alt="Fotografia capturada" />
+      <!-- Barra de Passos -->
+      <div class="qf-steps-bar" id="qfStepsBar">
+        <button type="button" class="qf-step-pill active" id="qfStepPill1" onclick="qfGoToStep(1)">1. Equip.</button>
+        <button type="button" class="qf-step-pill" id="qfStepPill2" onclick="qfGoToStep(2)">2. Anomalia</button>
+        <button type="button" class="qf-step-pill" id="qfStepPill3" onclick="qfGoToStep(3)">3. Ação</button>
+        <button type="button" class="qf-step-pill" id="qfStepPill4" onclick="qfGoToStep(4)">4. Validar</button>
       </div>
 
-      <div class="qf-field-group">
-        <label class="qf-field-lbl" for="qfEquipamento">1. Equipamento</label>
-        <div class="qf-input-row">
-          <input
-            type="text"
-            id="qfEquipamento"
-            placeholder="Ex: Unidade de Tratamento de Ar (UTA 1)"
-            onkeydown="if(event.key==='Enter'){ event.preventDefault(); document.getElementById('qfAnomalia').focus(); }"
-          />
+      <!-- PASSO 1: EQUIPAMENTO -->
+      <div class="qf-step-pane active" id="qfStep1">
+        <div class="qf-mini-context">
+          <img id="qfMiniThumb1" class="qf-mini-thumb" src="" alt="Foto" />
+          <div class="qf-mini-info">
+            <div class="qf-mini-line"><strong>1. Escolhe o Equipamento</strong></div>
+            <div class="qf-mini-sub" id="qfCatalogStatusSub">Mais frequentes em cima · pesquisa por nome, sigla (UTA, QGBT, VRV…) ou código</div>
+          </div>
+        </div>
+
+        <div class="qf-search-row">
+          <div class="qf-search-box">
+            <input
+              type="text"
+              id="qfEqSearch"
+              placeholder="Pesquisar equipamento (ex: UTA, QGBT, Extintor, F11)..."
+              autocomplete="off"
+              oninput="renderQfEquipamentosList()"
+              onkeydown="if(event.key==='Enter'){ event.preventDefault(); qfConfirmEqFromSearch(); }"
+            />
+            <button type="button" class="qf-search-clear" id="qfEqSearchClear" onclick="qfClearSearch('qfEqSearch', renderQfEquipamentosList)" aria-label="Limpar pesquisa">✕</button>
+          </div>
           <button
             type="button"
             class="qf-mic-btn"
             title="Ditar equipamento"
             aria-label="Ditar equipamento"
-            onclick="toggleQuickPhotoDictation('qfEquipamento', this)"><svg class="ui-ico ui-ico-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path><path d="M9 21h6"></path></svg></button>
+            onclick="toggleQuickPhotoDictation('qfEqSearch', this)"><svg class="ui-ico ui-ico-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path><path d="M9 21h6"></path></svg></button>
+        </div>
+
+        <div class="qf-cat-chips" id="qfEqCatChips"></div>
+
+        <div class="qf-list-wrap" id="qfEqList"></div>
+
+        <div class="qf-step-footer">
+          <button type="button" class="btn btn-outline" onclick="closeQuickPhotoModal()">Cancelar</button>
+          <button type="button" class="btn btn-blue" onclick="qfSkipToValidation()">Escrever na Validação</button>
         </div>
       </div>
 
-      <div class="qf-field-group">
-        <label class="qf-field-lbl" for="qfAnomalia">2. Anomalia</label>
-        <div class="qf-input-row">
-          <textarea id="qfAnomalia" rows="3" placeholder="Descreve a anomalia detetada..."></textarea>
+      <!-- PASSO 2: ANOMALIA -->
+      <div class="qf-step-pane" id="qfStep2">
+        <div class="qf-mini-context">
+          <img id="qfMiniThumb2" class="qf-mini-thumb" src="" alt="Foto" />
+          <div class="qf-mini-info">
+            <div class="qf-mini-line"><strong id="qfCtxEq2">Equipamento</strong></div>
+            <div class="qf-mini-sub">2. Seleciona a anomalia ou escreve/dita uma nova</div>
+          </div>
+        </div>
+
+        <div class="qf-search-row">
+          <div class="qf-search-box">
+            <input
+              type="text"
+              id="qfAnomSearch"
+              placeholder="Pesquisar ou escrever nova anomalia..."
+              autocomplete="off"
+              oninput="renderQfAnomaliasList()"
+              onkeydown="if(event.key==='Enter'){ event.preventDefault(); qfConfirmAnomFromSearch(); }"
+            />
+            <button type="button" class="qf-search-clear" id="qfAnomSearchClear" onclick="qfClearSearch('qfAnomSearch', renderQfAnomaliasList)" aria-label="Limpar pesquisa">✕</button>
+          </div>
           <button
             type="button"
             class="qf-mic-btn"
             title="Ditar anomalia"
             aria-label="Ditar anomalia"
-            onclick="toggleQuickPhotoDictation('qfAnomalia', this)"><svg class="ui-ico ui-ico-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path><path d="M9 21h6"></path></svg></button>
+            onclick="toggleQuickPhotoDictation('qfAnomSearch', this)"><svg class="ui-ico ui-ico-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path><path d="M9 21h6"></path></svg></button>
+        </div>
+
+        <div class="qf-list-wrap" id="qfAnomList"></div>
+
+        <div class="qf-step-footer">
+          <button type="button" class="btn btn-outline" onclick="qfGoToStep(1)">← Equipamento</button>
+          <button type="button" class="btn btn-blue" onclick="qfConfirmAnomFromSearch(true)">Avançar →</button>
         </div>
       </div>
 
-      <div class="qf-field-group">
-        <label class="qf-field-lbl" for="qfAcao">3. Ação</label>
-        <div class="qf-input-row">
-          <textarea id="qfAcao" rows="3" placeholder="Descreve a ação recomendada..."></textarea>
+      <!-- PASSO 3: AÇÃO -->
+      <div class="qf-step-pane" id="qfStep3">
+        <div class="qf-mini-context">
+          <img id="qfMiniThumb3" class="qf-mini-thumb" src="" alt="Foto" />
+          <div class="qf-mini-info">
+            <div class="qf-mini-line"><strong id="qfCtxEq3">Equipamento</strong></div>
+            <div class="qf-mini-sub" id="qfCtxAnom3">Anomalia selecionada</div>
+          </div>
+        </div>
+
+        <div class="qf-search-row">
+          <div class="qf-search-box">
+            <input
+              type="text"
+              id="qfAcaoSearch"
+              placeholder="Pesquisar ou escrever nova ação..."
+              autocomplete="off"
+              oninput="renderQfAcoesList()"
+              onkeydown="if(event.key==='Enter'){ event.preventDefault(); qfConfirmAcaoFromSearch(); }"
+            />
+            <button type="button" class="qf-search-clear" id="qfAcaoSearchClear" onclick="qfClearSearch('qfAcaoSearch', renderQfAcoesList)" aria-label="Limpar pesquisa">✕</button>
+          </div>
           <button
             type="button"
             class="qf-mic-btn"
             title="Ditar ação"
             aria-label="Ditar ação"
-            onclick="toggleQuickPhotoDictation('qfAcao', this)"><svg class="ui-ico ui-ico-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path><path d="M9 21h6"></path></svg></button>
+            onclick="toggleQuickPhotoDictation('qfAcaoSearch', this)"><svg class="ui-ico ui-ico-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path><path d="M9 21h6"></path></svg></button>
+        </div>
+
+        <div class="qf-list-wrap" id="qfAcaoList"></div>
+
+        <div class="qf-step-footer">
+          <button type="button" class="btn btn-outline" onclick="qfGoToStep(2)">← Anomalia</button>
+          <button type="button" class="btn btn-blue" onclick="qfConfirmAcaoFromSearch(true)">Ir para Validação →</button>
         </div>
       </div>
 
-      <div class="qf-field-group">
-        <label class="qf-field-lbl" for="qfEstado">4. Estado</label>
-        <select id="qfEstado">
-          <option value="Novo" selected>Novo</option>
-          <option value="Mantém-se">Mantém-se</option>
-          <option value="Informativo">Informativo</option>
-          <option value="Em curso">Em curso</option>
-          <option value="Resolvido">Resolvido</option>
-        </select>
-      </div>
+      <!-- PASSO 4: CAIXA DE VALIDAÇÃO DA FOTO RÁPIDA -->
+      <div class="qf-step-pane" id="qfStep4">
+        <div class="qf-step-scroll">
+          <div class="qf-photo-wrap">
+            <img id="qfPhotoPreview" class="qf-photo-preview" src="" alt="Fotografia capturada" />
+          </div>
 
-      <div class="qf-actions">
-        <button type="button" class="btn btn-outline" onclick="closeQuickPhotoModal()">Cancelar</button>
-        <button type="button" class="btn btn-green" onclick="saveQuickPhotoEntry()">Adicionar ao Anexo A</button>
+          <div class="qf-val-code-bar" id="qfValCodeBar" style="display:none;">
+            <span id="qfValCodeText">Código: —</span>
+            <button type="button" onclick="qfGoToStep(1)">Alterar catálogo</button>
+          </div>
+
+          <div class="qf-field-group">
+            <label class="qf-field-lbl" for="qfEquipamento">1. Equipamento</label>
+            <div class="qf-input-row">
+              <input
+                type="text"
+                id="qfEquipamento"
+                placeholder="Ex: Unidade de Tratamento de Ar (UTA 1)"
+                onkeydown="if(event.key==='Enter'){ event.preventDefault(); document.getElementById('qfAnomalia').focus(); }"
+              />
+              <button
+                type="button"
+                class="qf-mic-btn"
+                title="Ditar equipamento"
+                aria-label="Ditar equipamento"
+                onclick="toggleQuickPhotoDictation('qfEquipamento', this)"><svg class="ui-ico ui-ico-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path><path d="M9 21h6"></path></svg></button>
+            </div>
+          </div>
+
+          <div class="qf-field-group">
+            <label class="qf-field-lbl" for="qfAnomalia">2. Anomalia</label>
+            <div class="qf-input-row">
+              <textarea id="qfAnomalia" rows="3" placeholder="Descreve a anomalia detetada..."></textarea>
+              <button
+                type="button"
+                class="qf-mic-btn"
+                title="Ditar anomalia"
+                aria-label="Ditar anomalia"
+                onclick="toggleQuickPhotoDictation('qfAnomalia', this)"><svg class="ui-ico ui-ico-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path><path d="M9 21h6"></path></svg></button>
+            </div>
+          </div>
+
+          <div class="qf-field-group">
+            <label class="qf-field-lbl" for="qfAcao">3. Ação</label>
+            <div class="qf-input-row">
+              <textarea id="qfAcao" rows="3" placeholder="Descreve a ação recomendada..."></textarea>
+              <button
+                type="button"
+                class="qf-mic-btn"
+                title="Ditar ação"
+                aria-label="Ditar ação"
+                onclick="toggleQuickPhotoDictation('qfAcao', this)"><svg class="ui-ico ui-ico-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path><path d="M9 21h6"></path></svg></button>
+            </div>
+          </div>
+
+          <div class="qf-field-group" style="margin-bottom:4px;">
+            <label class="qf-field-lbl" for="qfEstado">4. Estado</label>
+            <select id="qfEstado">
+              <option value="Novo" selected>Novo</option>
+              <option value="Mantém-se">Mantém-se</option>
+              <option value="Informativo">Informativo</option>
+              <option value="Em curso">Em curso</option>
+              <option value="Resolvido">Resolvido</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="qf-step-footer">
+          <button type="button" class="btn btn-outline" onclick="qfGoToStep(3)">← Voltar</button>
+          <button type="button" class="btn btn-green" onclick="saveQuickPhotoEntry()">Adicionar ao Anexo A</button>
+        </div>
       </div>
     </div>
   </div>
@@ -3150,6 +3632,8 @@
       const obj = Object.assign({
         id: generateRowId(),
         eq: '',
+        eqBase: '',
+        codEquipamento: '',
         anomalia: '',
         acao: '',
         foto: '',
@@ -3199,6 +3683,8 @@
           return {
             id: r.id,
             eq: r.eq || '',
+            eqBase: r.eqBase || '',
+            codEquipamento: r.codEquipamento || '',
             anomalia: r.anomalia || '',
             acao: r.acao || '',
             foto: r.foto || '',
@@ -3512,6 +3998,7 @@
       if (dateEl) dateEl.value = getTodayLocalDateStr();
       userEditedDateThisSession = false;
 
+      initCatalogoAnomaliasFromSource();
       resetSelectedStoreUI();
       setSyncButtonState(getGhToken() ? 'pending' : 'offline');
 
@@ -3617,6 +4104,12 @@
       await restorePersistedRonda();
       updateRondaCounter();
       renderActiveInstallationsBar();
+
+      window.LMSI_CATALOGO_B64 = null;
+      window.LMSI_CATALOGO = null;
+      loadScriptAsync(`catalogo_anomalias.js?t=${Date.now()}`, () => {
+        initCatalogoAnomaliasFromSource();
+      });
 
       loadScriptAsync(`dados_lmsi_${slug}.js?t=${Date.now()}`, () => {
         loadScriptAsync(`fotos_ronda_${slug}.js?t=${Date.now()}`, async () => {
@@ -5123,11 +5616,442 @@
       e.target.value = '';
     }
 
+    /* =========================================================================
+       CATÁLOGO DE EQUIPAMENTOS, ANOMALIAS E AÇÕES (APENAS NA FOTO RÁPIDA)
+       Carrega de catalogo_anomalias.js (Excel) com cache local e fallback base
+       ========================================================================= */
+    const CATALOGO_CACHE_KEY = 'lmsi_catalogo_anomalias_cache_v1';
+    const CATALOGO_USO_KEY = 'lmsi_catalogo_uso_freq_v1';
+
+    const DEFAULT_CATALOGO_FALLBACK = {"equipamentos":[{"codFam":"F01","familia":"Edifício","sub":"00","cod":"F01.00","eq":"Empresas Externas"},{"codFam":"F01","familia":"Edifício","sub":"01","cod":"F01.01","eq":"Pavimento"},{"codFam":"F01","familia":"Edifício","sub":"02","cod":"F01.02","eq":"Pavimento Sobreelevado"},{"codFam":"F01","familia":"Edifício","sub":"03","cod":"F01.03","eq":"Calçada"},{"codFam":"F01","familia":"Edifício","sub":"05","cod":"F01.05","eq":"Alçapões"},{"codFam":"F01","familia":"Edifício","sub":"11","cod":"F01.11","eq":"Tecto"},{"codFam":"F01","familia":"Edifício","sub":"12","cod":"F01.12","eq":"Tecto Falso"},{"codFam":"F01","familia":"Edifício","sub":"20","cod":"F01.20","eq":"Toldos"},{"codFam":"F01","familia":"Edifício","sub":"21","cod":"F01.21","eq":"Parede"},{"codFam":"F01","familia":"Edifício","sub":"22","cod":"F01.22","eq":"Fachada"},{"codFam":"F01","familia":"Edifício","sub":"24","cod":"F01.24","eq":"Equipamentos de Fraldário"},{"codFam":"F01","familia":"Edifício","sub":"25","cod":"F01.25","eq":"Corrimões"},{"codFam":"F01","familia":"Edifício","sub":"26","cod":"F01.26","eq":"Sinalética"},{"codFam":"F01","familia":"Edifício","sub":"31","cod":"F01.31","eq":"Cobertura-Plana"},{"codFam":"F01","familia":"Edifício","sub":"32","cod":"F01.32","eq":"Telhado"},{"codFam":"F01","familia":"Edifício","sub":"33","cod":"F01.33","eq":"Clarabóia"},{"codFam":"F01","familia":"Edifício","sub":"34","cod":"F01.34","eq":"Tela de Impermeabilização"},{"codFam":"F01","familia":"Edifício","sub":"41","cod":"F01.41","eq":"Janela"},{"codFam":"F01","familia":"Edifício","sub":"42","cod":"F01.42","eq":"Caixilharia"},{"codFam":"F01","familia":"Edifício","sub":"43","cod":"F01.43","eq":"Estore"},{"codFam":"F01","familia":"Edifício","sub":"51","cod":"F01.51","eq":"Portas de Aluminio"},{"codFam":"F01","familia":"Edifício","sub":"52","cod":"F01.52","eq":"Portas Manuais"},{"codFam":"F01","familia":"Edifício","sub":"61","cod":"F01.61","eq":"Mobiliário"},{"codFam":"F01","familia":"Edifício","sub":"62","cod":"F01.62","eq":"Divisória Amovível"},{"codFam":"F01","familia":"Edifício","sub":"71","cod":"F01.71","eq":"Floreira"},{"codFam":"F01","familia":"Edifício","sub":"72","cod":"F01.72","eq":"Escada"},{"codFam":"F01","familia":"Edifício","sub":"73","cod":"F01.73","eq":"Mastro de Bandeiras"},{"codFam":"F01","familia":"Edifício","sub":"74","cod":"F01.74","eq":"Jardim"},{"codFam":"F01","familia":"Edifício","sub":"81","cod":"F01.81","eq":"Pólos Técnicos"},{"codFam":"F02","familia":"Equipamentos Eléctricos de Média Tensão","sub":"01","cod":"F02.01","eq":"Posto de Seccionamento"},{"codFam":"F02","familia":"Equipamentos Eléctricos de Média Tensão","sub":"02","cod":"F02.02","eq":"Posto de Transformação"},{"codFam":"F02","familia":"Equipamentos Eléctricos de Média Tensão","sub":"03","cod":"F02.03","eq":"Área Técnica MT"},{"codFam":"F03","familia":"Equipamentos Eléctricos de Baixa Tensão","sub":"01","cod":"F03.01","eq":"Quadro Geral de Baixa Tensão"},{"codFam":"F03","familia":"Equipamentos Eléctricos de Baixa Tensão","sub":"02","cod":"F03.02","eq":"Quadros Eléctricos"},{"codFam":"F03","familia":"Equipamentos Eléctricos de Baixa Tensão","sub":"03","cod":"F03.03","eq":"Baterias de Condensadores"},{"codFam":"F03","familia":"Equipamentos Eléctricos de Baixa Tensão","sub":"04","cod":"F03.04","eq":"Variadores de Frequência"},{"codFam":"F03","familia":"Equipamentos Eléctricos de Baixa Tensão","sub":"05","cod":"F03.05","eq":"Cabos e Caminhos de Cabos"},{"codFam":"F03","familia":"Equipamentos Eléctricos de Baixa Tensão","sub":"06","cod":"F03.06","eq":"Tomadas e Mecanismos"},{"codFam":"F03","familia":"Equipamentos Eléctricos de Baixa Tensão","sub":"07","cod":"F03.07","eq":"Caixas de Pavimento"},{"codFam":"F03","familia":"Equipamentos Eléctricos de Baixa Tensão","sub":"08","cod":"F03.08","eq":"Rectificadores de Corrente"},{"codFam":"F03","familia":"Equipamentos Eléctricos de Baixa Tensão","sub":"09","cod":"F03.09","eq":"Filtros de Harmónicas"},{"codFam":"F03","familia":"Equipamentos Eléctricos de Baixa Tensão","sub":"10","cod":"F03.10","eq":"Automátic Transfer Switch (ATS)"},{"codFam":"F03","familia":"Equipamentos Eléctricos de Baixa Tensão","sub":"11","cod":"F03.11","eq":"Alarme WC Deficientes"},{"codFam":"F03","familia":"Equipamentos Eléctricos de Baixa Tensão","sub":"12","cod":"F03.12","eq":"Botoneira de Corte Energia"},{"codFam":"F03","familia":"Equipamentos Eléctricos de Baixa Tensão","sub":"13","cod":"F03.13","eq":"Carregadores Veículos Elétricos"},{"codFam":"F03","familia":"Equipamentos Eléctricos de Baixa Tensão","sub":"14","cod":"F03.14","eq":"Sistema Paineis Fotovoltaicos"},{"codFam":"F03","familia":"Equipamentos Eléctricos de Baixa Tensão","sub":"15","cod":"F03.15","eq":"Transformadores de Isolamento"},{"codFam":"F04","familia":"Iluminação","sub":"00","cod":"F04.00","eq":"Iluminação Normal"},{"codFam":"F04","familia":"Iluminação","sub":"01","cod":"F04.01","eq":"Aparelhos de Iluminação"},{"codFam":"F04","familia":"Iluminação","sub":"02","cod":"F04.02","eq":"Aparelhos de Iluminação Exterior"},{"codFam":"F04","familia":"Iluminação","sub":"03","cod":"F04.03","eq":"Iluminação de Emergência"},{"codFam":"F04","familia":"Iluminação","sub":"04","cod":"F04.04","eq":"Anúncios Luminosos"},{"codFam":"F04","familia":"Iluminação","sub":"05","cod":"F04.05","eq":"Lanternas de Emergência"},{"codFam":"F04","familia":"Iluminação","sub":"06","cod":"F04.06","eq":"Sistemas de Fibra Óptica"},{"codFam":"F04","familia":"Iluminação","sub":"07","cod":"F04.07","eq":"Iluminação de Via"},{"codFam":"F04","familia":"Iluminação","sub":"08","cod":"F04.08","eq":"Iluminação de Portagem"},{"codFam":"F04","familia":"Iluminação","sub":"11","cod":"F04.11","eq":"Lâmpadas"},{"codFam":"F05","familia":"Rede de Terras e Pára-Raios","sub":"01","cod":"F05.01","eq":"Rede de Terra"},{"codFam":"F05","familia":"Rede de Terras e Pára-Raios","sub":"02","cod":"F05.02","eq":"Sistema de Proteção contra Descargas Atmosféricas (SPDA)"},{"codFam":"F06","familia":"Grupos Electrogéneos","sub":"01","cod":"F06.01","eq":"Diesel"},{"codFam":"F06","familia":"Grupos Electrogéneos","sub":"02","cod":"F06.02","eq":"Gás"},{"codFam":"F07","familia":"Sistemas Ininterruptos de Alimentação (UPS)","sub":"01","cod":"F07.01","eq":"Estáticos"},{"codFam":"F07","familia":"Sistemas Ininterruptos de Alimentação (UPS)","sub":"02","cod":"F07.02","eq":"Dinâmicos"},{"codFam":"F07","familia":"Sistemas Ininterruptos de Alimentação (UPS)","sub":"03","cod":"F07.03","eq":"Bancos de Baterias"},{"codFam":"F08","familia":"Equipamentos de Comunicações","sub":"01","cod":"F08.01","eq":"Som"},{"codFam":"F08","familia":"Equipamentos de Comunicações","sub":"02","cod":"F08.02","eq":"Telefónicos"},{"codFam":"F08","familia":"Equipamentos de Comunicações","sub":"03","cod":"F08.03","eq":"Intercomunicadores"},{"codFam":"F08","familia":"Equipamentos de Comunicações","sub":"04","cod":"F08.04","eq":"Rádio e TV"},{"codFam":"F08","familia":"Equipamentos de Comunicações","sub":"05","cod":"F08.05","eq":"Rede de Voz e Dados"},{"codFam":"F09","familia":"Gestão Técnica Centralizada","sub":"01","cod":"F09.01","eq":"Sistema de Monitorização e Controlo"},{"codFam":"F09","familia":"Gestão Técnica Centralizada","sub":"02","cod":"F09.02","eq":"Quadros da Gestão Técnica"},{"codFam":"F10","familia":"Produção de Energia Térmica","sub":"01","cod":"F10.01","eq":"Geradores de Água Fria / Bombas de Calor"},{"codFam":"F10","familia":"Produção de Energia Térmica","sub":"02","cod":"F10.02","eq":"Geradores de Água Quente"},{"codFam":"F10","familia":"Produção de Energia Térmica","sub":"03","cod":"F10.03","eq":"Bombas de Calor (anular)"},{"codFam":"F10","familia":"Produção de Energia Térmica","sub":"04","cod":"F10.04","eq":"Recuperação de Calor"},{"codFam":"F10","familia":"Produção de Energia Térmica","sub":"05","cod":"F10.05","eq":"Sistemas de Arrefecimento Auxiliar"},{"codFam":"F10","familia":"Produção de Energia Térmica","sub":"06","cod":"F10.06","eq":"Sistemas de Acumulação de Energia"},{"codFam":"F11","familia":"Sistemas de Tratamento de Ar","sub":"01","cod":"F11.01","eq":"Unidades de Tratamento de Ar"},{"codFam":"F11","familia":"Sistemas de Tratamento de Ar","sub":"02","cod":"F11.02","eq":"Unidades de Ar Novo"},{"codFam":"F11","familia":"Sistemas de Tratamento de Ar","sub":"03","cod":"F11.03","eq":"Unidades de Expansão Directa"},{"codFam":"F11","familia":"Sistemas de Tratamento de Ar","sub":"04","cod":"F11.04","eq":"Ventiloconvectores"},{"codFam":"F11","familia":"Sistemas de Tratamento de Ar","sub":"05","cod":"F11.05","eq":"Unidades de Indução"},{"codFam":"F11","familia":"Sistemas de Tratamento de Ar","sub":"06","cod":"F11.06","eq":"Módulos de Caudal Constante"},{"codFam":"F11","familia":"Sistemas de Tratamento de Ar","sub":"07","cod":"F11.07","eq":"Módulos de Variação de Caudal"},{"codFam":"F11","familia":"Sistemas de Tratamento de Ar","sub":"08","cod":"F11.08","eq":"Unidades Terminais de Ventilação"},{"codFam":"F11","familia":"Sistemas de Tratamento de Ar","sub":"09","cod":"F11.09","eq":"Convectores de Pavimento"},{"codFam":"F11","familia":"Sistemas de Tratamento de Ar","sub":"10","cod":"F11.10","eq":"Cortinas de Ar"},{"codFam":"F11","familia":"Sistemas de Tratamento de Ar","sub":"11","cod":"F11.11","eq":"Humidificadores"},{"codFam":"F11","familia":"Sistemas de Tratamento de Ar","sub":"12","cod":"F11.12","eq":"Vigas Geladas"},{"codFam":"F11","familia":"Sistemas de Tratamento de Ar","sub":"13","cod":"F11.13","eq":"Tectos Arrefecidos"},{"codFam":"F11","familia":"Sistemas de Tratamento de Ar","sub":"14","cod":"F11.14","eq":"Sistemas de Filtragem"},{"codFam":"F11","familia":"Sistemas de Tratamento de Ar","sub":"15","cod":"F11.15","eq":"Ventiladores"},{"codFam":"F11","familia":"Sistemas de Tratamento de Ar","sub":"16","cod":"F11.16","eq":"Radiadores"},{"codFam":"F11","familia":"Sistemas de Tratamento de Ar","sub":"17","cod":"F11.17","eq":"Pavimento Radiante"},{"codFam":"F11","familia":"Sistemas de Tratamento de Ar","sub":"18","cod":"F11.18","eq":"Tectos Ventilados"},{"codFam":"F12","familia":"Rede de Distribuição de Ar","sub":"01","cod":"F12.01","eq":"Condutas e Acessórios"},{"codFam":"F12","familia":"Rede de Distribuição de Ar","sub":"02","cod":"F12.02","eq":"Registos de Regulação de Caudal"},{"codFam":"F12","familia":"Rede de Distribuição de Ar","sub":"03","cod":"F12.03","eq":"Grelhas e Difusores"},{"codFam":"F12","familia":"Rede de Distribuição de Ar","sub":"04","cod":"F12.04","eq":"Injectores de Ar"},{"codFam":"F12","familia":"Rede de Distribuição de Ar","sub":"05","cod":"F12.05","eq":"Condutas de Exaustão de Cozinhas"},{"codFam":"F12","familia":"Rede de Distribuição de Ar","sub":"06","cod":"F12.06","eq":"Clarabóias de Desenfumagem"},{"codFam":"F12","familia":"Rede de Distribuição de Ar","sub":"07","cod":"F12.07","eq":"Plenos de Desenfumagem"},{"codFam":"F12","familia":"Rede de Distribuição de Ar","sub":"08","cod":"F12.08","eq":"Grelhas de Sobrepressão"},{"codFam":"F13","familia":"Rede de Distribuição de Água","sub":"01","cod":"F13.01","eq":"Tubagens e Acessórios"},{"codFam":"F13","familia":"Rede de Distribuição de Água","sub":"02","cod":"F13.02","eq":"Reservatórios de Água"},{"codFam":"F13","familia":"Rede de Distribuição de Água","sub":"03","cod":"F13.03","eq":"Depósitos de Água"},{"codFam":"F13","familia":"Rede de Distribuição de Água","sub":"04","cod":"F13.04","eq":"Vasos de Expansão"},{"codFam":"F13","familia":"Rede de Distribuição de Água","sub":"05","cod":"F13.05","eq":"Filtros de Água"},{"codFam":"F13","familia":"Rede de Distribuição de Água","sub":"06","cod":"F13.06","eq":"Separador de Partículas"},{"codFam":"F13","familia":"Rede de Distribuição de Água","sub":"07","cod":"F13.07","eq":"Permutadores de Calor"},{"codFam":"F13","familia":"Rede de Distribuição de Água","sub":"08","cod":"F13.08","eq":"Válvulas"},{"codFam":"F13","familia":"Rede de Distribuição de Água","sub":"09","cod":"F13.09","eq":"Purgadores"},{"codFam":"F13","familia":"Rede de Distribuição de Água","sub":"10","cod":"F13.10","eq":"Separadores de Ar"},{"codFam":"F13","familia":"Rede de Distribuição de Água","sub":"11","cod":"F13.11","eq":"Máquina de Água de Rede"},{"codFam":"F14","familia":"Sistema de Tratamento de Águas","sub":"01","cod":"F14.01","eq":"Doseamento de Produtos Químicos"},{"codFam":"F14","familia":"Sistema de Tratamento de Águas","sub":"02","cod":"F14.02","eq":"Descalcificação"},{"codFam":"F14","familia":"Sistema de Tratamento de Águas","sub":"03","cod":"F14.03","eq":"Osmose Inversa"},{"codFam":"F14","familia":"Sistema de Tratamento de Águas","sub":"04","cod":"F14.04","eq":"Filtros"},{"codFam":"F14","familia":"Sistema de Tratamento de Águas","sub":"05","cod":"F14.05","eq":"Análise química e bacteriológica da água"},{"codFam":"F14","familia":"Sistema de Tratamento de Águas","sub":"06","cod":"F14.06","eq":"Dióxido de Cloro"},{"codFam":"F15","familia":"Bombas e Grupos de Pressurização","sub":"01","cod":"F15.01","eq":"Grupos de Bombagem de Incêndios"},{"codFam":"F15","familia":"Bombas e Grupos de Pressurização","sub":"02","cod":"F15.02","eq":"Grupos de Bombagem de Água de AVAC"},{"codFam":"F15","familia":"Bombas e Grupos de Pressurização","sub":"03","cod":"F15.03","eq":"Grupos de Pressurização de Fontes"},{"codFam":"F15","familia":"Bombas e Grupos de Pressurização","sub":"04","cod":"F15.04","eq":"Bombas de Águas Negras e Residuais"},{"codFam":"F15","familia":"Bombas e Grupos de Pressurização","sub":"05","cod":"F15.05","eq":"Grupos de Pressurização de Gasóleo"},{"codFam":"F15","familia":"Bombas e Grupos de Pressurização","sub":"06","cod":"F15.06","eq":"Central Hidropessora de Água Potável"},{"codFam":"F15","familia":"Bombas e Grupos de Pressurização","sub":"07","cod":"F15.07","eq":"Bombas de Captação de Águas"},{"codFam":"F15","familia":"Bombas e Grupos de Pressurização","sub":"08","cod":"F15.08","eq":"Bombas Trituradoras"},{"codFam":"F15","familia":"Bombas e Grupos de Pressurização","sub":"09","cod":"F15.09","eq":"Bombas de Águas Pluviais"},{"codFam":"F15","familia":"Bombas e Grupos de Pressurização","sub":"10","cod":"F15.10","eq":"Bombas de Rotor Húmido"},{"codFam":"F16","familia":"Segurança - Electrónica","sub":"01","cod":"F16.01","eq":"Detecção de Incêndios"},{"codFam":"F16","familia":"Segurança - Electrónica","sub":"02","cod":"F16.02","eq":"Detecção de Gases Combustíveis"},{"codFam":"F16","familia":"Segurança - Electrónica","sub":"03","cod":"F16.03","eq":"Sistema de CCTV"},{"codFam":"F16","familia":"Segurança - Electrónica","sub":"04","cod":"F16.04","eq":"Controlo de Acessos"},{"codFam":"F16","familia":"Segurança - Electrónica","sub":"05","cod":"F16.05","eq":"Detecção de Intrusão"},{"codFam":"F16","familia":"Segurança - Electrónica","sub":"06","cod":"F16.06","eq":"Detecção de Inundação"},{"codFam":"F16","familia":"Segurança - Electrónica","sub":"07","cod":"F16.07","eq":"Deteção de CO"},{"codFam":"F17","familia":"Segurança - Extinção","sub":"01","cod":"F17.01","eq":"Extinção Portátil"},{"codFam":"F17","familia":"Segurança - Extinção","sub":"02","cod":"F17.02","eq":"Extinção Automática Fixa"},{"codFam":"F17","familia":"Segurança - Extinção","sub":"03","cod":"F17.03","eq":"Colunas Secas"},{"codFam":"F17","familia":"Segurança - Extinção","sub":"04","cod":"F17.04","eq":"Carretéis"},{"codFam":"F17","familia":"Segurança - Extinção","sub":"05","cod":"F17.05","eq":"Bocas de Incêndio"},{"codFam":"F17","familia":"Segurança - Extinção","sub":"06","cod":"F17.06","eq":"Bocas Siamesas"},{"codFam":"F17","familia":"Segurança - Extinção","sub":"07","cod":"F17.07","eq":"Rede de Sprinklers"},{"codFam":"F17","familia":"Segurança - Extinção","sub":"08","cod":"F17.08","eq":"Rede de Água de Incêndios"},{"codFam":"F17","familia":"Segurança - Extinção","sub":"09","cod":"F17.09","eq":"Baldes de Areia"},{"codFam":"F17","familia":"Segurança - Extinção","sub":"10","cod":"F17.10","eq":"Reservatório de Água de Incêndios"},{"codFam":"F17","familia":"Segurança - Extinção","sub":"11","cod":"F17.11","eq":"Hidrantes Exteriores"},{"codFam":"F18","familia":"Segurança - Compartimentação","sub":"01","cod":"F18.01","eq":"Portas Corta-Fogo"},{"codFam":"F18","familia":"Segurança - Compartimentação","sub":"02","cod":"F18.02","eq":"Portões Corta-Fogo"},{"codFam":"F18","familia":"Segurança - Compartimentação","sub":"03","cod":"F18.03","eq":"Registos"},{"codFam":"F18","familia":"Segurança - Compartimentação","sub":"04","cod":"F18.04","eq":"Selagem Corta-Fogo"},{"codFam":"F18","familia":"Segurança - Compartimentação","sub":"05","cod":"F18.05","eq":"Cortinas de Água"},{"codFam":"F18","familia":"Segurança - Compartimentação","sub":"06","cod":"F18.06","eq":"Sinalética de Emergência"},{"codFam":"F18","familia":"Segurança - Compartimentação","sub":"07","cod":"F18.07","eq":"Grelhas Intumescentes"},{"codFam":"F18","familia":"Segurança - Compartimentação","sub":"08","cod":"F18.08","eq":"Cortinas Para-Fumos"},{"codFam":"F19","familia":"Equipamentos Electromecânicos de Transporte","sub":"01","cod":"F19.01","eq":"Elevadores"},{"codFam":"F19","familia":"Equipamentos Electromecânicos de Transporte","sub":"02","cod":"F19.02","eq":"Plataformas"},{"codFam":"F19","familia":"Equipamentos Electromecânicos de Transporte","sub":"03","cod":"F19.03","eq":"Escadas Rolantes"},{"codFam":"F19","familia":"Equipamentos Electromecânicos de Transporte","sub":"04","cod":"F19.04","eq":"Tapetes Rolantes"},{"codFam":"F19","familia":"Equipamentos Electromecânicos de Transporte","sub":"05","cod":"F19.05","eq":"Pontes Móveis"},{"codFam":"F19","familia":"Equipamentos Electromecânicos de Transporte","sub":"06","cod":"F19.06","eq":"Bailéu"},{"codFam":"F19","familia":"Equipamentos Electromecânicos de Transporte","sub":"07","cod":"F19.07","eq":"Guinchos"},{"codFam":"F20","familia":"Rede de Esgotos, Aguas Pluviais e Freáticas","sub":"01","cod":"F20.01","eq":"Rede de Esgotos e Caixas Colectoras"},{"codFam":"F20","familia":"Rede de Esgotos, Aguas Pluviais e Freáticas","sub":"02","cod":"F20.02","eq":"Caleiras, Ralos, Sumidouros e Algerozes"},{"codFam":"F20","familia":"Rede de Esgotos, Aguas Pluviais e Freáticas","sub":"03","cod":"F20.03","eq":"Câmaras de Recolha"},{"codFam":"F20","familia":"Rede de Esgotos, Aguas Pluviais e Freáticas","sub":"04","cod":"F20.04","eq":"Rede de Águas Pluviais e Caixas Colectoras"},{"codFam":"F20","familia":"Rede de Esgotos, Aguas Pluviais e Freáticas","sub":"05","cod":"F20.05","eq":"Caixas de Visita Rede Esgotos"},{"codFam":"F21","familia":"Instalações Sanitárias","sub":"-","cod":"F21","eq":"Instalações Sanitárias"},{"codFam":"F22","familia":"Equipamentos de Recolha e Tratamento de Resíduos","sub":"01","cod":"F22.01","eq":"Compactador Estacionário"},{"codFam":"F22","familia":"Equipamentos de Recolha e Tratamento de Resíduos","sub":"02","cod":"F22.02","eq":"Separador de Gorduras e Óleos Alimentares"},{"codFam":"F22","familia":"Equipamentos de Recolha e Tratamento de Resíduos","sub":"03","cod":"F22.03","eq":"Caixas Separadoras de Hidrocarbonetos"},{"codFam":"F22","familia":"Equipamentos de Recolha e Tratamento de Resíduos","sub":"04","cod":"F22.04","eq":"Kits Anti Derrames"},{"codFam":"F23","familia":"Portas e Portões Motorizados","sub":"01","cod":"F23.01","eq":"Portas Automáticas"},{"codFam":"F23","familia":"Portas e Portões Motorizados","sub":"02","cod":"F23.02","eq":"Portões Motorizados"},{"codFam":"F23","familia":"Portas e Portões Motorizados","sub":"03","cod":"F23.03","eq":"Barreiras de Acesso"},{"codFam":"F23","familia":"Portas e Portões Motorizados","sub":"04","cod":"F23.04","eq":"Portas de Acesso"},{"codFam":"F24","familia":"Combustíveis e Gases","sub":"01","cod":"F24.01","eq":"Depósitos"},{"codFam":"F24","familia":"Combustíveis e Gases","sub":"02","cod":"F24.02","eq":"Rede de Tubagens e Acessórios"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"01","cod":"F25.01","eq":"Fritadeiras"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"02","cod":"F25.02","eq":"Fornos"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"03","cod":"F25.03","eq":"Fogões"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"04","cod":"F25.04","eq":"Chapa Ardente"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"05","cod":"F25.05","eq":"Microondas"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"06","cod":"F25.06","eq":"Salamandras (Gratinador)"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"07","cod":"F25.07","eq":"Prensas"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"08","cod":"F25.08","eq":"Banho Maria"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"09","cod":"F25.09","eq":"Máquina de Lavar Loiça"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"10","cod":"F25.10","eq":"Máquina de Lavar Roupa"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"11","cod":"F25.11","eq":"Máquina de Café"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"12","cod":"F25.12","eq":"Moinho de Café"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"13","cod":"F25.13","eq":"Hottes"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"14","cod":"F25.14","eq":"Cubas"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"15","cod":"F25.15","eq":"Torneiras"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"16","cod":"F25.16","eq":"Passe-Quente"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"17","cod":"F25.17","eq":"Varinha Mágica"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"18","cod":"F25.18","eq":"Balanças"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"19","cod":"F25.19","eq":"Espremedor de Citrinos"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"20","cod":"F25.20","eq":"Fatiador"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"21","cod":"F25.21","eq":"Picadora"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"22","cod":"F25.22","eq":"Maçarico"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"23","cod":"F25.23","eq":"Mobiliário de Cozinha"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"24","cod":"F25.24","eq":"Doseadores"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"25","cod":"F25.25","eq":"Basculantes"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"26","cod":"F25.26","eq":"Túnel de Lavagem"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"27","cod":"F25.27","eq":"Esterilizador"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"28","cod":"F25.28","eq":"Marmita"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"29","cod":"F25.29","eq":"Laminador"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"30","cod":"F25.30","eq":"Batedeira"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"31","cod":"F25.31","eq":"Embaladora"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"32","cod":"F25.32","eq":"Máquina Dispensadora de Água"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"33","cod":"F25.33","eq":"Torradeira"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"34","cod":"F25.34","eq":"Tostadeira"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"35","cod":"F25.35","eq":"Sopeira"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"36","cod":"F25.36","eq":"Arrozeira"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"37","cod":"F25.37","eq":"Caldeirão Elétrico"},{"codFam":"F25","familia":"Equipamentos Industriais de Cozinha","sub":"38","cod":"F25.38","eq":"Insetocaptor"},{"codFam":"F26","familia":"Equipamentos de Medida","sub":"01","cod":"F26.01","eq":"Contadores"},{"codFam":"F26","familia":"Equipamentos de Medida","sub":"02","cod":"F26.02","eq":"Medidores"},{"codFam":"F26","familia":"Equipamentos de Medida","sub":"03","cod":"F26.03","eq":"Analisadores de Energia"},{"codFam":"F27","familia":"Higiene","sub":"01","cod":"F27.01","eq":"Sistema de Desinfestação"},{"codFam":"F27","familia":"Higiene","sub":"02","cod":"F27.02","eq":"Controlo de Odores"},{"codFam":"F27","familia":"Higiene","sub":"03","cod":"F27.03","eq":"Lava Solas"},{"codFam":"F28","familia":"Solar","sub":"01","cod":"F28.01","eq":"Instalação Fotovoltaica"},{"codFam":"F28","familia":"Solar","sub":"02","cod":"F28.02","eq":"Instalação Solar Térmica"},{"codFam":"F29","familia":"Piscinas","sub":"01","cod":"F29.01","eq":"Bomba de Calor"},{"codFam":"F29","familia":"Piscinas","sub":"02","cod":"F29.02","eq":"Grupo Electrobombas"},{"codFam":"F29","familia":"Piscinas","sub":"03","cod":"F29.03","eq":"Filtros"},{"codFam":"F29","familia":"Piscinas","sub":"04","cod":"F29.04","eq":"Depósito Regulador"},{"codFam":"F29","familia":"Piscinas","sub":"05","cod":"F29.05","eq":"Contador de Renovações"},{"codFam":"F29","familia":"Piscinas","sub":"06","cod":"F29.06","eq":"Equipamento de Doseamento"},{"codFam":"F29","familia":"Piscinas","sub":"07","cod":"F29.07","eq":"Tanque"},{"codFam":"F30","familia":"Equipamentos para Ginásio","sub":"01","cod":"F30.01","eq":"Sauna e Banhos de Vapor"},{"codFam":"F30","familia":"Equipamentos para Ginásio","sub":"02","cod":"F30.02","eq":"Máquinas de Fitness"},{"codFam":"F30","familia":"Equipamentos para Ginásio","sub":"03","cod":"F30.03","eq":"Máquinas de Raios UVA"},{"codFam":"F31","familia":"Equipamentos para Jardim","sub":"01","cod":"F31.01","eq":"Controlador"},{"codFam":"F31","familia":"Equipamentos para Jardim","sub":"02","cod":"F31.02","eq":"Sistema de Rega"},{"codFam":"F31","familia":"Equipamentos para Jardim","sub":"03","cod":"F31.03","eq":"Jardim"},{"codFam":"F32","familia":"Equipamentos Informáticos","sub":"-","cod":"F32","eq":"Equipamentos Informáticos"},{"codFam":"F33","familia":"Equipamentos de Frio Industrial","sub":"01","cod":"F33.01","eq":"Câmaras Frigoríficas"},{"codFam":"F33","familia":"Equipamentos de Frio Industrial","sub":"02","cod":"F33.02","eq":"Balcões de Frio"},{"codFam":"F33","familia":"Equipamentos de Frio Industrial","sub":"03","cod":"F33.03","eq":"Máquinas de Gelo"},{"codFam":"F33","familia":"Equipamentos de Frio Industrial","sub":"04","cod":"F33.04","eq":"Frigoríficos"},{"codFam":"F33","familia":"Equipamentos de Frio Industrial","sub":"05","cod":"F33.05","eq":"Cisterna de Cerveja"},{"codFam":"F33","familia":"Equipamentos de Frio Industrial","sub":"06","cod":"F33.06","eq":"Refrigerador de Bebidas"},{"codFam":"F33","familia":"Equipamentos de Frio Industrial","sub":"07","cod":"F33.07","eq":"Aquários (Viveiros)"},{"codFam":"F33","familia":"Equipamentos de Frio Industrial","sub":"08","cod":"F33.08","eq":"Arcas Frigoríficas"},{"codFam":"F33","familia":"Equipamentos de Frio Industrial","sub":"09","cod":"F33.09","eq":"Saladeiras"},{"codFam":"F33","familia":"Equipamentos de Frio Industrial","sub":"10","cod":"F33.10","eq":"Células de Arrefecimento Rápido"},{"codFam":"F34","familia":"Equipamentos Diversos","sub":"01","cod":"F34.01","eq":"Compressores de Ar"},{"codFam":"F34","familia":"Equipamentos Diversos","sub":"02","cod":"F34.02","eq":"Lava-Olhos"},{"codFam":"F35","familia":"Plano de Recalibração de Sensores","sub":"-","cod":"F35","eq":"Plano de Recalibração de Sensores"},{"codFam":"F36","familia":"Plano de Recomissionamento","sub":"-","cod":"F36","eq":"Plano de Recomissionamento"}],"anomalias":[{"cod":"F01.01","anomalia":"Pavimento fissurado, desnivelado ou com juntas degradadas (risco de tropeçamento)","acao":"Reparar pavimento e selar juntas para garantir segurança na circulação.","origem":"Base"},{"cod":"F01.01","anomalia":"Pavimento em zona técnica ou armazém com derrames / sujidade acumulada","acao":"Proceder à limpeza técnica e identificar eventual origem de derrames.","origem":"Base"},{"cod":"F01.02","anomalia":"Placas de pavimento sobreelevado soltas, desniveladas ou partidas","acao":"Nivelar pedestais e substituir placas danificadas.","origem":"Base"},{"cod":"F01.03","anomalia":"Calçada ou pavimento exterior abatido ou com pedras soltas","acao":"Reparar abatimentos e repor pavimento exterior.","origem":"Base"},{"cod":"F01.05","anomalia":"Alçapão de acesso à cobertura ou teto sem fecho, degradado ou com infiltração","acao":"Reparar fecho, vedantes e estanquidade do alçapão.","origem":"Base"},{"cod":"F01.11","anomalia":"Manchas de humidade, descascamento de tinta ou infiltrações no teto","acao":"Identificar origem da infiltração, reparar e repintar zona afetada.","origem":"Base"},{"cod":"F01.12","anomalia":"Placas de teto falso manchadas por infiltrações, partidas ou deslocadas","acao":"Identificar origem da infiltração/condensação e substituir placas afetadas.","origem":"Base"},{"cod":"F01.12","anomalia":"Estrutura metálica de teto falso deformada ou em falta","acao":"Repor perfis e fixar corretamente as placas do teto falso.","origem":"Base"},{"cod":"F01.21","anomalia":"Fissuras, manchas de humidade ou danos por embate em paredes","acao":"Reparar reboco/pintura e avaliar proteções contra embates em zonas de carga.","origem":"Base"},{"cod":"F01.22","anomalia":"Fachada com fissuras, revestimento solto ou juntas de dilatação degradadas","acao":"Reparar revestimento e selar juntas para prevenir infiltrações.","origem":"Base"},{"cod":"F01.22","anomalia":"Infiltrações de água através da fachada","acao":"Avaliar estanquidade da envolvente e proceder à impermeabilização.","origem":"Base"},{"cod":"F01.25","anomalia":"Corrimão ou guarda-corpos solto, corroído ou em falta","acao":"Fixar, tratar corrosão ou instalar guarda-corpos em conformidade de segurança.","origem":"Base"},{"cod":"F01.26","anomalia":"Sinalética de segurança, obrigação ou orientação degradada ou em falta","acao":"Substituir ou colocar sinalética regulamentar visível.","origem":"Base"},{"cod":"F01.26","anomalia":"Certificado Energético (SCE) não exposto ou expirado","acao":"Afixar Certificado Energético válido em local visível ao público ou regularizar renovação.","origem":"Base"},{"cod":"F01.31","anomalia":"Acumulação de água estagnada, folhas ou resíduos na cobertura plana","acao":"Limpar cobertura e desobstruir ralos e escoamentos pluviais.","origem":"Base"},{"cod":"F01.31","anomalia":"Guarda-corpos, linhas de vida ou acessos à cobertura inseguros ou sem inspeção","acao":"Regularizar inspeção periódica das linhas de vida e garantir acesso seguro.","origem":"Base"},{"cod":"F01.32","anomalia":"Chapas ou telhas deslocadas, corroídas ou furadas (infiltrações)","acao":"Substituir ou selar chapas/telhas danificadas e verificar fixações.","origem":"Base"},{"cod":"F01.33","anomalia":"Clarabóia partida, fissurada ou com infiltrações de água","acao":"Reparar vedação ou substituir cúpula da clarabóia.","origem":"Base"},{"cod":"F01.34","anomalia":"Tela de impermeabilização rasgada, descolada ou empolada","acao":"Reparar ou substituir zonas degradadas da tela de impermeabilização.","origem":"Base"},{"cod":"F01.41","anomalia":"Vidro partido/fissurado ou janela sem fecho adequado","acao":"Substituir vidro e afinar/reparar ferragens de fecho.","origem":"Base"},{"cod":"F01.42","anomalia":"Borrachas de vedação e silicones da caixilharia degradados (infiltrações de ar/água)","acao":"Substituir borrachas de vedação e refazer selagem perimetral.","origem":"Base"},{"cod":"F01.43","anomalia":"Estore encravado, fita partida ou lâminas danificadas","acao":"Reparar mecanismo e substituir componentes danificados do estore.","origem":"Base"},{"cod":"F01.51","anomalia":"Porta de alumínio desalinhada, mola aérea avariada ou vedação deficiente","acao":"Afinar dobradiças, substituir mola aérea e repor vedantes.","origem":"Base"},{"cod":"F01.52","anomalia":"Porta manual com fechadura/puxador partido, mola desregulada ou a raspar no pavimento","acao":"Reparar ferragens, afinar mola e alinhar folha da porta.","origem":"Base"},{"cod":"F01.72","anomalia":"Escada com degraus danificados, sem fitas antiderrapantes ou obstruída","acao":"Repor fitas antiderrapantes, reparar degraus e manter escada desobstruída.","origem":"Base"},{"cod":"F01.81","anomalia":"Sala técnica ou pólo técnico utilizado como arrecadação (materiais combustíveis)","acao":"Retirar todos os materiais armazenados junto aos equipamentos técnicos.","origem":"Base"},{"cod":"F01.81","anomalia":"Falta de limpeza ou iluminação deficiente na sala técnica","acao":"Efetuar limpeza da sala técnica e garantir iluminação adequada.","origem":"Base"},{"cod":"F02.01","anomalia":"Posto de seccionamento com acesso obstruído, sujidade ou humidade","acao":"Limpar, desobstruir acesso e verificar ventilação/estanquidade do espaço.","origem":"Base"},{"cod":"F02.01","anomalia":"Falta de equipamentos de segurança MT (vara de manobra, tapete isolante, luvas fora de validade)","acao":"Repor equipamentos de proteção individual e coletiva MT dentro da validade.","origem":"Base"},{"cod":"F02.02","anomalia":"Transformador com acumulação de pó/sujidade, aquecimento anormal ou fuga de óleo","acao":"Programar limpeza/manutenção preventiva MT e verificar estanquidade do transformador.","origem":"Base"},{"cod":"F02.02","anomalia":"Falta de esquema unifilar, sinalética de perigo MT ou tapete dielétrico no Posto de Transformação","acao":"Colocar esquema unifilar, sinalética regulamentar e equipamento de segurança MT.","origem":"Base"},{"cod":"F02.02","anomalia":"Ventilação do Posto de Transformação obstruída ou deficiente","acao":"Desobstruir grelhas de ventilação para evitar sobreaquecimento.","origem":"Base"},{"cod":"F02.03","anomalia":"Área técnica MT utilizada como arrecadação ou com porta sem tranca de segurança","acao":"Retirar materiais estranhos à instalação e garantir acesso restrito a pessoal autorizado.","origem":"Base"},{"cod":"F03.01","anomalia":"Falta de identificação dos circuitos ou ausência de esquema unifilar atualizado no QGBT","acao":"Atualizar identificação de todos os circuitos e colocar esquema unifilar no interior.","origem":"Base"},{"cod":"F03.01","anomalia":"Porta aberta, fechadura avariada ou acrílico de proteção contra contactos diretos em falta","acao":"Repor proteções mecânicas internas e reparar fecho da porta do QGBT.","origem":"Base"},{"cod":"F03.01","anomalia":"Acesso ao QGBT obstruído por paletes ou materiais","acao":"Desobstruir imediatamente a zona frontal ao QGBT.","origem":"Base"},{"cod":"F03.01","anomalia":"Acumulação de pó/sujidade no interior do QGBT ou falta de registo de termografia","acao":"Programar limpeza técnica, aperto de bornes e inspeção termográfica.","origem":"Base"},{"cod":"F03.01","anomalia":"Falta de sinalética de risco elétrico ou indicação de dupla alimentação (UPAC/Gerador)","acao":"Colocar sinalética regulamentar de risco elétrico e dupla alimentação.","origem":"Base"},{"cod":"F03.02","anomalia":"Quadro elétrico parcial sem identificação de circuitos ou sem esquema unifilar","acao":"Identificar circuitos e disponibilizar esquema elétrico atualizado.","origem":"Base"},{"cod":"F03.02","anomalia":"Falta de obturadores/espelhos nos espaços vazios do quadro elétrico (risco de contacto direto)","acao":"Colocar obturadores/tampas cegas nos módulos vazios.","origem":"Base"},{"cod":"F03.02","anomalia":"Porta do quadro elétrico aberta/danificada ou acesso obstruído","acao":"Reparar fecho da porta e manter acesso permanentemente desobstruído.","origem":"Base"},{"cod":"F03.03","anomalia":"Bateria de condensadores fora de serviço, em alarme ou com fator de potência baixo","acao":"Inspecionar escalões, contactores e condensadores para evitar penalizações de energia reativa.","origem":"Base"},{"cod":"F03.03","anomalia":"Condensadores inchados ou ventilação do armário da bateria de condensadores avariada","acao":"Substituir condensadores degradados e reparar ventilação do armário.","origem":"Base"},{"cod":"F03.04","anomalia":"Variador de frequência em alarme/avaria ou em modo manual (bypass)","acao":"Diagnosticar código de falha e repor operação em automático.","origem":"Base"},{"cod":"F03.04","anomalia":"Ventilador/filtro do armário do variador colmatado (risco de sobreaquecimento)","acao":"Limpar ou substituir filtros e verificar refrigeração do variador.","origem":"Base"},{"cod":"F03.05","anomalia":"Cabos elétricos soltos, sem proteção mecânica ou caixas de derivação abertas","acao":"Fixar cablagem em caminhos de cabos e fechar/repor tampas das caixas de derivação.","origem":"Base"},{"cod":"F03.05","anomalia":"Caminhos de cabos sem tampa, corroídos ou sobrecarregados","acao":"Reparar fixações, repor tampas e organizar cablagem.","origem":"Base"},{"cod":"F03.06","anomalia":"Tomadas ou interruptores partidos, soltos da parede ou sem espelho","acao":"Fixar e substituir tomadas/mecanismos danificados.","origem":"Base"},{"cod":"F03.06","anomalia":"Utilização excessiva de extensões/triplas em cadeia (risco de sobrecarga)","acao":"Avaliar instalação de tomadas fixas adicionais e eliminar ligações precárias.","origem":"Base"},{"cod":"F03.07","anomalia":"Caixa de pavimento partida, solta ou sem tampa (risco de tropeçamento e contacto elétrico)","acao":"Substituir tampa/aro e fixar corretamente a caixa de pavimento.","origem":"Base"},{"cod":"F03.08","anomalia":"Retificador de corrente em alarme ou sem leitura de tensão/corrente","acao":"Diagnosticar avaria no retificador e verificar baterias associadas.","origem":"Base"},{"cod":"F03.09","anomalia":"Filtro de harmónicas desligado ou com sinal de falha ativo","acao":"Inspecionar filtro de harmónicas junto da manutenção elétrica especializada.","origem":"Base"},{"cod":"F03.10","anomalia":"Quadro de transferência automática (ATS) em modo manual ou com alarme ativo","acao":"Verificar condições de segurança e repor ATS em modo automático.","origem":"Base"},{"cod":"F03.11","anomalia":"Alarme de WC de mobilidade reduzida inoperacional, cordão atado/curto ou sinalizador avariado","acao":"Reparar sistema de alarme e garantir cordão acessível até junto ao pavimento.","origem":"Base"},{"cod":"F03.12","anomalia":"Botoneira de corte geral de energia obstruída, sem identificação ou com vidro partido","acao":"Desobstruir, identificar claramente e repor proteção da botoneira de corte.","origem":"Base"},{"cod":"F03.13","anomalia":"Posto de carregamento (PCVE) desligado, sem energia ou ecrã apagado","acao":"Verificar alimentação elétrica, proteções e repor operacionalidade do posto.","origem":"Base"},{"cod":"F03.13","anomalia":"Cabos ou fichas de carregamento danificados ou caídos no pavimento","acao":"Substituir componentes danificados e repor suportes de arrumação dos cabos.","origem":"Base"},{"cod":"F03.13","anomalia":"Danos por embate de viaturas ou ausência de pilaretes de proteção","acao":"Reparar posto e instalar pilaretes/batentes de proteção mecânica.","origem":"Base"},{"cod":"F03.13","anomalia":"Falta de sinalética ou identificação do posto de carregamento","acao":"Colocar sinalética vertical/horizontal e identificação do PCVE.","origem":"Base"},{"cod":"F03.14","anomalia":"Inversor fotovoltaico desligado ou com alarme ativo","acao":"Diagnosticar falha no inversor e restabelecer produção de energia.","origem":"Base"},{"cod":"F03.14","anomalia":"Cablagem DC dos painéis solta, sem proteção UV ou a tocar na cobertura","acao":"Fixar cablagem em caminho de cabos adequado e proteger mecanicamente.","origem":"Base"},{"cod":"F03.14","anomalia":"Falta de sinalética de dupla alimentação fotovoltaica nos quadros elétricos","acao":"Colocar etiquetas regulamentares de dupla alimentação (UPAC).","origem":"Base"},{"cod":"F03.15","anomalia":"Transformador de isolamento com aquecimento anormal ou monitor de isolamento em alarme","acao":"Realizar ensaio de isolamento e diagnosticar causa do alarme.","origem":"Base"},{"cod":"F04.00","anomalia":"Iluminação acesa em zonas desocupadas ou durante o período diurno","acao":"Ajustar temporizadores, sensores de presença ou gestão horária da iluminação.","origem":"Base"},{"cod":"F04.01","anomalia":"Luminárias ou campânulas de armazém fundidas ou com cintilação (flickering)","acao":"Substituir luminárias, lâmpadas ou drivers avariados.","origem":"Base"},{"cod":"F04.01","anomalia":"Difusores de luminárias partidos, soltos ou em falta","acao":"Repor ou fixar difusores danificados.","origem":"Base"},{"cod":"F04.01","anomalia":"Sensores de presença/movimento avariados ou mal regulados","acao":"Calibrar sensibilidade/temporização ou substituir sensores.","origem":"Base"},{"cod":"F04.02","anomalia":"Projetores ou luminárias exteriores fundidas ou com entrada de humidade","acao":"Substituir luminárias/drivers e garantir grau de proteção IP adequado.","origem":"Base"},{"cod":"F04.02","anomalia":"Iluminação exterior acesa durante o dia (interruptor crepuscular/relógio desregulado)","acao":"Afinar ou substituir relógio astronómico / célula fotoelétrica.","origem":"Base"},{"cod":"F04.03","anomalia":"Bloco autónomo de emergência apagado ou com LED indicador de falha/bateria","acao":"Substituir bateria ou bloco autónomo de iluminação de emergência.","origem":"Base"},{"cod":"F04.03","anomalia":"Bloco autónomo partido, solto ou tapado por estantes/mercadoria","acao":"Desobstruir, fixar ou substituir bloco de emergência.","origem":"Base"},{"cod":"F04.03","anomalia":"Pictogramas de saída de emergência degradados ou em falta","acao":"Repor pictogramas normalizados nos blocos de emergência.","origem":"Base"},{"cod":"F04.04","anomalia":"Anúncio luminoso parcialmente apagado ou ligado durante o dia","acao":"Substituir módulos LED/fontes avariadas e regular relógio de comando.","origem":"Base"},{"cod":"F04.05","anomalia":"Lanterna de emergência sem carga, avariada ou ausente do suporte","acao":"Recarregar, substituir ou repor lanterna no local definido.","origem":"Base"},{"cod":"F04.11","anomalia":"Lâmpadas fundidas ou com tonalidade/temperatura de cor desuniforme","acao":"Substituir lâmpadas fundidas garantindo uniformidade luminosa (preferencialmente LED).","origem":"Base"},{"cod":"F05.01","anomalia":"Caixa de medição de terra obstruída, corroída ou sem medição periódica atualizada","acao":"Desobstruir caixa de terra, tratar ligações e efetuar medição de resistência de terra.","origem":"Base"},{"cod":"F05.02","anomalia":"Descida ou fixações do pára-raios (SPDA) soltas/corroídas ou inspeção periódica em falta","acao":"Reparar fixações/continuidade do SPDA e regularizar inspeção periódica.","origem":"Base"},{"cod":"F06.01","anomalia":"Seletor do grupo eletrogéneo em modo Manual ou OFF (em vez de Automático)","acao":"Verificar condições de segurança e repor seletor em modo Automático.","origem":"Base"},{"cod":"F06.01","anomalia":"Sinal de avaria ativo no painel de comando do gerador","acao":"Diagnosticar causa do alarme junto da manutenção especializada.","origem":"Base"},{"cod":"F06.01","anomalia":"Fuga de óleo, gasóleo ou líquido de refrigeração","acao":"Identificar origem da fuga, reparar e limpar bacia de retenção.","origem":"Base"},{"cod":"F06.01","anomalia":"Nível de combustível baixo ou baterias de arranque degradadas/sulfatadas","acao":"Abastecer depósito de gasóleo e testar/substituir baterias de arranque.","origem":"Base"},{"cod":"F06.01","anomalia":"Resistência de pré-aquecimento desligada ou avariada","acao":"Verificar alimentação e funcionamento da resistência de pré-aquecimento.","origem":"Base"},{"cod":"F06.02","anomalia":"Grupo eletrogéneo a gás em alarme ou em modo manual","acao":"Diagnosticar falha e repor equipamento em modo automático.","origem":"Base"},{"cod":"F07.01","anomalia":"UPS em modo bypass ou com alarme ativo no painel","acao":"Diagnosticar motivo do bypass/alarme e repor operação em modo normal.","origem":"Base"},{"cod":"F07.01","anomalia":"Filtros de ventilação da UPS colmatados ou temperatura elevada na sala","acao":"Limpar filtros da UPS e garantir climatização adequada da sala técnica.","origem":"Base"},{"cod":"F07.02","anomalia":"UPS dinâmica com alarme ativo ou vibração/ruído anormal","acao":"Inspecionar componentes mecânicos e eletrónicos junto do fabricante/manutenção.","origem":"Base"},{"cod":"F07.03","anomalia":"Alarme de baterias da UPS, baterias inchadas ou em fim de vida útil","acao":"Testar autonomia e programar substituição do banco de baterias.","origem":"Base"},{"cod":"F08.01","anomalia":"Sistema de som / evacuação por voz com falha ou altifalantes inoperacionais","acao":"Diagnosticar central de som e reparar circuitos/altifalantes afetados.","origem":"Base"},{"cod":"F08.03","anomalia":"Intercomunicador de portaria, cais ou emergência sem comunicação ou avariado","acao":"Reparar ou substituir posto de intercomunicação.","origem":"Base"},{"cod":"F08.05","anomalia":"Bastidor de comunicações desorganizado, sem ventilação ou com porta aberta","acao":"Organizar cablagem, verificar ventilação e garantir segurança física do bastidor.","origem":"Base"},{"cod":"F09.01","anomalia":"Equipamentos forçados em modo manual (overrides permanentes) na GTC","acao":"Avaliar motivo do forçamento e repor controlo em modo automático.","origem":"Base"},{"cod":"F09.01","anomalia":"Horários de funcionamento ou setpoints desajustados face à ocupação do edifício","acao":"Rever programação horária e setpoints para otimizar consumos energéticos.","origem":"Base"},{"cod":"F09.01","anomalia":"Sondas de temperatura, humidade ou CO2 descalibradas ou sem leitura","acao":"Calibrar ou substituir sondas em falha.","origem":"Base"},{"cod":"F09.01","anomalia":"Equipamentos de campo offline / sem comunicação na GTC","acao":"Restabelecer comunicação de rede/bus com os controladores de campo.","origem":"Base"},{"cod":"F09.01","anomalia":"Lista de alarmes antigos acumulados e não tratados no posto central","acao":"Analisar causas raiz dos alarmes, resolver e limpar histórico pendente.","origem":"Base"},{"cod":"F09.02","anomalia":"Quadro da GTC com controladores em erro, porta aberta ou sem identificação","acao":"Diagnosticar módulos em falha, identificar componentes e fechar quadro.","origem":"Base"},{"cod":"F10.01","anomalia":"Alhetas do condensador do Chiller / Bomba de Calor sujas, oxidadas ou amolgadas","acao":"Limpar e pentear baterias do condensador para restabelecer eficiência térmica.","origem":"Base"},{"cod":"F10.01","anomalia":"Isolamento térmico das tubagens hidráulicas rasgado, degradado pelos UV ou em falta","acao":"Repor isolamento térmico com proteção mecânica/UV adequada.","origem":"Base"},{"cod":"F10.01","anomalia":"Manchas de óleo (indício de fuga de fluido frigorigéneo)","acao":"Realizar pesquisa de fugas, reparar ponto de fuga e atualizar registo F-Gás.","origem":"Base"},{"cod":"F10.01","anomalia":"Alarme ativo no controlador do Chiller / Bomba de Calor","acao":"Diagnosticar código de alarme e repor funcionamento normal.","origem":"Base"},{"cod":"F10.01","anomalia":"Fuga de água em uniões, válvulas ou permutadores","acao":"Reparar fuga e substituir vedantes danificados.","origem":"Base"},{"cod":"F10.01","anomalia":"Manómetros ou termómetros avariados / sem leitura","acao":"Substituir instrumentação avariada.","origem":"Base"},{"cod":"F10.02","anomalia":"Fuga de água em caldeira / gerador de água quente ou válvula de segurança","acao":"Reparar ligações hidráulicas e substituir válvula de segurança.","origem":"Base"},{"cod":"F10.02","anomalia":"Alarme de queimador, falha de combustão ou falta de análise de gases","acao":"Efetuar manutenção do queimador e realizar análise de combustão.","origem":"Base"},{"cod":"F10.02","anomalia":"Corrosão no corpo da caldeira ou na chaminé de exaustão de gases","acao":"Avaliar estado estrutural, tratar corrosão e garantir estanquidade da chaminé.","origem":"Base"},{"cod":"F10.04","anomalia":"Recuperador de calor com permutador sujo, correia partida ou avaria no motor","acao":"Higienizar permutador, substituir correias/motor e verificar rendimento.","origem":"Base"},{"cod":"F10.05","anomalia":"Torre de arrefecimento / dry-cooler com alhetas sujas, incrustações ou ventilador parado","acao":"Efetuar limpeza química/mecânica e reparar ventilador em falha.","origem":"Base"},{"cod":"F10.06","anomalia":"Termoacumulador / depósito de inércia com fuga de água ou corrosão","acao":"Reparar fugas, substituir válvula de segurança e avaliar integridade do depósito.","origem":"Base"},{"cod":"F10.06","anomalia":"Temperatura de acumulação AQS abaixo do recomendado (risco de Legionella)","acao":"Ajustar setpoint de acumulação de acordo com o plano de prevenção de Legionella.","origem":"Base"},{"cod":"F10.06","anomalia":"Isolamento térmico do depósito degradado ou em falta","acao":"Repor isolamento térmico no depósito e respetivas ligações.","origem":"Base"},{"cod":"F10.06","anomalia":"Inspeção de equipamento sob pressão fora de validade ou termómetro avariado","acao":"Regularizar inspeção periódica legal e substituir termómetro.","origem":"Base"},{"cod":"F11.01","anomalia":"Filtros colmatados","acao":"Substituir filtros e verificar estanquidade da caixa de filtragem.","origem":"Base"},{"cod":"F11.01","anomalia":"Filtros deformados, mal encaixados ou em falta","acao":"Repor filtros de classe adequada e garantir correta vedação.","origem":"Base"},{"cod":"F11.01","anomalia":"Correias com folga, ressequidas ou partidas","acao":"Tensionar ou substituir conjunto de correias e verificar alinhamento das polias.","origem":"Base"},{"cod":"F11.01","anomalia":"Tabuleiro de condensados sujo, com água estagnada ou corrosão","acao":"Higienizar tabuleiro, desentupir sifão e verificar inclinação do escoamento.","origem":"Base"},{"cod":"F11.01","anomalia":"Baterias sujas ou com alhetas amolgadas","acao":"Limpar e pentear baterias para restabelecer a troca térmica.","origem":"Base"},{"cod":"F11.01","anomalia":"Registos de ar (dampers) encravados ou atuadores desligados","acao":"Reparar/afinar registos de ar e respetivos atuadores.","origem":"Base"},{"cod":"F11.01","anomalia":"Portas de inspeção da UTA sem vedação ou abertas","acao":"Substituir vedantes e garantir fecho estanque das portas de acesso.","origem":"Base"},{"cod":"F11.01","anomalia":"Ruído ou vibração anormal no ventilador / rolamentos desgastados","acao":"Verificar rolamentos, turbinas, alinhamento e apoios antivibráticos.","origem":"Base"},{"cod":"F11.01","anomalia":"Apoios antivibráticos degradados ou unidade fora do maciço de suporte","acao":"Substituir apoios antivibráticos e nivelar/fixar corretamente a UTA.","origem":"Base"},{"cod":"F11.02","anomalia":"Unidade de Ar Novo (UTAN) com filtros colmatados ou correias com folga","acao":"Substituir filtros e tensionar/substituir correias.","origem":"Base"},{"cod":"F11.02","anomalia":"UTAN desligada ou com permutador de recuperação sujo","acao":"Verificar comando/avaria e higienizar permutador de calor.","origem":"Base"},{"cod":"F11.03","anomalia":"Isolamento das linhas frigoríficas exteriores rasgado, degradado ou ausente","acao":"Repor isolamento térmico com proteção UV nas tubagens frigoríficas.","origem":"Base"},{"cod":"F11.03","anomalia":"Unidade exterior (VRV/VRF/Split) suja ou obstruída por vegetação/paletes","acao":"Limpar bateria da unidade exterior e desobstruir zona de aspiração/descarga.","origem":"Base"},{"cod":"F11.03","anomalia":"Filtros da unidade interior / cassete colmatados","acao":"Proceder à limpeza ou substituição dos filtros da unidade interior.","origem":"Base"},{"cod":"F11.03","anomalia":"Fuga ou pingos de condensados (bomba ou dreno entupido)","acao":"Desentupir linha de condensados e verificar bomba de condensados.","origem":"Base"},{"cod":"F11.03","anomalia":"Comando de parede bloqueado, sem comunicação ou com código de erro","acao":"Diagnosticar código de erro e repor comunicação/funcionamento.","origem":"Base"},{"cod":"F11.04","anomalia":"Ventiloconvector com filtro colmatado ou bateria suja","acao":"Limpar/substituir filtro e higienizar bateria do ventiloconvector.","origem":"Base"},{"cod":"F11.04","anomalia":"Fuga de condensados ou válvula motorizada encravada no ventiloconvector","acao":"Desentupir tabuleiro/dreno e verificar atuador da válvula de 2/3 vias.","origem":"Base"},{"cod":"F11.04","anomalia":"Ruído anormal no ventilador do ventiloconvector","acao":"Inspecionar turbina/motor e proceder à limpeza ou substituição.","origem":"Base"},{"cod":"F11.06","anomalia":"Módulo de caudal constante desregulado ou encravado","acao":"Afinar ou substituir módulo de regulação de caudal.","origem":"Base"},{"cod":"F11.07","anomalia":"Caixa VAV (caudal variável) com atuador avariado ou sem comunicação","acao":"Reparar/substituir atuador da caixa VAV e verificar leitura de caudal.","origem":"Base"},{"cod":"F11.08","anomalia":"Unidade terminal de ventilação parada, suja ou ruidosa","acao":"Limpar unidade e verificar alimentação elétrica e motor.","origem":"Base"},{"cod":"F11.10","anomalia":"Cortina de ar inoperacional, desligada ou sem interruptor de fim de curso na porta","acao":"Reparar cortina de ar e regular acionamento automático com a abertura da porta.","origem":"Base"},{"cod":"F11.10","anomalia":"Grelha de aspiração da cortina de ar muito suja/obstruída","acao":"Limpar grelha e filtros da cortina de ar.","origem":"Base"},{"cod":"F11.11","anomalia":"Humidificador avariado, com incrustações de calcário ou fuga de água","acao":"Substituir cilindro/cartucho, limpar incrustações e reparar fugas.","origem":"Base"},{"cod":"F11.12","anomalia":"Viga gelada com condensação ou bateria suja","acao":"Verificar temperatura da água fria (ponto de orvalho) e limpar bateria.","origem":"Base"},{"cod":"F11.14","anomalia":"Sistema de filtragem colmatado ou manómetro diferencial fora de escala/avariado","acao":"Substituir elementos filtrantes e repor/calibrar pressóstato ou manómetro diferencial.","origem":"Base"},{"cod":"F11.15","anomalia":"Ventilador / extrator parado ou em avaria","acao":"Diagnosticar avaria elétrica ou mecânica e repor em serviço.","origem":"Base"},{"cod":"F11.15","anomalia":"Correias do ventilador com folga ou ruído anormal de rolamentos","acao":"Tensionar/substituir correias e substituir rolamentos desgastados.","origem":"Base"},{"cod":"F11.15","anomalia":"Apoios antivibráticos degradados ou mangote flexível rasgado","acao":"Substituir apoios antivibráticos e mangote de ligação às condutas.","origem":"Base"},{"cod":"F11.16","anomalia":"Radiador com fuga na válvula/purgador ou bolsa de ar (não aquece)","acao":"Purgar radiador e substituir válvula ou vedante com fuga.","origem":"Base"},{"cod":"F12.01","anomalia":"Condutas de ar soltas, amolgadas ou com fugas nas uniões","acao":"Fixar suportes, vedar juntas e reparar troços de conduta danificados.","origem":"Base"},{"cod":"F12.01","anomalia":"Isolamento térmico/acústico das condutas rasgado ou descolado","acao":"Repor isolamento das condutas para evitar perdas térmicas e condensações.","origem":"Base"},{"cod":"F12.02","anomalia":"Registo de regulação de caudal encravado, solto ou sem indicação de posição","acao":"Afinar, fixar e identificar posição de equilíbrio do registo.","origem":"Base"},{"cod":"F12.03","anomalia":"Grelhas ou difusores partidos, soltos, obstruídos ou muito sujos","acao":"Limpar, desobstruir, fixar ou substituir grelhas e difusores.","origem":"Base"},{"cod":"F12.04","anomalia":"Injetor de ar (jet-fan / parque) parado, sujo ou desalinhado","acao":"Limpar, verificar alimentação e repor injetor em serviço.","origem":"Base"},{"cod":"F12.05","anomalia":"Conduta de exaustão de cozinha com acumulação excessiva de gorduras (risco de incêndio)","acao":"Programar limpeza técnica especializada da conduta de exaustão.","origem":"Base"},{"cod":"F12.06","anomalia":"Clarabóia de desenfumagem bloqueada, com atuador avariado ou sem manutenção","acao":"Testar abertura automática/manual e reparar mecanismo de desenfumagem.","origem":"Base"},{"cod":"F12.07","anomalia":"Pleno de desenfumagem obstruído ou com grelhas/registos inoperacionais","acao":"Desobstruir pleno e ensaiar funcionamento do sistema de desenfumagem.","origem":"Base"},{"cod":"F12.08","anomalia":"Grelha de sobrepressão encravada ou com lâminas danificadas","acao":"Limpar, lubrificar ou substituir grelha de sobrepressão.","origem":"Base"},{"cod":"F13.01","anomalia":"Fuga de água em tubagens ou uniões hidráulicas","acao":"Reparar fuga e substituir acessórios/vedantes danificados.","origem":"Base"},{"cod":"F13.01","anomalia":"Isolamento térmico das tubagens hidráulicas danificado ou em falta","acao":"Repor isolamento térmico com acabamento protetor.","origem":"Base"},{"cod":"F13.01","anomalia":"Corrosão acentuada em tubagens ou suportes","acao":"Tratar corrosão, aplicar proteção anticorrosiva ou substituir troços afetados.","origem":"Base"},{"cod":"F13.02","anomalia":"Reservatório de água com fuga, sujidade/sedimentos ou tampa sem vedação","acao":"Efetuar higienização do reservatório e reparar vedação/fugas.","origem":"Base"},{"cod":"F13.03","anomalia":"Depósito de água com nível anormal, boia avariada ou corrosão","acao":"Verificar válvula de boia/enchimento e tratar corrosão.","origem":"Base"},{"cod":"F13.04","anomalia":"Vaso de expansão despressurizado, membrana rota ou corroído","acao":"Verificar pré-carga de azoto ou substituir vaso de expansão.","origem":"Base"},{"cod":"F13.05","anomalia":"Filtro de água (filtro em Y ou cartucho) colmatado ou com fuga","acao":"Efetuar limpeza ou substituição do elemento filtrante.","origem":"Base"},{"cod":"F13.06","anomalia":"Separador de partículas/lamas sem purga recente ou com válvula presa","acao":"Realizar purga periódica e verificar estanquidade da válvula de descarga.","origem":"Base"},{"cod":"F13.07","anomalia":"Permutador de calor de placas com fuga nas juntas ou perda de rendimento (colmatado)","acao":"Substituir juntas e efetuar limpeza química/mecânica das placas.","origem":"Base"},{"cod":"F13.08","anomalia":"Válvula de seccionamento ou motorizada com fuga no veio ou encravada","acao":"Substituir empanque/válvula ou reparar atuador motorizado.","origem":"Base"},{"cod":"F13.09","anomalia":"Purgador automático a pingar água ou bloqueado","acao":"Substituir purgador automático danificado.","origem":"Base"},{"cod":"F13.10","anomalia":"Separador de ar com fuga na purga ou corroído","acao":"Reparar ou substituir válvula de purga do separador de ar.","origem":"Base"},{"cod":"F13.11","anomalia":"Máquina de água de rede com fuga, filtro fora de prazo ou sem higienização","acao":"Substituir filtro, higienizar equipamento e reparar ligações.","origem":"Base"},{"cod":"F14.01","anomalia":"Depósito de reagentes químicos vazio ou bomba doseadora parada/em alarme","acao":"Recarregar reagentes e verificar funcionamento da bomba doseadora.","origem":"Base"},{"cod":"F14.02","anomalia":"Descalcificador / amaciador sem sal ou desligado","acao":"Repor sal no depósito e verificar programação do ciclo de regeneração.","origem":"Base"},{"cod":"F14.03","anomalia":"Sistema de osmose inversa em alarme, com fuga ou membranas colmatadas","acao":"Substituir pré-filtros/membranas e verificar pressões de operação.","origem":"Base"},{"cod":"F14.04","anomalia":"Filtros de tratamento de água colmatados ou fora do prazo de substituição","acao":"Substituir elementos filtrantes de acordo com o plano de manutenção.","origem":"Base"},{"cod":"F14.05","anomalia":"Análises químicas/bacteriológicas da água (incl. Legionella) em atraso ou não conformes","acao":"Realizar colheita/análise acreditada e aplicar medidas corretivas em caso de não conformidade.","origem":"Base"},{"cod":"F14.06","anomalia":"Sistema de dióxido de cloro em alarme, sem reagentes ou com fuga","acao":"Repor reagentes, reparar fuga e verificar doseamento residual.","origem":"Base"},{"cod":"F15.01","anomalia":"Motobomba ou eletrobomba de incêndio fora de serviço ou em modo manual","acao":"Diagnosticar avaria e repor central de bombagem em modo automático.","origem":"Base"},{"cod":"F15.01","anomalia":"Bomba jockey a arrancar continuamente (indício de fuga na rede de incêndio)","acao":"Pesquisar e reparar fuga na rede de incêndio armada.","origem":"Base"},{"cod":"F15.01","anomalia":"Fuga nos empanques mecânicos, válvulas ou manómetros avariados na CBI","acao":"Substituir empanques/vedantes e repor manómetros avariados.","origem":"Base"},{"cod":"F15.01","anomalia":"Baterias de arranque da motobomba degradadas ou nível de gasóleo baixo","acao":"Testar/substituir baterias e garantir depósito de combustível atestado.","origem":"Base"},{"cod":"F15.02","anomalia":"Bomba de água AVAC com fuga no empanque mecânico ou ruído de rolamentos","acao":"Substituir empanque mecânico e rolamentos da bomba.","origem":"Base"},{"cod":"F15.02","anomalia":"Grupo de bombagem AVAC em modo manual, sem alternância ou em alarme","acao":"Diagnosticar falha no quadro de comando e repor operação automática.","origem":"Base"},{"cod":"F15.04","anomalia":"Bomba de águas negras/residuais encravada, em alarme ou boia de nível avariada","acao":"Desencravar/limpar poço de bombagem e testar boias de nível.","origem":"Base"},{"cod":"F15.05","anomalia":"Grupo de pressurização de gasóleo com fuga ou em avaria","acao":"Reparar fuga, limpar bacia de retenção e repor bomba em serviço.","origem":"Base"},{"cod":"F15.06","anomalia":"Central hidropressora com fuga nos empanques, pressão instável ou bomba em falha","acao":"Reparar empanques, verificar pré-carga dos autoclaves e repor bombas em automático.","origem":"Base"},{"cod":"F15.09","anomalia":"Bomba de águas pluviais inoperacional ou poço com acumulação de lamas/resíduos","acao":"Limpar poço de bombagem e testar arranque automático das bombas.","origem":"Base"},{"cod":"F15.10","anomalia":"Bomba circuladora de rotor húmido parada, ruidosa ou com fuga nas uniões","acao":"Substituir bomba circuladora ou vedantes das uniões.","origem":"Base"},{"cod":"F16.01","anomalia":"Zonas ou detetores inibidos/isolados na Central de Deteção de Incêndios (CDI)","acao":"Identificar causa da inibição, corrigir falha e reativar todas as zonas.","origem":"Base"},{"cod":"F16.01","anomalia":"Sinal de avaria ou falha de baterias ativo na CDI","acao":"Diagnosticar falha e testar/substituir baterias da central.","origem":"Base"},{"cod":"F16.01","anomalia":"Detetores de incêndio tapados (plásticos/poeira) ou danificados","acao":"Destapar, limpar ou substituir detetores afetados.","origem":"Base"},{"cod":"F16.01","anomalia":"Botoneira manual de alarme obstruída, sem vidro ou danificada","acao":"Desobstruir acesso e repor vidro/proteção da botoneira.","origem":"Base"},{"cod":"F16.02","anomalia":"Detetor de gás combustível em falha, descalibrado ou fora de validade","acao":"Calibrar ou substituir célula do detetor de gás e testar corte de eletroválvula.","origem":"Base"},{"cod":"F16.03","anomalia":"Câmara de CCTV inoperacional, obstruída ou desalinhada","acao":"Reparar alimentação/comunicação e realinhar câmara.","origem":"Base"},{"cod":"F16.04","anomalia":"Leitor de controlo de acessos ou fechadura eletromagnética avariado","acao":"Reparar leitor/fechadura e garantir libertação em caso de emergência.","origem":"Base"},{"cod":"F16.05","anomalia":"Central ou detetor de intrusão com sinal de avaria ou zona anulada","acao":"Diagnosticar falha e repor operacionalidade do sistema de intrusão.","origem":"Base"},{"cod":"F16.06","anomalia":"Sonda de deteção de inundação fora de posição, em alarme ou inoperacional","acao":"Reposicionar e testar funcionamento da sonda de inundação.","origem":"Base"},{"cod":"F16.07","anomalia":"Central ou sondas de deteção de CO (parque coberto) em falha ou descalibradas","acao":"Calibrar/substituir sondas de CO e testar acionamento da ventilação.","origem":"Base"},{"cod":"F17.01","anomalia":"Extintor fora de validade / sem recarga ou manutenção anual em dia","acao":"Proceder à manutenção/recarga anual por entidade certificada.","origem":"Base"},{"cod":"F17.01","anomalia":"Extintor despressurizado (manómetro na zona vermelha) ou sem selo","acao":"Substituir ou recarregar imediatamente o extintor.","origem":"Base"},{"cod":"F17.01","anomalia":"Extintor pousado no chão (sem suporte mural) ou obstruído por paletes/materiais","acao":"Fixar extintor em suporte mural à altura regulamentar e desobstruir acesso.","origem":"Base"},{"cod":"F17.02","anomalia":"Sistema de extinção automática fixa em falha, cilindro despressurizado ou fora de revisão","acao":"Regularizar inspeção/manutenção especializada e repor pressão/estado operacional.","origem":"Base"},{"cod":"F17.03","anomalia":"Coluna seca sem tampão, obstruída ou sem ensaio periódico","acao":"Repor tampões, desobstruir acessos e realizar ensaio periódico.","origem":"Base"},{"cod":"F17.04","anomalia":"Carretel (RIA) obstruído por paletes/materiais ou sem sinalética","acao":"Desobstruir imediatamente o acesso ao carretel e repor sinalética.","origem":"Base"},{"cod":"F17.04","anomalia":"Carretel (RIA) sem selo, com fuga na válvula ou mangueira degradada","acao":"Reparar fuga, substituir mangueira se necessário e colocar selo de segurança.","origem":"Base"},{"cod":"F17.05","anomalia":"Boca de incêndio obstruída, sem mangueira/agulheta ou com fuga","acao":"Desobstruir, repor componentes em falta e reparar fuga.","origem":"Base"},{"cod":"F17.06","anomalia":"Boca siamesa obstruída, sem tampões ou sem sinalética identificativa","acao":"Desobstruir acesso exterior, repor tampões e sinalizar.","origem":"Base"},{"cod":"F17.07","anomalia":"Posto de controlo de sprinklers com válvula fechada/sem cadeado ou manómetro avariado","acao":"Garantir válvulas bloqueadas em posição aberta e substituir manómetros.","origem":"Base"},{"cod":"F17.07","anomalia":"Cabeças de sprinkler pintadas, obstruídas por mercadoria ou danificadas","acao":"Substituir cabeças afetadas e respeitar distância livre mínima de armazenamento.","origem":"Base"},{"cod":"F17.08","anomalia":"Fuga ou corrosão na rede de água de incêndios","acao":"Reparar troço afetado e garantir estanquidade e pressão da rede.","origem":"Base"},{"cod":"F17.09","anomalia":"Balde de areia vazio, com lixo ou sem pá","acao":"Limpar e repor areia seca e respetiva pá.","origem":"Base"},{"cod":"F17.10","anomalia":"Reservatório de água de incêndios com nível baixo ou indicador de nível avariado","acao":"Repor reserva mínima de água e reparar indicador de nível/boia.","origem":"Base"},{"cod":"F17.11","anomalia":"Hidrante exterior obstruído, danificado ou sem tampa/sinalética","acao":"Desobstruir, reparar hidrante e garantir correta sinalização.","origem":"Base"},{"cod":"F18.01","anomalia":"Porta corta-fogo calçada/mantida aberta indevidamente","acao":"Remover cunhas/obstruções e sensibilizar utilizadores para manter porta fechada.","origem":"Base"},{"cod":"F18.01","anomalia":"Mola hidráulica de fecho automático avariada ou desregulada (não fecha totalmente)","acao":"Afinar ou substituir mola de fecho automático.","origem":"Base"},{"cod":"F18.01","anomalia":"Barra antipânico encravada ou junta intumescente degradada","acao":"Reparar barra antipânico e substituir junta intumescente.","origem":"Base"},{"cod":"F18.02","anomalia":"Portão corta-fogo obstruído na guia/percurso de fecho ou retentor eletromagnético avariado","acao":"Desobstruir linha de fecho e testar libertação automática em caso de incêndio.","origem":"Base"},{"cod":"F18.03","anomalia":"Registo corta-fogo em conduta inoperacional, obstruído ou sem acesso de inspeção","acao":"Testar fecho/rearme do registo corta-fogo e garantir porta de inspeção acessível.","origem":"Base"},{"cod":"F18.04","anomalia":"Atravessamento de cabos ou tubagens sem selagem corta-fogo adequada","acao":"Executar selagem corta-fogo certificada nos atravessamentos entre setores.","origem":"Base"},{"cod":"F18.06","anomalia":"Sinalética fotoluminescente de emergência ou plantas de emergência em falta / desatualizadas","acao":"Atualizar e afixar plantas de emergência e sinalética regulamentar.","origem":"Base"},{"cod":"F18.06","anomalia":"Via ou saída de emergência obstruída por paletes ou equipamentos","acao":"Desobstruir imediatamente todas as vias e saídas de evacuação.","origem":"Base"},{"cod":"F18.07","anomalia":"Grelha intumescente danificada, pintada ou obstruída","acao":"Substituir ou desobstruir grelha intumescente.","origem":"Base"},{"cod":"F18.08","anomalia":"Cortina para-fumos com guia obstruída ou falha no quadro de comando","acao":"Desobstruir percurso e testar acionamento automático.","origem":"Base"},{"cod":"F19.01","anomalia":"Certificado/selo de inspeção periódica do elevador não exposto ou expirado","acao":"Afixar selo válido na cabina ou regularizar inspeção periódica obrigatória.","origem":"Base"},{"cod":"F19.01","anomalia":"Iluminação da cabina fundida ou botões de piso/cabina partidos","acao":"Reportar à empresa de manutenção de elevadores para reparação.","origem":"Base"},{"cod":"F19.01","anomalia":"Desnível na paragem entre pisos ou ruídos/vibrações anormais","acao":"Solicitar afinação e verificação mecânica à empresa de manutenção.","origem":"Base"},{"cod":"F19.01","anomalia":"Fotocélulas de porta avariadas ou intercomunicador de emergência sem linha","acao":"Reparar dispositivos de segurança e restabelecer comunicação de emergência.","origem":"Base"},{"cod":"F19.01","anomalia":"Casa das máquinas suja, sem ventilação ou usada como arrecadação","acao":"Limpar, assegurar ventilação e retirar todos os materiais armazenados.","origem":"Base"},{"cod":"F19.02","anomalia":"Plataforma elevatória inoperacional, sem inspeção ou com proteção danificada","acao":"Reportar avaria à manutenção especializada e regularizar inspeção.","origem":"Base"},{"cod":"F19.03","anomalia":"Escada rolante parada, com pentes/escovas danificados ou ruído anormal","acao":"Sinalizar interdição se necessário e solicitar intervenção técnica.","origem":"Base"},{"cod":"F19.04","anomalia":"Tapete rolante parado ou com elementos de segurança danificados","acao":"Solicitar intervenção da empresa de manutenção especializada.","origem":"Base"},{"cod":"F19.05","anomalia":"Nivelador de cais / ponte móvel com fuga hidráulica ou bloqueado","acao":"Reparar circuito hidráulico, limpar óleo e afinar nivelador de cais.","origem":"Base"},{"cod":"F19.05","anomalia":"Foles/abrigos de cais ou batentes de borracha rasgados/danificados","acao":"Substituir foles de vedação e batentes de proteção do cais.","origem":"Base"},{"cod":"F20.01","anomalia":"Entupimento, maus odores ou fuga na rede de esgotos / caixas coletoras","acao":"Proceder ao desentupimento, limpeza e verificação de sifões e tampas.","origem":"Base"},{"cod":"F20.02","anomalia":"Caleiras, ralos, sumidouros ou algerozes entupidos com folhas/detritos","acao":"Limpar e desobstruir caleiras, ralos e tubos de queda.","origem":"Base"},{"cod":"F20.02","anomalia":"Grelhas de sumidouro partidas ou em falta (risco de queda)","acao":"Substituir grelhas danificadas ou em falta.","origem":"Base"},{"cod":"F20.03","anomalia":"Câmara de recolha com acumulação excessiva de sedimentos ou tampa danificada","acao":"Limpar câmara de recolha e reparar/substituir tampa.","origem":"Base"},{"cod":"F20.04","anomalia":"Tubos de queda de águas pluviais partidos, soltos ou com fuga","acao":"Reparar ou substituir troços de tubos de queda danificados.","origem":"Base"},{"cod":"F20.05","anomalia":"Caixa de visita de esgotos com tampa partida, mal vedada ou obstruída","acao":"Substituir tampa e efetuar limpeza da caixa de visita.","origem":"Base"},{"cod":"F21","anomalia":"Torneiras a pingar ou temporizadores desregulados (desperdício de água)","acao":"Reparar/substituir torneiras e ajustar temporização.","origem":"Base"},{"cod":"F21","anomalia":"Autoclismo a correr continuamente ou com mecanismo avariado","acao":"Reparar ou substituir mecanismo de descarga do autoclismo.","origem":"Base"},{"cod":"F21","anomalia":"Fuga de água em sifões, bichas ou ligações de lavatórios/sanitas","acao":"Substituir vedantes, sifões ou bichas danificadas.","origem":"Base"},{"cod":"F21","anomalia":"Louças sanitárias, tampos ou dispensadores partidos/soltos","acao":"Fixar ou substituir equipamentos sanitários danificados.","origem":"Base"},{"cod":"F21","anomalia":"Extração de ar das instalações sanitárias parada ou ruidosa","acao":"Reparar extrator e limpar grelhas de extração.","origem":"Base"},{"cod":"F22.01","anomalia":"Compactador estacionário com fuga hidráulica, sujidade ou proteção de segurança danificada","acao":"Reparar fuga hidráulica, limpar envolvente e verificar encravamentos de segurança.","origem":"Base"},{"cod":"F22.02","anomalia":"Separador de gorduras colmatado, com maus odores ou limpeza periódica em atraso","acao":"Programar aspiração/limpeza do separador de gorduras por operador licenciado.","origem":"Base"},{"cod":"F22.03","anomalia":"Caixa separadora de hidrocarbonetos com excesso de óleos/lamas ou sem manutenção","acao":"Programar limpeza/aspiração por entidade licenciada e arquivar e-GAR.","origem":"Base"},{"cod":"F22.04","anomalia":"Kit anti-derrames incompleto, violado ou ausente em zona de armazenamento de químicos/óleos","acao":"Repor ou completar kit anti-derrames e sinalizar localização.","origem":"Base"},{"cod":"F23.01","anomalia":"Porta automática com sensores desalinhados, abertura lenta ou ruído na guia","acao":"Limpar guia, afinar sensores de presença/segurança e testar abertura em emergência.","origem":"Base"},{"cod":"F23.02","anomalia":"Portão motorizado / porta seccionada com painéis amolgados ou cabos/molas desgastados","acao":"Substituir painéis ou cabos/molas desgastados e afinar portão.","origem":"Base"},{"cod":"F23.02","anomalia":"Borrachas de vedação do portão rasgadas ou em falta (infiltração de ar/poeiras)","acao":"Substituir borrachas de vedação perimetrais e inferiores.","origem":"Base"},{"cod":"F23.02","anomalia":"Fotocélulas ou banda de segurança desalinhadas ou inoperacionais","acao":"Alinhar ou substituir dispositivos de segurança anti-esmagamento.","origem":"Base"},{"cod":"F23.03","anomalia":"Barreira de acesso com braço danificado, motor avariado ou fotocélula inoperacional","acao":"Reparar motor/braço e testar fotocélulas e laço indutivo.","origem":"Base"},{"cod":"F23.04","anomalia":"Porta de acesso motorizada / rápida com tela rasgada ou comando avariado","acao":"Reparar tela/guias e repor funcionamento automático seguro.","origem":"Base"},{"cod":"F24.01","anomalia":"Depósito de combustível sem bacia de retenção estanque, com fuga ou falta de sinalética","acao":"Reparar fugas, garantir retenção secundária estanque e sinalizar perigo de incêndio.","origem":"Base"},{"cod":"F24.02","anomalia":"Tubagem de gás/combustível corroída, sem identificação de cor ou válvula de corte obstruída","acao":"Tratar corrosão, identificar tubagem e manter válvula de corte acessível e sinalizada.","origem":"Base"},{"cod":"F25.13","anomalia":"Filtros da hotte saturados de gordura ou extração deficiente","acao":"Proceder à limpeza/substituição dos filtros de gorduras e verificar extrator.","origem":"Base"},{"cod":"F25.32","anomalia":"Máquina dispensadora de água com fuga ou filtro fora de validade","acao":"Substituir filtro e reparar ligações hidráulicas.","origem":"Base"},{"cod":"F25.38","anomalia":"Insetocaptor desligado, com lâmpadas UV fundidas ou placa adesiva saturada","acao":"Substituir lâmpadas UV e placas adesivas.","origem":"Base"},{"cod":"F26.01","anomalia":"Contador de água/energia ilegível, parado ou com fuga nas ligações","acao":"Reparar ligações ou substituir contador avariado.","origem":"Base"},{"cod":"F26.02","anomalia":"Medidor / manómetro / termómetro partido ou sem leitura","acao":"Substituir instrumento de medida avariado.","origem":"Base"},{"cod":"F26.03","anomalia":"Analisador de energia desligado, sem comunicação ou com leituras inconsistentes","acao":"Verificar alimentação, transformadores de intensidade e comunicação.","origem":"Base"},{"cod":"F27.01","anomalia":"Postos de isco / desinfestação danificados, abertos ou sem registo de visita atualizado","acao":"Repor postos danificados e garantir visitas periódicas de controlo de pragas.","origem":"Base"},{"cod":"F28.01","anomalia":"Painéis fotovoltaicos com acumulação excessiva de sujidade ou dejetos de aves","acao":"Programar lavagem dos módulos fotovoltaicos.","origem":"Base"},{"cod":"F28.01","anomalia":"Sombreamento de painéis por vegetação ou obstáculos","acao":"Efetuar corte de vegetação ou remover elementos de sombreamento.","origem":"Base"},{"cod":"F28.01","anomalia":"Módulos fotovoltaicos partidos ou com sinais de sobreaquecimento (hotspots)","acao":"Realizar inspeção termográfica e substituir módulos danificados.","origem":"Base"},{"cod":"F28.01","anomalia":"Cablagem DC solta, sem proteção UV ou a tocar na cobertura","acao":"Fixar cablagem em caminho de cabos e proteger mecanicamente.","origem":"Base"},{"cod":"F28.01","anomalia":"Inversor solar desligado ou com alarme ativo","acao":"Diagnosticar falha no inversor e repor produção fotovoltaica.","origem":"Base"},{"cod":"F28.02","anomalia":"Coletores solares térmicos sujos, vidro partido ou fuga no circuito primário","acao":"Limpar coletores, reparar fugas e verificar pressão/anticongelante do circuito.","origem":"Base"},{"cod":"F28.02","anomalia":"Isolamento das tubagens solares exteriores degradado pelos UV","acao":"Substituir isolamento térmico por material resistente a alta temperatura e UV.","origem":"Base"},{"cod":"F31.01","anomalia":"Controlador de rega desprogramado (rega durante chuva/dia) ou sem pilhas/alimentação","acao":"Reprogramar controlador de rega para horário noturno e verificar sensor de chuva.","origem":"Base"},{"cod":"F31.02","anomalia":"Fuga de água ou aspersores partidos no sistema de rega","acao":"Substituir aspersores danificados e reparar fugas na rede de rega.","origem":"Base"},{"cod":"F31.03","anomalia":"Vegetação excessiva junto a fachadas, equipamentos AVAC ou painéis solares","acao":"Efetuar poda/limpeza de vegetação para não obstruir equipamentos nem coberturas.","origem":"Base"},{"cod":"F33.01","anomalia":"Câmara frigorífica com borrachas da porta rasgadas, formação excessiva de gelo ou alarme","acao":"Substituir vedantes, verificar ciclo de descongelação e repor temperatura de operação.","origem":"Base"},{"cod":"F33.01","anomalia":"Alarme de pessoa fechada no interior da câmara inoperacional","acao":"Reparar imediatamente botão de pânico e sinalizador sonoro/luminoso.","origem":"Base"},{"cod":"F33.04","anomalia":"Frigorífico com vedação deficiente, condensador sujo ou temperatura fora de intervalo","acao":"Limpar condensador, substituir borrachas e afinar termóstato.","origem":"Base"},{"cod":"F33.08","anomalia":"Arca frigorífica com acumulação excessiva de gelo ou tampa mal vedada","acao":"Descongelar arca e substituir vedantes da tampa.","origem":"Base"},{"cod":"F34.01","anomalia":"Compressor de ar com fuga de ar/óleo, purgador bloqueado ou falta de inspeção do reservatório","acao":"Reparar fugas, purgar condensados e verificar inspeção legal do reservatório sob pressão.","origem":"Base"},{"cod":"F34.02","anomalia":"Lava-olhos de emergência obstruído, sem tampas protetoras ou sem pressão de água","acao":"Desobstruir, repor tampas higiénicas e testar caudal/pressão.","origem":"Base"},{"cod":"F35","anomalia":"Plano de recalibração de sensores em atraso ou sem evidências de calibração","acao":"Executar calibração periódica das sondas críticas e arquivar certificados.","origem":"Base"},{"cod":"F36","anomalia":"Ações do plano de recomissionamento pendentes ou sem registo de acompanhamento","acao":"Rever e executar ações previstas no plano de recomissionamento.","origem":"Base"}]};
+
+    /* Ordem de prioridade baseada no que mais aparece em auditorias a armazéns, escritórios e serviços */
+    const TOP_EQUIP_CODES_PRIORITY = [
+      'F11.01', // Unidades de Tratamento de Ar (UTA)
+      'F11.03', // Unidades de Expansão Directa (VRV/VRF/Split)
+      'F10.01', // Geradores de Água Fria / Bombas de Calor (Chiller)
+      'F04.01', // Aparelhos de Iluminação
+      'F04.03', // Iluminação de Emergência
+      'F03.01', // Quadro Geral de Baixa Tensão (QGBT)
+      'F03.02', // Quadros Eléctricos
+      'F17.01', // Extinção Portátil (Extintores)
+      'F18.01', // Portas Corta-Fogo
+      'F16.01', // Detecção de Incêndios (CDI)
+      'F17.04', // Carretéis (RIA)
+      'F15.01', // Grupos de Bombagem de Incêndios (CBI)
+      'F11.15', // Ventiladores
+      'F11.04', // Ventiloconvectores
+      'F12.01', // Condutas e Acessórios
+      'F12.03', // Grelhas e Difusores
+      'F19.01', // Elevadores
+      'F23.02', // Portões Motorizados (Portas Seccionadas)
+      'F19.05', // Pontes Móveis (Cais de Carga)
+      'F01.81', // Pólos Técnicos (Salas Técnicas)
+      'F01.12', // Tecto Falso
+      'F01.31', // Cobertura-Plana
+      'F20.02', // Caleiras, Ralos, Sumidouros e Algerozes
+      'F13.01', // Tubagens e Acessórios
+      'F10.06', // Sistemas de Acumulação de Energia (AQS)
+      'F09.01', // Sistema de Monitorização e Controlo (GTC)
+      'F28.01', // Instalação Fotovoltaica (UPAC)
+      'F03.13', // Carregadores Veículos Elétricos (PCVE)
+      'F06.01', // Grupos Electrogéneos Diesel
+      'F07.01', // UPS Estáticos
+      'F21',    // Instalações Sanitárias
+      'F03.03', // Baterias de Condensadores
+      'F18.06', // Sinalética de Emergência
+      'F01.26', // Sinalética (CE / Geral)
+      'F02.02', // Posto de Transformação
+      'F15.02', // Grupos de Bombagem de Água de AVAC
+      'F13.04', // Vasos de Expansão
+      'F14.02', // Descalcificação (Amaciador)
+      'F11.02', // Unidades de Ar Novo (UTAN)
+      'F04.02', // Aparelhos de Iluminação Exterior
+      'F10.02', // Geradores de Água Quente (Caldeiras)
+      'F17.07', // Rede de Sprinklers
+      'F18.04', // Selagem Corta-Fogo
+      'F03.05', // Cabos e Caminhos de Cabos
+      'F03.06', // Tomadas e Mecanismos
+      'F16.07', // Deteção de CO
+      'F01.01', // Pavimento
+      'F01.22', // Fachada
+      'F05.01', // Rede de Terra
+      'F05.02'  // SPDA / Pára-Raios
+    ];
+
+    /* Siglas e termos comuns usados no terreno para pesquisa instantânea */
+    const EQUIP_SEARCH_ALIASES = {
+      'F11.01': 'uta tratamento ar filtros correias',
+      'F11.02': 'utan ar novo',
+      'F11.03': 'vrv vrf split multi-split ac ar condicionado cassete expansao direta',
+      'F11.04': 'ventiloconvector fan coil fancoil',
+      'F11.10': 'cortina de ar',
+      'F11.15': 'extrator insuflador ventilador extracao desenfumagem',
+      'F10.01': 'chiller bomba de calor agua fria',
+      'F10.02': 'caldeira agua quente',
+      'F10.06': 'termoacumulador aqs deposito inercia',
+      'F04.01': 'luz luminaria campanula foco led lampada interior',
+      'F04.02': 'projetor exterior luz exterior',
+      'F04.03': 'bloco autonomo emergencia pictograma saida',
+      'F03.01': 'qgbt quadro geral eletrico',
+      'F03.02': 'qe quadro parcial quadro eletrico disjuntor',
+      'F03.03': 'condensadores energia reativa',
+      'F03.04': 'variador frequencia vsd',
+      'F03.05': 'cabo caminho de cabos caixa derivacao',
+      'F03.06': 'tomada interruptor mecanismo',
+      'F03.13': 'pcve posto carregamento carro eletrico carregador',
+      'F03.14': 'upac painel solar fotovoltaico inversor',
+      'F28.01': 'upac painel solar fotovoltaico inversor fv',
+      'F28.02': 'coletor solar termico aqs',
+      'F02.01': 'posto seccionamento mt media tensao',
+      'F02.02': 'pt posto transformacao transformador mt media tensao',
+      'F05.01': 'terra caixa terra resistencia',
+      'F05.02': 'spda para-raios para raios',
+      'F06.01': 'gerador grupo eletrogeneo gasoleo diesel',
+      'F07.01': 'ups bateria',
+      'F07.03': 'baterias ups',
+      'F09.01': 'gtc sace bms gestao tecnica horarios sondas override',
+      'F09.02': 'quadro gtc sace',
+      'F12.01': 'conduta ar isolamento',
+      'F12.03': 'grelha difusor',
+      'F13.01': 'tubagem tubo agua fuga isolamento',
+      'F13.04': 'vaso expansao',
+      'F14.02': 'amaciador descalcificador sal',
+      'F14.05': 'legionella analise agua',
+      'F15.01': 'cbi bomba incendio motobomba eletrobomba jockey',
+      'F15.02': 'bomba avac circulacao',
+      'F15.06': 'hidropressora grupo pressao agua potavel',
+      'F16.01': 'cdi sadi central incendios detetor botoneira',
+      'F16.02': 'detetor gas',
+      'F16.07': 'co monoxido carbono garagem parque',
+      'F17.01': 'extintor extintores',
+      'F17.04': 'ria carretel carretel incendio',
+      'F17.07': 'sprinkler sprinklers',
+      'F18.01': 'pcf porta corta fogo corta-fogo mola antipanico',
+      'F18.02': 'portao corta fogo',
+      'F18.04': 'selagem corta fogo atravessamento',
+      'F18.06': 'planta emergencia saida sinaletica',
+      'F19.01': 'elevador monta-cargas cabina selo casa maquinas',
+      'F19.05': 'cais carga nivelador fole ponte movel',
+      'F20.02': 'ralo caleira sumidouro algeroz cobertura',
+      'F21': 'wc casa de banho sanitario torneira autoclismo sanita',
+      'F23.01': 'porta automatica vidro',
+      'F23.02': 'porta seccionada portao motorizado cais armazem',
+      'F23.04': 'porta rapida acesso',
+      'F01.12': 'teto falso placa infiltracao',
+      'F01.26': 'ce certificado energetico sinaletica',
+      'F01.31': 'cobertura plana agua estagnada linha de vida',
+      'F01.81': 'sala tecnica arrecadacao polo tecnico',
+      'F33.01': 'camara frigorifica frio',
+      'F34.01': 'compressor ar comprimido'
+    };
+
+    const QF_SPECIALTY_TABS = [
+      { id: 'all', label: 'Todos' },
+      { id: 'top', label: 'Mais Frequentes' },
+      { id: 'avac', label: 'AVAC' },
+      { id: 'eletrica', label: 'Elétrica / Ilum.' },
+      { id: 'scie', label: 'SCIE' },
+      { id: 'edificio', label: 'Edifício' },
+      { id: 'aguas', label: 'Águas / AQS' },
+      { id: 'transporte', label: 'Elev. / Portões' },
+      { id: 'gtc_solar', label: 'GTC / Solar / PCVE' }
+    ];
+
+    let catalogoEquipamentos = [];
+    let catalogoAnomalias = [];
+    let catalogoLoadedSource = 'base';
+    let catalogoUsoFreq = { eq: {}, anom: {}, acao: {} };
+
+    function loadCatalogoUsoFreq() {
+      try {
+        const raw = localStorage.getItem(CATALOGO_USO_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            catalogoUsoFreq = {
+              eq: parsed.eq && typeof parsed.eq === 'object' ? parsed.eq : {},
+              anom: parsed.anom && typeof parsed.anom === 'object' ? parsed.anom : {},
+              acao: parsed.acao && typeof parsed.acao === 'object' ? parsed.acao : {}
+            };
+          }
+        }
+      } catch (_) {}
+    }
+
+    function saveCatalogoUsoFreq() {
+      try {
+        localStorage.setItem(CATALOGO_USO_KEY, JSON.stringify(catalogoUsoFreq));
+      } catch (_) {}
+    }
+
+    function bumpCatalogoUsage(eqKey, anomText, acaoText) {
+      if (eqKey) {
+        catalogoUsoFreq.eq[eqKey] = (catalogoUsoFreq.eq[eqKey] || 0) + 1;
+      }
+      if (anomText) {
+        const kA = normalizarTexto(anomText);
+        if (kA) catalogoUsoFreq.anom[kA] = (catalogoUsoFreq.anom[kA] || 0) + 1;
+      }
+      if (acaoText) {
+        const kAc = normalizarTexto(acaoText);
+        if (kAc) catalogoUsoFreq.acao[kAc] = (catalogoUsoFreq.acao[kAc] || 0) + 1;
+      }
+      saveCatalogoUsoFreq();
+    }
+
+    function getSpecialtyForEquip(codFam, cod) {
+      const cf = String(codFam || '').toUpperCase();
+      const c = String(cod || '').toUpperCase();
+      if (c === 'F03.13' || c === 'F03.14' || cf === 'F09' || cf === 'F28') return 'gtc_solar';
+      if (['F10', 'F11', 'F12', 'F33'].includes(cf)) return 'avac';
+      if (['F02', 'F03', 'F04', 'F05', 'F06', 'F07', 'F08', 'F26'].includes(cf)) return 'eletrica';
+      if (['F16', 'F17', 'F18'].includes(cf) || c === 'F15.01') return 'scie';
+      if (['F13', 'F14', 'F15', 'F20', 'F21', 'F22', 'F29'].includes(cf)) return 'aguas';
+      if (['F19', 'F23'].includes(cf)) return 'transporte';
+      return 'edificio';
+    }
+
+    function normalizeCatalogoRawData(raw) {
+      const eqMap = new Map();
+      const anomList = [];
+      const anomSeen = new Set();
+
+      const addEquip = (item) => {
+        if (!item || typeof item !== 'object') return '';
+        const codFam = String(item.codFam || item.codigoFamilia || item.famCod || item.cf || '').trim().toUpperCase();
+        const familia = String(item.familia || item.fam || item.nivel1 || '').trim();
+        const sub = String(item.sub || item.subcodigo || item.subCod || item.sc || '').trim();
+        let cod = String(item.cod || item.codigo || item.codigoEquipamento || item.codEq || item.code || '').trim().toUpperCase();
+        if (!cod && codFam) {
+          cod = (!sub || sub === '-') ? codFam : `${codFam}.${sub}`;
+        }
+        let eq = String(item.eq || item.equipamento || item.subfamilia || item.nivel2 || item.nome || '').trim();
+        if (!eq) eq = familia;
+        if (!cod && !eq) return '';
+        const key = cod || ('TXT_' + normalizarTexto(eq));
+        if (!eqMap.has(key)) {
+          eqMap.set(key, {
+            codFam: codFam || (cod.includes('.') ? cod.split('.')[0] : cod),
+            familia: familia || '',
+            sub: sub || (cod.includes('.') ? cod.split('.')[1] : ''),
+            cod: cod,
+            eq: eq
+          });
+        } else {
+          const ex = eqMap.get(key);
+          if (!ex.familia && familia) ex.familia = familia;
+          if (!ex.eq && eq) ex.eq = eq;
+        }
+        return key;
+      };
+
+      const addAnom = (codKey, eqName, anomalia, acao, origem) => {
+        const aTxt = String(anomalia || '').trim();
+        const acTxt = String(acao || '').trim();
+        if (!aTxt) return;
+        const sig = `${codKey}||${normalizarTexto(aTxt)}`;
+        if (anomSeen.has(sig)) {
+          if (acTxt) {
+            const found = anomList.find(x => `${x.codKey}||${normalizarTexto(x.anomalia)}` === sig);
+            if (found && !found.acao) found.acao = acTxt;
+          }
+          return;
+        }
+        anomSeen.add(sig);
+        anomList.push({
+          codKey: codKey,
+          cod: codKey.startsWith('TXT_') ? '' : codKey,
+          eq: String(eqName || '').trim(),
+          anomalia: aTxt,
+          acao: acTxt,
+          origem: String(origem || 'Base').trim()
+        });
+      };
+
+      if (Array.isArray(raw)) {
+        raw.forEach(entry => {
+          const key = addEquip(entry);
+          if (!key) return;
+          const eqObj = eqMap.get(key);
+          if (Array.isArray(entry.anomalias)) {
+            entry.anomalias.forEach(subA => {
+              if (typeof subA === 'string') {
+                addAnom(key, eqObj.eq, subA, '', entry.origem);
+              } else if (subA && typeof subA === 'object') {
+                addAnom(key, eqObj.eq, subA.anomalia || subA.anom || subA.desc, subA.acao || subA.accao || subA.action, subA.origem || entry.origem);
+              }
+            });
+          } else {
+            const aTxt = entry.anomalia || entry.anom || entry.desc || '';
+            const acTxt = entry.acao || entry.accao || entry.action || '';
+            if (aTxt) addAnom(key, eqObj.eq, aTxt, acTxt, entry.origem);
+          }
+        });
+      } else if (raw && typeof raw === 'object') {
+        const eqArr = raw.equipamentos || raw.codigos || raw.baseCodigos || [];
+        const anArr = raw.anomalias || raw.catalogo || raw.items || raw.rows || [];
+        if (Array.isArray(eqArr)) {
+          eqArr.forEach(e => addEquip(e));
+        }
+        if (Array.isArray(anArr)) {
+          anArr.forEach(a => {
+            const key = addEquip(a);
+            const cKey = key || String(a.cod || a.codigo || a.codigoEquipamento || a.codEq || '').trim().toUpperCase();
+            if (!cKey) return;
+            const eqObj = eqMap.get(cKey);
+            const eqNome = (eqObj && eqObj.eq) ? eqObj.eq : String(a.eq || a.equipamento || '').trim();
+            if (!eqMap.has(cKey) && eqNome) {
+              addEquip({ cod: cKey, eq: eqNome, codFam: a.codFam || '', familia: a.familia || '', sub: a.sub || '' });
+            }
+            addAnom(cKey, eqNome, a.anomalia || a.anom || a.desc, a.acao || a.accao || a.action, a.origem);
+          });
+        }
+      }
+
+      // Contar anomalias por equipamento e enriquecer índice de pesquisa
+      const countByKey = {};
+      const anomTextByKey = {};
+      anomList.forEach(a => {
+        countByKey[a.codKey] = (countByKey[a.codKey] || 0) + 1;
+        anomTextByKey[a.codKey] = (anomTextByKey[a.codKey] ? anomTextByKey[a.codKey] + ' ' : '') + a.anomalia;
+      });
+
+      const eqList = Array.from(eqMap.entries()).map(([key, item]) => {
+        const prioIdx = TOP_EQUIP_CODES_PRIORITY.indexOf(item.cod);
+        const alias = EQUIP_SEARCH_ALIASES[item.cod] || '';
+        return {
+          key: key,
+          codFam: item.codFam,
+          familia: item.familia,
+          sub: item.sub,
+          cod: item.cod,
+          eq: item.eq,
+          specialty: getSpecialtyForEquip(item.codFam, item.cod),
+          prioRank: prioIdx !== -1 ? prioIdx : 9999,
+          isTop: prioIdx !== -1 && prioIdx < 36,
+          anomCount: countByKey[key] || 0,
+          alias: alias,
+          searchHaystack: normalizarTexto(`${item.cod} ${item.codFam} ${item.eq} ${item.familia} ${alias}`),
+          anomHaystack: normalizarTexto(anomTextByKey[key] || '')
+        };
+      });
+
+      return { equipamentos: eqList, anomalias: anomList };
+    }
+
+    function initCatalogoAnomaliasFromSource() {
+      loadCatalogoUsoFreq();
+      let parsedRaw = null;
+      let srcLabel = 'base';
+
+      if (window.LMSI_CATALOGO_B64) {
+        try {
+          const txt = decodeBase64Utf8(window.LMSI_CATALOGO_B64);
+          parsedRaw = JSON.parse(txt);
+          srcLabel = 'excel';
+          try { localStorage.setItem(CATALOGO_CACHE_KEY, txt); } catch (_) {}
+        } catch (err) {
+          console.warn('Erro ao ler LMSI_CATALOGO_B64:', err);
+        }
+      } else if (window.LMSI_CATALOGO) {
+        parsedRaw = window.LMSI_CATALOGO;
+        srcLabel = 'excel';
+        try { localStorage.setItem(CATALOGO_CACHE_KEY, JSON.stringify(parsedRaw)); } catch (_) {}
+      }
+
+      if (!parsedRaw) {
+        try {
+          const cached = localStorage.getItem(CATALOGO_CACHE_KEY);
+          if (cached) {
+            parsedRaw = JSON.parse(cached);
+            srcLabel = 'cache';
+          }
+        } catch (_) {}
+      }
+
+      if (!parsedRaw) {
+        parsedRaw = DEFAULT_CATALOGO_FALLBACK;
+        srcLabel = 'base';
+      }
+
+      const norm = normalizeCatalogoRawData(parsedRaw);
+      if (norm.equipamentos.length === 0) {
+        const fb = normalizeCatalogoRawData(DEFAULT_CATALOGO_FALLBACK);
+        catalogoEquipamentos = fb.equipamentos;
+        catalogoAnomalias = fb.anomalias;
+        catalogoLoadedSource = 'base';
+      } else {
+        catalogoEquipamentos = norm.equipamentos;
+        catalogoAnomalias = norm.anomalias;
+        catalogoLoadedSource = srcLabel;
+      }
+    }
+
+    function addRuntimeItemToCatalogo(eqObj, eqNameFinal, anomalia, acao) {
+      const anom = String(anomalia || '').trim();
+      const ac = String(acao || '').trim();
+      if (!anom) return;
+      const codKey = (eqObj && eqObj.key) ? eqObj.key : ('TXT_' + normalizarTexto(eqNameFinal));
+      if (!codKey || codKey === 'TXT_') return;
+
+      if (!catalogoEquipamentos.some(e => e.key === codKey)) {
+        catalogoEquipamentos.push({
+          key: codKey,
+          codFam: '',
+          familia: 'Adicionado em visita',
+          sub: '',
+          cod: '',
+          eq: eqNameFinal,
+          specialty: 'edificio',
+          prioRank: 500,
+          isTop: false,
+          anomCount: 0,
+          alias: '',
+          searchHaystack: normalizarTexto(eqNameFinal),
+          anomHaystack: ''
+        });
+      }
+
+      const targetEq = catalogoEquipamentos.find(e => e.key === codKey);
+      const anomNorm = normalizarTexto(anom);
+      const existing = catalogoAnomalias.find(a => a.codKey === codKey && normalizarTexto(a.anomalia) === anomNorm);
+      if (!existing) {
+        catalogoAnomalias.unshift({
+          codKey: codKey,
+          cod: targetEq ? targetEq.cod : '',
+          eq: targetEq ? targetEq.eq : eqNameFinal,
+          anomalia: anom,
+          acao: ac,
+          origem: 'Sessão'
+        });
+        if (targetEq) {
+          targetEq.anomCount = (targetEq.anomCount || 0) + 1;
+          targetEq.anomHaystack = (targetEq.anomHaystack ? targetEq.anomHaystack + ' ' : '') + anomNorm;
+        }
+      } else if (ac && !existing.acao) {
+        existing.acao = ac;
+      }
+    }
+
+    /* =========================================================================
+       ASSISTENTE FOTO RÁPIDA (4 PASSOS)
+       ========================================================================= */
     let pendingQuickPhotoDataUrl = '';
     let quickPhotoSendToBottom = true;
     let activeSpeechRec = null;
     let activeSpeechBtn = null;
     let activeSpeechFieldId = '';
+
+    let qfCurrentStep = 1;
+    let qfSelectedSpecialty = 'all';
+    let qfState = {
+      eqObj: null,
+      eqText: '',
+      anomaliaText: '',
+      acaoSugerida: '',
+      acaoText: ''
+    };
 
     function quickCameraRow() {
       if (activePage !== 'evidencias') {
@@ -5163,40 +6087,648 @@
 
     function openQuickPhotoModal(dataUrl) {
       stopQuickPhotoDictation();
+      if (catalogoEquipamentos.length === 0) {
+        initCatalogoAnomaliasFromSource();
+      }
       pendingQuickPhotoDataUrl = dataUrl || '';
       quickPhotoSendToBottom = true;
       updateQuickPhotoSendToggleUI();
-      const img = document.getElementById('qfPhotoPreview');
-      const eqEl = document.getElementById('qfEquipamento');
-      const anEl = document.getElementById('qfAnomalia');
-      const acEl = document.getElementById('qfAcao');
-      const stEl = document.getElementById('qfEstado');
-      const modal = document.getElementById('quickPhotoModal');
 
-      if (img) img.src = pendingQuickPhotoDataUrl;
-      if (eqEl) eqEl.value = '';
-      if (anEl) anEl.value = '';
-      if (acEl) acEl.value = '';
+      qfSelectedSpecialty = 'all';
+      qfState = {
+        eqObj: null,
+        eqText: '',
+        anomaliaText: '',
+        acaoSugerida: '',
+        acaoText: ''
+      };
+
+      ['qfMiniThumb1', 'qfMiniThumb2', 'qfMiniThumb3', 'qfPhotoPreview'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.src = pendingQuickPhotoDataUrl;
+      });
+      ['qfEqSearch', 'qfAnomSearch', 'qfAcaoSearch', 'qfEquipamento', 'qfAnomalia', 'qfAcao'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const stEl = document.getElementById('qfEstado');
       if (stEl) stEl.value = 'Novo';
 
+      const subEl = document.getElementById('qfCatalogStatusSub');
+      if (subEl) {
+        const srcTxt = catalogoLoadedSource === 'excel'
+          ? 'Catálogo Excel'
+          : (catalogoLoadedSource === 'cache' ? 'Catálogo sincronizado' : 'Catálogo base');
+        subEl.textContent = `${srcTxt} · mais frequentes em cima · pesquisa por nome, sigla ou código`;
+      }
+
+      const modal = document.getElementById('quickPhotoModal');
       if (modal) {
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';
       }
 
-      setTimeout(() => {
-        if (eqEl) eqEl.focus();
-      }, 90);
+      renderQfSpecialtyChips();
+      qfGoToStep(1, true);
     }
 
     function closeQuickPhotoModal() {
       stopQuickPhotoDictation();
       pendingQuickPhotoDataUrl = '';
       const modal = document.getElementById('quickPhotoModal');
-      const img = document.getElementById('qfPhotoPreview');
       if (modal) modal.classList.remove('open');
-      if (img) img.src = '';
+      ['qfMiniThumb1', 'qfMiniThumb2', 'qfMiniThumb3', 'qfPhotoPreview'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.src = '';
+      });
       document.body.style.overflow = '';
+    }
+
+    function qfGoToStep(stepNum, forceAllow = false) {
+      stopQuickPhotoDictation();
+      if (!forceAllow) {
+        if (stepNum === 2 && !qfState.eqText && !qfState.eqObj) return;
+        if (stepNum === 3 && !qfState.eqText && !qfState.eqObj) return;
+      }
+      qfCurrentStep = stepNum;
+
+      const titles = {
+        1: 'Foto Rápida — Equipamento',
+        2: 'Foto Rápida — Anomalia',
+        3: 'Foto Rápida — Ação',
+        4: 'Foto Rápida — Validação'
+      };
+      const titleEl = document.getElementById('qfModalTitleText');
+      if (titleEl) titleEl.textContent = titles[stepNum] || 'Foto Rápida';
+
+      for (let s = 1; s <= 4; s++) {
+        const pane = document.getElementById(`qfStep${s}`);
+        if (pane) pane.classList.toggle('active', s === stepNum);
+
+        const pill = document.getElementById(`qfStepPill${s}`);
+        if (pill) {
+          pill.classList.toggle('active', s === stepNum);
+          pill.classList.toggle('done', s < stepNum);
+        }
+      }
+
+      if (stepNum === 1) {
+        renderQfEquipamentosList();
+        const inp = document.getElementById('qfEqSearch');
+        if (inp) setTimeout(() => inp.focus(), 60);
+      } else if (stepNum === 2) {
+        const eqLabel = qfFormatEquipHeader();
+        const c2 = document.getElementById('qfCtxEq2');
+        if (c2) c2.textContent = eqLabel;
+        renderQfAnomaliasList();
+        const inp = document.getElementById('qfAnomSearch');
+        if (inp) setTimeout(() => inp.focus(), 60);
+      } else if (stepNum === 3) {
+        const c3e = document.getElementById('qfCtxEq3');
+        const c3a = document.getElementById('qfCtxAnom3');
+        if (c3e) c3e.textContent = qfFormatEquipHeader();
+        if (c3a) c3a.textContent = qfState.anomaliaText ? `Anomalia: ${qfState.anomaliaText}` : 'Sem anomalia selecionada';
+        renderQfAcoesList();
+        const inp = document.getElementById('qfAcaoSearch');
+        if (inp) setTimeout(() => inp.focus(), 60);
+      } else if (stepNum === 4) {
+        populateQfValidationStep();
+      }
+    }
+
+    function qfFormatEquipHeader() {
+      if (qfState.eqObj && qfState.eqObj.cod) {
+        return `${qfState.eqObj.cod} · ${qfState.eqText || qfState.eqObj.eq}`;
+      }
+      return qfState.eqText || 'Equipamento';
+    }
+
+    function qfClearSearch(inputId, rerenderFn) {
+      const inp = document.getElementById(inputId);
+      if (inp) {
+        inp.value = '';
+        inp.focus();
+      }
+      if (typeof rerenderFn === 'function') rerenderFn();
+    }
+
+    function updateQfClearBtn(inputId, clearBtnId) {
+      const inp = document.getElementById(inputId);
+      const btn = document.getElementById(clearBtnId);
+      if (btn && inp) {
+        btn.classList.toggle('visible', inp.value.trim().length > 0);
+      }
+    }
+
+    function renderQfSpecialtyChips() {
+      const wrap = document.getElementById('qfEqCatChips');
+      if (!wrap) return;
+      wrap.innerHTML = QF_SPECIALTY_TABS.map(tab => `
+        <button type="button"
+          class="qf-cat-chip ${qfSelectedSpecialty === tab.id ? 'active' : ''}"
+          onclick="selectQfSpecialty('${tab.id}')">
+          ${escapeHtml(tab.label)}
+        </button>
+      `).join('');
+    }
+
+    function selectQfSpecialty(tabId) {
+      qfSelectedSpecialty = tabId;
+      renderQfSpecialtyChips();
+      renderQfEquipamentosList();
+    }
+
+    function scoreEquipMatch(eqItem, tokens, rawNorm) {
+      if (tokens.length === 0) {
+        const useCount = catalogoUsoFreq.eq[eqItem.key] || 0;
+        // Mais usados no telemóvel + mais frequentes nas instalações em primeiro
+        let base = 0;
+        if (useCount > 0) base += 5000 + Math.min(useCount, 100) * 20;
+        if (eqItem.prioRank < 9999) base += (2000 - eqItem.prioRank * 20);
+        if (eqItem.anomCount > 0) base += 200 + Math.min(eqItem.anomCount, 20);
+        return base;
+      }
+
+      const hay = eqItem.searchHaystack;
+      const anomHay = eqItem.anomHaystack;
+      const codNorm = normalizarTexto(eqItem.cod);
+      const eqNorm = normalizarTexto(eqItem.eq);
+
+      // Todos os tokens têm de aparecer no haystack do equipamento OU nas suas anomalias
+      let matchedInEq = 0;
+      let matchedInAnom = 0;
+      for (const tk of tokens) {
+        if (hay.includes(tk)) {
+          matchedInEq++;
+        } else if (anomHay.includes(tk)) {
+          matchedInAnom++;
+        } else {
+          return -1;
+        }
+      }
+
+      let score = matchedInEq * 120 + matchedInAnom * 45;
+      if (codNorm === rawNorm) score += 2000;
+      else if (codNorm.startsWith(rawNorm)) score += 900;
+      if (eqNorm === rawNorm) score += 1500;
+      else if (eqNorm.startsWith(rawNorm)) score += 700;
+      if (eqItem.alias && normalizarTexto(eqItem.alias).split(' ').includes(rawNorm)) score += 850;
+      if (eqItem.prioRank < 9999) score += (250 - eqItem.prioRank * 3);
+      score += Math.min(catalogoUsoFreq.eq[eqItem.key] || 0, 20) * 15;
+      if (eqItem.anomCount > 0) score += 30;
+      return score;
+    }
+
+    function renderQfEquipamentosList() {
+      updateQfClearBtn('qfEqSearch', 'qfEqSearchClear');
+      const listEl = document.getElementById('qfEqList');
+      const rawInput = (document.getElementById('qfEqSearch')?.value || '').trim();
+      const rawNorm = normalizarTexto(rawInput);
+      const tokens = rawNorm ? rawNorm.split(/\s+/).filter(Boolean) : [];
+      if (!listEl) return;
+
+      let pool = catalogoEquipamentos;
+      if (qfSelectedSpecialty === 'top') {
+        pool = pool.filter(e => e.isTop || (catalogoUsoFreq.eq[e.key] || 0) > 0);
+      } else if (qfSelectedSpecialty !== 'all') {
+        pool = pool.filter(e => e.specialty === qfSelectedSpecialty);
+      }
+
+      const scored = [];
+      for (const item of pool) {
+        const sc = scoreEquipMatch(item, tokens, rawNorm);
+        if (sc >= 0) {
+          scored.push({ item, score: sc });
+        }
+      }
+
+      scored.sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        return a.item.cod.localeCompare(b.item.cod, 'pt');
+      });
+
+      let html = '';
+
+      if (rawInput) {
+        const exactMatch = scored.some(s => normalizarTexto(s.item.eq) === rawNorm);
+        if (!exactMatch) {
+          html += `
+            <button type="button" class="qf-pick-item is-custom-add" onclick="qfSelectCustomEquipamento()">
+              <div class="qf-pick-main">
+                <div class="qf-pick-title">+ Usar equipamento: “${escapeHtml(rawInput)}”</div>
+                <div class="qf-pick-meta"><span>Registo livre (fica guardado para importar no Excel)</span></div>
+              </div>
+              <span class="qf-count-pill">Novo</span>
+            </button>
+          `;
+        }
+      }
+
+      if (scored.length === 0) {
+        if (!rawInput) {
+          html += `<div class="qf-empty-msg">Sem equipamentos nesta categoria.</div>`;
+        } else {
+          html += `<div class="qf-empty-msg">Sem correspondência no catálogo. Toca acima para usar “${escapeHtml(rawInput)}”.</div>`;
+        }
+        listEl.innerHTML = html;
+        return;
+      }
+
+      const showSections = (!rawInput && qfSelectedSpecialty === 'all');
+      let renderedTopHdr = false;
+      let renderedOtherHdr = false;
+      const limit = rawInput ? 45 : 80;
+      const slice = scored.slice(0, limit);
+
+      slice.forEach(({ item }) => {
+        const isFrequent = item.isTop || (catalogoUsoFreq.eq[item.key] || 0) > 0;
+        if (showSections) {
+          if (isFrequent && !renderedTopHdr) {
+            html += `<div class="qf-section-hdr"><span>Mais frequentes nas instalações</span><span>${scored.filter(s => s.item.isTop || (catalogoUsoFreq.eq[s.item.key] || 0) > 0).length}</span></div>`;
+            renderedTopHdr = true;
+          } else if (!isFrequent && !renderedOtherHdr) {
+            html += `<div class="qf-section-hdr"><span>Outros equipamentos do catálogo</span></div>`;
+            renderedOtherHdr = true;
+          }
+        }
+
+        const aliasShort = item.alias ? item.alias.split(' ').slice(0, 3).join(', ').toUpperCase() : '';
+        const metaParts = [];
+        if (item.familia) metaParts.push(escapeHtml(item.familia));
+        if (rawInput && aliasShort && !normalizarTexto(item.eq).includes(rawNorm)) {
+          metaParts.push(`<span style="color:var(--accent);">${escapeHtml(aliasShort)}</span>`);
+        }
+
+        html += `
+          <button type="button" class="qf-pick-item" onclick="qfSelectCatalogEquipamento('${escapeAttr(item.key)}')">
+            <div class="qf-pick-main">
+              <div class="qf-pick-title">
+                ${item.cod ? `<span class="qf-code-badge">${escapeHtml(item.cod)}</span> ` : ''}${escapeHtml(item.eq)}
+              </div>
+              ${metaParts.length ? `<div class="qf-pick-meta">${metaParts.join(' · ')}</div>` : ''}
+            </div>
+            <span class="qf-count-pill ${item.anomCount > 0 ? 'has-items' : ''}" title="${item.anomCount} anomalia(s) no catálogo">
+              ${item.anomCount > 0 ? item.anomCount : '—'}
+            </span>
+          </button>
+        `;
+      });
+
+      if (scored.length > limit) {
+        html += `<div class="qf-empty-msg">A mostrar ${limit} de ${scored.length} equipamentos — usa a pesquisa acima para filtrar.</div>`;
+      }
+
+      listEl.innerHTML = html;
+    }
+
+    function qfSelectCatalogEquipamento(eqKey) {
+      const found = catalogoEquipamentos.find(e => e.key === eqKey);
+      if (!found) return;
+      qfState.eqObj = found;
+      qfState.eqText = found.eq;
+      qfState.anomaliaText = '';
+      qfState.acaoSugerida = '';
+      qfState.acaoText = '';
+      const anomInp = document.getElementById('qfAnomSearch');
+      if (anomInp) anomInp.value = '';
+      const acaoInp = document.getElementById('qfAcaoSearch');
+      if (acaoInp) acaoInp.value = '';
+      qfGoToStep(2);
+    }
+
+    function qfSelectCustomEquipamento() {
+      const raw = (document.getElementById('qfEqSearch')?.value || '').trim();
+      if (!raw) return;
+      // Verifica se coincide com algum equipamento existente pelo nome exato
+      const norm = normalizarTexto(raw);
+      const exact = catalogoEquipamentos.find(e => normalizarTexto(e.eq) === norm || normalizarTexto(e.cod) === norm);
+      if (exact) {
+        qfSelectCatalogEquipamento(exact.key);
+        return;
+      }
+      qfState.eqObj = null;
+      qfState.eqText = raw;
+      qfState.anomaliaText = '';
+      qfState.acaoSugerida = '';
+      qfState.acaoText = '';
+      const anomInp = document.getElementById('qfAnomSearch');
+      if (anomInp) anomInp.value = '';
+      const acaoInp = document.getElementById('qfAcaoSearch');
+      if (acaoInp) acaoInp.value = '';
+      qfGoToStep(2);
+    }
+
+    function qfConfirmEqFromSearch() {
+      const raw = (document.getElementById('qfEqSearch')?.value || '').trim();
+      if (!raw) return;
+      const firstCatalogBtn = document.querySelector('#qfEqList .qf-pick-item:not(.is-custom-add)');
+      if (firstCatalogBtn) {
+        firstCatalogBtn.click();
+      } else {
+        qfSelectCustomEquipamento();
+      }
+    }
+
+    function qfSkipToValidation() {
+      const rawEq = (document.getElementById('qfEqSearch')?.value || '').trim();
+      if (rawEq && !qfState.eqText) {
+        qfState.eqText = rawEq;
+      }
+      qfGoToStep(4, true);
+    }
+
+    /* --- PASSO 2: ANOMALIAS --- */
+    function renderQfAnomaliasList() {
+      updateQfClearBtn('qfAnomSearch', 'qfAnomSearchClear');
+      const listEl = document.getElementById('qfAnomList');
+      const rawInput = (document.getElementById('qfAnomSearch')?.value || '').trim();
+      const rawNorm = normalizarTexto(rawInput);
+      const tokens = rawNorm ? rawNorm.split(/\s+/).filter(Boolean) : [];
+      if (!listEl) return;
+
+      const eqKey = qfState.eqObj ? qfState.eqObj.key : '';
+      const matchesTokens = (txt) => {
+        if (tokens.length === 0) return true;
+        const n = normalizarTexto(txt);
+        return tokens.every(t => n.includes(t));
+      };
+
+      const eqAnoms = eqKey
+        ? catalogoAnomalias.filter(a => a.codKey === eqKey && matchesTokens(`${a.anomalia} ${a.acao}`))
+        : [];
+
+      eqAnoms.sort((a, b) => {
+        const ua = catalogoUsoFreq.anom[normalizarTexto(a.anomalia)] || 0;
+        const ub = catalogoUsoFreq.anom[normalizarTexto(b.anomalia)] || 0;
+        return ub - ua;
+      });
+
+      let otherAnoms = [];
+      if (tokens.length > 0) {
+        const seenNorm = new Set(eqAnoms.map(a => normalizarTexto(a.anomalia)));
+        otherAnoms = catalogoAnomalias.filter(a => {
+          if (a.codKey === eqKey) return false;
+          if (!matchesTokens(`${a.anomalia} ${a.eq}`)) return false;
+          const na = normalizarTexto(a.anomalia);
+          if (seenNorm.has(na)) return false;
+          seenNorm.add(na);
+          return true;
+        }).slice(0, 20);
+      }
+
+      let html = '';
+
+      if (rawInput) {
+        const exactInList = eqAnoms.some(a => normalizarTexto(a.anomalia) === rawNorm);
+        if (!exactInList) {
+          html += `
+            <button type="button" class="qf-pick-item is-custom-add" onclick="qfSelectCustomAnomalia()">
+              <div class="qf-pick-main">
+                <div class="qf-pick-title">+ Nova anomalia: “${escapeHtml(rawInput)}”</div>
+                <div class="qf-pick-meta"><span>Será adicionada ao catálogo do Excel quando importares</span></div>
+              </div>
+              <span class="qf-count-pill">Nova</span>
+            </button>
+          `;
+        }
+      }
+
+      if (eqAnoms.length > 0) {
+        html += `<div class="qf-section-hdr"><span>Anomalias habituais deste equipamento</span><span>${eqAnoms.length}</span></div>`;
+        eqAnoms.forEach((a, idx) => {
+          html += `
+            <button type="button" class="qf-pick-item" onclick="qfSelectCatalogAnomalia(${idx}, 'eq')">
+              <div class="qf-pick-main">
+                <div class="qf-pick-title">${escapeHtml(a.anomalia)}</div>
+                ${a.acao ? `<div class="qf-pick-meta"><span>Ação sugerida: ${escapeHtml(a.acao.length > 78 ? a.acao.slice(0, 78) + '…' : a.acao)}</span></div>` : ''}
+              </div>
+            </button>
+          `;
+        });
+      } else if (!rawInput) {
+        html += `<div class="qf-empty-msg">Este equipamento ainda não tem anomalias registadas no catálogo. Escreve ou dita a anomalia acima e carrega em <strong>Avançar →</strong>.</div>`;
+      }
+
+      if (otherAnoms.length > 0) {
+        html += `<div class="qf-section-hdr"><span>Outras anomalias no catálogo</span><span>${otherAnoms.length}</span></div>`;
+        otherAnoms.forEach((a, idx) => {
+          html += `
+            <button type="button" class="qf-pick-item" onclick="qfSelectCatalogAnomalia(${idx}, 'other')">
+              <div class="qf-pick-main">
+                <div class="qf-pick-title">${escapeHtml(a.anomalia)}</div>
+                <div class="qf-pick-meta">${a.cod ? `<span class="qf-code-badge">${escapeHtml(a.cod)}</span>` : ''}<span>${escapeHtml(a.eq)}</span></div>
+              </div>
+            </button>
+          `;
+        });
+      }
+
+      window._qfRenderedEqAnoms = eqAnoms;
+      window._qfRenderedOtherAnoms = otherAnoms;
+      listEl.innerHTML = html;
+    }
+
+    function qfSelectCatalogAnomalia(idx, bucket) {
+      const list = bucket === 'eq' ? (window._qfRenderedEqAnoms || []) : (window._qfRenderedOtherAnoms || []);
+      const item = list[idx];
+      if (!item) return;
+      qfState.anomaliaText = item.anomalia;
+      qfState.acaoSugerida = item.acao || '';
+      qfState.acaoText = '';
+      const acaoInp = document.getElementById('qfAcaoSearch');
+      if (acaoInp) acaoInp.value = '';
+      qfGoToStep(3);
+    }
+
+    function qfSelectCustomAnomalia() {
+      const raw = (document.getElementById('qfAnomSearch')?.value || '').trim();
+      qfState.anomaliaText = raw;
+      qfState.acaoSugerida = '';
+      qfState.acaoText = '';
+      const acaoInp = document.getElementById('qfAcaoSearch');
+      if (acaoInp) acaoInp.value = '';
+      qfGoToStep(3);
+    }
+
+    function qfConfirmAnomFromSearch(allowEmpty = false) {
+      const raw = (document.getElementById('qfAnomSearch')?.value || '').trim();
+      if (!raw) {
+        if (allowEmpty) {
+          qfState.anomaliaText = qfState.anomaliaText || '';
+          qfGoToStep(3);
+        }
+        return;
+      }
+      qfSelectCustomAnomalia();
+    }
+
+    /* --- PASSO 3: AÇÕES --- */
+    function renderQfAcoesList() {
+      updateQfClearBtn('qfAcaoSearch', 'qfAcaoSearchClear');
+      const listEl = document.getElementById('qfAcaoList');
+      const rawInput = (document.getElementById('qfAcaoSearch')?.value || '').trim();
+      const rawNorm = normalizarTexto(rawInput);
+      const tokens = rawNorm ? rawNorm.split(/\s+/).filter(Boolean) : [];
+      if (!listEl) return;
+
+      const eqKey = qfState.eqObj ? qfState.eqObj.key : '';
+      const matchesTokens = (txt) => {
+        if (tokens.length === 0) return true;
+        const n = normalizarTexto(txt);
+        return tokens.every(t => n.includes(t));
+      };
+
+      const seenAcoes = new Set();
+      const recAcao = (qfState.acaoSugerida || '').trim();
+      const showRec = !!(recAcao && matchesTokens(recAcao));
+      if (showRec) seenAcoes.add(normalizarTexto(recAcao));
+
+      const eqAcoes = [];
+      if (eqKey) {
+        catalogoAnomalias.forEach(a => {
+          if (a.codKey === eqKey && a.acao && matchesTokens(a.acao)) {
+            const na = normalizarTexto(a.acao);
+            if (!seenAcoes.has(na)) {
+              seenAcoes.add(na);
+              eqAcoes.push(a.acao);
+            }
+          }
+        });
+      }
+      eqAcoes.sort((a, b) => (catalogoUsoFreq.acao[normalizarTexto(b)] || 0) - (catalogoUsoFreq.acao[normalizarTexto(a)] || 0));
+
+      const otherAcoes = [];
+      if (tokens.length > 0 || (!showRec && eqAcoes.length === 0)) {
+        catalogoAnomalias.forEach(a => {
+          if (otherAcoes.length >= 20) return;
+          if (a.acao && matchesTokens(a.acao)) {
+            const na = normalizarTexto(a.acao);
+            if (!seenAcoes.has(na)) {
+              seenAcoes.add(na);
+              otherAcoes.push({ acao: a.acao, eq: a.eq, cod: a.cod });
+            }
+          }
+        });
+      }
+
+      let html = '';
+
+      if (rawInput) {
+        const exactMatch = seenAcoes.has(rawNorm);
+        if (!exactMatch) {
+          html += `
+            <button type="button" class="qf-pick-item is-custom-add" onclick="qfSelectCustomAcao()">
+              <div class="qf-pick-main">
+                <div class="qf-pick-title">+ Nova ação: “${escapeHtml(rawInput)}”</div>
+                <div class="qf-pick-meta"><span>Usar esta ação recomendada</span></div>
+              </div>
+              <span class="qf-count-pill">Nova</span>
+            </button>
+          `;
+        }
+      }
+
+      if (showRec) {
+        html += `<div class="qf-section-hdr"><span>Ação recomendada para esta anomalia</span></div>`;
+        html += `
+          <button type="button" class="qf-pick-item is-recommended" onclick="qfSelectAcaoValue('rec', 0)">
+            <div class="qf-pick-main">
+              <div class="qf-pick-title">${escapeHtml(recAcao)}</div>
+              <div class="qf-pick-meta"><span class="qf-rec-badge">Recomendada</span><span>Toca para confirmar</span></div>
+            </div>
+          </button>
+        `;
+      }
+
+      if (eqAcoes.length > 0) {
+        html += `<div class="qf-section-hdr"><span>Outras ações deste equipamento</span><span>${eqAcoes.length}</span></div>`;
+        eqAcoes.forEach((ac, idx) => {
+          html += `
+            <button type="button" class="qf-pick-item" onclick="qfSelectAcaoValue('eq', ${idx})">
+              <div class="qf-pick-main">
+                <div class="qf-pick-title">${escapeHtml(ac)}</div>
+              </div>
+            </button>
+          `;
+        });
+      }
+
+      if (otherAcoes.length > 0) {
+        html += `<div class="qf-section-hdr"><span>Outras ações do catálogo</span></div>`;
+        otherAcoes.forEach((item, idx) => {
+          html += `
+            <button type="button" class="qf-pick-item" onclick="qfSelectAcaoValue('other', ${idx})">
+              <div class="qf-pick-main">
+                <div class="qf-pick-title">${escapeHtml(item.acao)}</div>
+                <div class="qf-pick-meta">${item.cod ? `<span class="qf-code-badge">${escapeHtml(item.cod)}</span>` : ''}<span>${escapeHtml(item.eq)}</span></div>
+              </div>
+            </button>
+          `;
+        });
+      }
+
+      if (!html) {
+        html = `<div class="qf-empty-msg">Escreve ou dita a ação recomendada acima, ou avança para a caixa de validação.</div>`;
+      }
+
+      window._qfRenderedRecAcao = recAcao;
+      window._qfRenderedEqAcoes = eqAcoes;
+      window._qfRenderedOtherAcoes = otherAcoes;
+      listEl.innerHTML = html;
+    }
+
+    function qfSelectAcaoValue(bucket, idx) {
+      if (bucket === 'rec') {
+        qfState.acaoText = window._qfRenderedRecAcao || '';
+      } else if (bucket === 'eq') {
+        qfState.acaoText = (window._qfRenderedEqAcoes || [])[idx] || '';
+      } else {
+        const it = (window._qfRenderedOtherAcoes || [])[idx];
+        qfState.acaoText = it ? it.acao : '';
+      }
+      qfGoToStep(4, true);
+    }
+
+    function qfSelectCustomAcao() {
+      const raw = (document.getElementById('qfAcaoSearch')?.value || '').trim();
+      qfState.acaoText = raw;
+      qfGoToStep(4, true);
+    }
+
+    function qfConfirmAcaoFromSearch(allowEmpty = false) {
+      const raw = (document.getElementById('qfAcaoSearch')?.value || '').trim();
+      if (raw) {
+        qfSelectCustomAcao();
+        return;
+      }
+      if (allowEmpty) {
+        if (!qfState.acaoText && qfState.acaoSugerida) {
+          qfState.acaoText = qfState.acaoSugerida;
+        }
+        qfGoToStep(4, true);
+      }
+    }
+
+    /* --- PASSO 4: VALIDAÇÃO DA FOTO RÁPIDA --- */
+    function populateQfValidationStep() {
+      const eqEl = document.getElementById('qfEquipamento');
+      const anEl = document.getElementById('qfAnomalia');
+      const acEl = document.getElementById('qfAcao');
+      const codeBar = document.getElementById('qfValCodeBar');
+      const codeTxt = document.getElementById('qfValCodeText');
+
+      if (eqEl) eqEl.value = qfState.eqText || '';
+      if (anEl) anEl.value = qfState.anomaliaText || '';
+      if (acEl) acEl.value = qfState.acaoText || '';
+
+      if (codeBar && codeTxt) {
+        if (qfState.eqObj && qfState.eqObj.cod) {
+          codeTxt.textContent = `Código Excel: ${qfState.eqObj.cod} (${qfState.eqObj.familia || qfState.eqObj.eq})`;
+          codeBar.style.display = 'flex';
+        } else {
+          codeBar.style.display = 'none';
+        }
+      }
     }
 
     function stopQuickPhotoDictation() {
@@ -5251,6 +6783,7 @@
             const atual = targetEl.value.trim();
             targetEl.value = atual ? `${atual} ${transcript}` : transcript;
             targetEl.focus();
+            targetEl.dispatchEvent(new Event('input', { bubbles: true }));
           }
         };
 
@@ -5281,6 +6814,8 @@
       const estado = (document.getElementById('qfEstado').value || 'Novo').trim() || 'Novo';
       const dataUrl = pendingQuickPhotoDataUrl;
       const shouldSendToBottom = !!quickPhotoSendToBottom;
+      const codEquipamento = (qfState.eqObj && qfState.eqObj.cod) ? qfState.eqObj.cod : '';
+      const eqBase = (qfState.eqObj && qfState.eqObj.eq) ? qfState.eqObj.eq : '';
 
       let targetRow = null;
       const existingEmptyIdx = anexoRows.findIndex(r =>
@@ -5311,11 +6846,17 @@
       }
 
       targetRow.eq = eq;
+      targetRow.eqBase = eqBase;
+      targetRow.codEquipamento = codEquipamento;
       targetRow.anomalia = anomalia;
       targetRow.acao = acao;
       targetRow.estado = estado;
       targetRow.foto = dataUrl;
       targetRow.manualPhoto = true;
+
+      // Memoriza frequência de uso e aprende novas anomalias na sessão
+      bumpCatalogoUsage(qfState.eqObj ? qfState.eqObj.key : ('TXT_' + normalizarTexto(eq)), anomalia, acao);
+      addRuntimeItemToCatalogo(qfState.eqObj, eq, anomalia, acao);
 
       highlightedRowId = shouldSendToBottom ? null : targetRow.id;
       closeQuickPhotoModal();
